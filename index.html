@@ -125,33 +125,87 @@ h2.s{font:600 16px/1.4 Inter,system-ui,sans-serif;margin:0 0 6px}
 @media(max-width:520px){#rev dl div{grid-template-columns:minmax(0,1fr) auto}#rev dt{grid-column:1/-1}}
 @media print{.top button,.nav,#b-copia,#b-imp,.f,.ond{display:none!important}.v{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .ncal{display:inline-flex;align-items:center;min-height:44px}
-@media print{.ncal{display:none!important}}
+button{border-radius:6px}button.p{background:#1f4e5f;border-color:#1f4e5f;color:#fff}button.p:hover{background:#12333f;border-color:#12333f}
+.op:first-of-type{border-radius:6px 6px 0 0}.op:last-of-type{border-radius:0 0 6px 6px}.v,#ac,#mao{border-radius:8px}.v+.v{margin-top:8px}.k div{border-radius:6px}
+.top{background:#12333f;color:#fff;border:0}.top .w::before{display:none}.top button,.top a{color:#fff}.top :focus-visible,.ent :focus-visible{outline-color:#fff}
+#home{padding:0;background:#12333f;color:#fff}
+.ent{max-width:1240px;min-height:100vh;min-height:100svh;margin:auto;padding:22px max(4vw,20px) 18px;display:grid;grid-template:"m m" auto "c f" 1fr "p p" auto/minmax(0,1.08fr) minmax(0,1fr);column-gap:clamp(32px,6vw,88px);row-gap:20px;align-items:center}
+.marca{grid-area:m;margin:0;font-weight:600}.cx{grid-area:c}.fig{grid-area:f;margin:0}.pe{grid-area:p}
+#home h1{font-size:clamp(38px,5.2vw,68px);line-height:1.04;max-width:13ch;margin:0 0 18px}
+#home .lead{font-size:clamp(17px,1.5vw,20px);max-width:40ch;margin:0 0 28px;color:#d5e3e8}
+.esc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;max-width:600px}
+.esc button{text-align:left;padding:18px 20px;min-height:92px;border:2px solid #fff;border-radius:8px;background:none;color:#fff;transition:background-color .15s}
+.esc button:first-child{background:#fff;color:#12333f}.esc b{display:block;font:600 23px/1.2 "Source Serif 4",Georgia,serif;margin-bottom:4px}.esc span{font-size:15px}
+.esc button:hover{background:#1f4e5f;border-color:#fff}.esc button:first-child:hover{background:#dcebf0}
+.fig svg{height:auto;max-width:600px;margin:0 auto;overflow:visible}.fig text{fill:#d5e3e8;font-size:13px}.fig .t1,.fig .t2{font:600 17px "Source Serif 4",Georgia,serif;fill:#fff}.fig .t2{fill:#ff9a8f}
+.fig polyline{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.l1{stroke:#fff}.l2{stroke:#ff9a8f}
+.fig figcaption{font-size:14px;color:#b9ced6;max-width:600px;margin:6px auto 0}
+.pe{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between;border-top:1px solid #3d6472;padding-top:10px;font-size:15px}.pe p{margin:0;color:#d5e3e8}
+.pe nav{display:flex;flex-wrap:wrap;gap:4px 24px}.pe a,.pe nav button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:3px}
+.tela{padding-block:36px 48px}.tela>h1{font-size:clamp(30px,4vw,44px)}.tela h2{font-size:23px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;margin-top:26px}
+.mods section{background:var(--pan);border-radius:8px;padding:22px;display:flex;flex-direction:column}.mods section>div{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:10px}
+#info{padding-bottom:12px}
+.tr{background:var(--pan);border-radius:8px;padding:14px 16px;max-width:none;margin-bottom:22px}#mao{background:var(--pan);padding:20px}#mao h2{font-size:22px;margin-bottom:10px}#mao .src{margin-bottom:0}
+@media(prefers-reduced-motion:no-preference){.fig polyline{stroke-dasharray:1;animation:tr 1.4s ease-out both}@keyframes tr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
+@media(max-width:899px){.ent{grid-template:"m" auto "c" auto "f" auto "p" auto/minmax(0,1fr);row-gap:22px;align-content:start}#home h1{font-size:clamp(35px,9.6vw,54px)}#home .lead{margin-bottom:20px}.esc button{min-height:80px;padding:14px 18px}}
+/* Uma decisão por tela, letra única, cartões amplos e botões em cápsula */
+h1,h2,#home h1,.pg h1,#rev h1,.exs b,.k strong,.tx,.v h1,.v h2,#passos li::before,.fig .t1,.fig .t2{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.025em}
+button{border-radius:99px;min-height:48px;padding-inline:22px;font-weight:600}
+.top button,.pe nav button,#rev dd button{padding-inline:0;font-weight:400}
+#home h1{font-size:clamp(40px,5vw,66px);letter-spacing:-.04em}.fig .t1,.fig .t2{font-size:16px;letter-spacing:0}
+.esc{grid-template-columns:minmax(0,1fr);max-width:470px}
+.esc button{display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;border-radius:24px;background:#24505f;padding:20px 24px;min-height:88px}
+.esc button span{font-size:inherit}.esc b{font:600 21px/1.25 Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 3px}.esc small{font-size:15px;font-weight:400;display:block}
+.esc button:hover{background:#2f6273}.ar{width:28px;height:28px;flex:none;margin:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.esc button:hover .ar{transform:translateX(4px)}
+.pe{border-top:0}
+.mods{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}.mods section,#mao,.tr,.v,#ac,.sub,.lei{border-radius:24px}.mods section{padding:28px}.mods h2{font-size:24px;line-height:1.2;margin-bottom:8px}.mods section>div{padding-top:18px}
+.app.so{grid-template-columns:minmax(0,720px);justify-content:center;padding-top:32px}
+.so #ac:not(.ab){display:none!important}#b-ac{justify-self:start}
+.pg h1{font-size:clamp(29px,4vw,42px);line-height:1.12;max-width:20ch}
+.pb{height:8px;border-radius:9px;overflow:hidden}.pb i{border-radius:9px}
+.pg .op,.op:first-of-type,.op:last-of-type{border-radius:18px;margin:0 0 10px;border:0;background:var(--pan);padding:17px 20px;align-items:center}.op input{margin:0;width:20px;height:20px}
+.op:hover{box-shadow:inset 0 0 0 1px var(--slate)}.op:has(:checked){box-shadow:inset 0 0 0 2px var(--slate)}.op:has(:focus-visible){outline:3px solid var(--slate);outline-offset:2px}
+.pg fieldset.bad .op{box-shadow:inset 0 0 0 1px var(--red)}
+.in input,.in select,.f>select,.pg select{height:56px;border-radius:16px;font-size:18px}.ond{border-top:0}
+.k{gap:10px}.k div{border-radius:20px;padding:18px 20px}.v{padding:28px}.bar i{border-radius:8px}
+#quiz .nav{flex-direction:row-reverse;justify-content:flex-end}#quiz .nav .p{min-width:200px;min-height:56px;font-size:17px}
+#b-volta{border:0;background:none;text-decoration:underline;text-underline-offset:3px}
+#info>h1{margin-bottom:24px}@media(max-width:599px){.top .ncal{display:none}.top strong{flex-basis:auto;font-size:15px}}
+@media(max-width:899px){.fig svg{max-height:230px}#home h1{font-size:clamp(37px,10.4vw,56px)}
+#quiz .nav{position:sticky;bottom:0;background:var(--bg);padding-block:10px max(10px,env(safe-area-inset-bottom));flex-wrap:nowrap;z-index:2}#quiz .nav .p{flex:1;min-width:0}.mods section{padding:22px}.mods section button{flex:1 1 100%}.app.so{padding-top:22px}}
+@media print{.ncal,#tr-aviso{display:none!important}}
 </style></head><body>
 <a class="sal" href="#conteudo">Ir para o conteúdo</a>
 <header class="top"><div class="w"><strong>Teste de aptidão restitutória</strong><a class="ncal" href="calculadora.html">Calculadora</a><button type="button" id="b-ini" hidden>Voltar ao início</button></div></header>
 <noscript><p class="w" style="padding-block:20px"><strong>As perguntas não aparecem porque este programa abriu o arquivo só para visualização. Abra-o em um navegador, como Chrome, Edge, Firefox ou Safari.</strong></p></noscript>
 <main id="conteudo">
-<div class="w" id="home">
-<h1>Pagando tudo em dia, esta dívida termina?</h1>
-<p class="lead">O teste responde a essa pergunta para o cartão de crédito consignado. Escolha o tipo de consumidor, responda a uma pergunta por vez e marque "Não sei" quando faltar a informação. As normas, os acessos oficiais e a taxa média da época aparecem conforme as suas respostas.</p>
-<button class="p go" type="button" data-novo>Testar o meu caso</button>
-<div class="hs"><h2>Ver com o caso-base da tese</h2><p class="mut">Os exemplos já estão preenchidos com os números do Apêndice A e abrem direto no resultado.</p>
-<div class="exs"><button type="button" data-ex="d1"><b>Dívida 1</b><span>R$ 1.149,60, em 2015, pelo valor do termo</span></button><button type="button" data-ex="d2a"><b>Dívida 2, valor do termo</b><span>R$ 4.990,00, em 2018, leitura A</span></button><button type="button" data-ex="d2b"><b>Dívida 2, mínimo da fatura</b><span>R$ 4.990,00, em 2018, leitura B</span></button><button type="button" data-ex="d3"><b>Dívida 3, saldo comum</b><span>R$ 632,73, em 2018, somada à anterior</span></button></div></div>
-<div class="hs"><h2>Só preciso da conta</h2><p>A calculadora mostra em quantos meses a dívida termina, a taxa crítica e a projeção mês a mês. Ela não classifica a dívida: para isso, faça o teste.</p><p><a class="ncal" href="calculadora.html">Abrir a calculadora</a></p></div>
-<div class="hs"><h2>Tenha à mão, se puder</h2><p>O contrato ou termo de adesão, o regulamento do cartão, uma fatura e o contracheque ou extrato do benefício. Quem não tiver algum deles pode fazer o teste mesmo assim: o painel mostra o que falta e onde pedir.</p>
-<p class="mut">O que você digita fica neste aparelho e não é gravado. Quando há internet, o painel consulta o Banco Central e o Senado enviando só o número da série, o ano e o número da lei. Não escreva nomes, CPF nem número de processo.</p></div>
-<div class="hs" id="instalar"><h2>Instalar neste aparelho</h2><p>A instalação é gratuita, cria um ícone próprio e não pede cadastro.</p>
-<button type="button" id="b-inst" hidden>Instalar agora</button>
+<div id="home"><div class="ent"><p class="marca">Teste de aptidão restitutória</p>
+<div class="cx"><h1>Pagando tudo em dia, esta dívida termina?</h1><p class="lead">Descubra se as regras do cartão de crédito consignado levam a dívida ao fim.</p>
+<div class="esc"><button type="button" data-novo><span><b>Fazer o teste</b><small>Com os dados do seu contrato</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" data-tela="mod"><span><b>Treinar com um modelo</b><small>Com o caso-base da tese, já preenchido</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+<figure class="fig"><svg viewBox="0 0 380 270" role="img" aria-label="Duas dívidas do caso-base, com tudo pago em dia. A Dívida 1 chega a zero em 22 meses. No mesmo prazo, a Dívida 2 dobra.">
+<line x1="16" x2="364" y1="236" y2="236" stroke="#7fa3b1"/><line x1="16" x2="364" y1="138" y2="138" stroke="#7fa3b1" stroke-dasharray="2 5"/>
+<polyline class="l2" pathLength="1" points="16.0,138.0 31.8,135.3 47.6,132.4 63.5,129.4 79.3,126.3 95.1,123.1 110.9,119.7 126.7,116.1 142.5,112.4 158.4,108.5 174.2,104.4 190.0,100.2 205.8,95.8 221.6,91.1 237.5,86.3 253.3,81.2 269.1,76.0 284.9,70.4 300.7,64.7 316.5,58.6 332.4,52.3 348.2,45.7 364.0,38.9"/><polyline class="l1" pathLength="1" points="16.0,138.0 31.8,140.8 47.6,143.8 63.5,146.8 79.3,150.1 95.1,153.4 110.9,156.9 126.7,160.6 142.5,164.4 158.4,168.4 174.2,172.6 190.0,177.0 205.8,181.6 221.6,186.3 237.5,191.3 253.3,196.6 269.1,202.0 284.9,207.7 300.7,213.7 316.5,219.9 332.4,226.4 348.2,233.2 364.0,236.0"/>
+<circle cx="16" cy="138" r="5" fill="#fff"/><circle cx="364" cy="38.9" r="5" fill="#ff9a8f"/><circle cx="364" cy="236" r="5" fill="#fff"/>
+<text x="150" y="66" class="t2">A Dívida 2 dobra</text><text x="66" y="218" class="t1">A Dívida 1 termina</text>
+<text x="16" y="258">início</text><text x="364" y="258" text-anchor="end">22 meses</text></svg>
+<figcaption>Saldo de duas dívidas do mesmo cartão, em relação ao valor inicial, com tudo pago em dia. Caso-base da tese, leitura A.</figcaption></figure>
+<div class="pe"><p>Gratuito e sem cadastro. O que você digita não é gravado.</p><nav aria-label="Outros recursos"><a href="calculadora.html">Calculadora</a><button type="button" data-tela="info" id="b-info">Instalar e saber mais</button></nav></div></div></div>
+<div class="w tela" id="mod" hidden><h1>Escolha um modelo para treinar</h1><p class="lead">Cada modelo já vem respondido com os números do Apêndice A. Percorra as perguntas para ver como se responde e onde está cada informação, ou vá direto ao resultado.</p>
+<div class="mods"><section><h2>Uma dívida que termina</h2><p>Dívida 1: R$ 1.149,60, em 2015, com o pagamento fixado no termo.</p><div><button class="p" type="button" data-tr="d1" aria-label="Percorrer as perguntas: Uma dívida que termina">Percorrer as perguntas</button><button type="button" data-ex="d1" aria-label="Ver o resultado: Uma dívida que termina">Ver o resultado</button></div></section><section><h2>Um pagamento que não cobre os juros</h2><p>Dívida 2, leitura A: R$ 4.990,00, em 2018, com o pagamento fixado no termo.</p><div><button class="p" type="button" data-tr="d2a" aria-label="Percorrer as perguntas: Um pagamento que não cobre os juros">Percorrer as perguntas</button><button type="button" data-ex="d2a" aria-label="Ver o resultado: Um pagamento que não cobre os juros">Ver o resultado</button></div></section><section><h2>Quando falta a regra do mínimo</h2><p>Dívida 2, leitura B: R$ 4.990,00, em 2018, com o mínimo da fatura.</p><div><button class="p" type="button" data-tr="d2b" aria-label="Percorrer as perguntas: Quando falta a regra do mínimo">Percorrer as perguntas</button><button type="button" data-ex="d2b" aria-label="Ver o resultado: Quando falta a regra do mínimo">Ver o resultado</button></div></section><section><h2>Duas dívidas no mesmo pagamento</h2><p>Dívida 3: R$ 632,73, em 2018, somada ao saldo da Dívida 2.</p><div><button class="p" type="button" data-tr="d3" aria-label="Percorrer as perguntas: Duas dívidas no mesmo pagamento">Percorrer as perguntas</button><button type="button" data-ex="d3" aria-label="Ver o resultado: Duas dívidas no mesmo pagamento">Ver o resultado</button></div></section></div></div>
+<div class="w tela" id="info" hidden><h1>Instalar e saber mais</h1>
+<div id="instalar"><h2>Instalar neste aparelho</h2><p>A instalação é gratuita, cria um ícone próprio e não pede cadastro.</p>
+<button class="p" type="button" id="b-inst" hidden>Instalar agora</button>
 <ul><li><strong>iPhone e iPad:</strong> no Safari, toque em Compartilhar e em "Adicionar à Tela de Início".</li><li><strong>Android:</strong> no Chrome, abra o menu e toque em "Instalar aplicativo" ou "Adicionar à tela inicial".</li><li><strong>Computador:</strong> no Chrome ou no Edge, use o ícone de instalação na barra de endereço. No Safari do Mac, abra Arquivo e escolha "Adicionar ao Dock".</li></ul>
-<p class="mut" id="off-ok" hidden>O aplicativo já está guardado neste aparelho e abre também sem internet.</p></div>
-</div>
+<p class="mut" id="off-ok" hidden>O aplicativo já está guardado neste aparelho e abre também sem internet.</p></div></div>
 <div class="w g app" id="app" hidden>
 <div>
-<div id="quiz"><p class="et" id="et"></p><div class="pb" aria-hidden="true"><i id="pb"></i></div><div id="err"></div>
+<div id="quiz"><p class="tr" id="tr-aviso" hidden></p><p class="et" id="et"></p><div class="pb" aria-hidden="true"><i id="pb"></i></div><div id="err"></div>
 <form id="form" novalidate autocomplete="off"><div id="fp"></div><div class="nav"><button class="p" type="submit">Continuar</button><button type="button" id="b-volta">Voltar</button></div></form></div>
 <div id="rev"><h1 tabindex="-1">Confira as suas respostas</h1><p>Altere o que for preciso antes de ver o resultado.</p><dl id="rev-l"></dl><div class="nav"><button class="p" type="button" id="b-ver">Ver o resultado</button></div></div>
-<div id="res"><p class="mut" id="ex-aviso"></p><div id="ver"></div><div class="nav"><button type="button" id="b-rev">Ver ou alterar as respostas</button><button type="button" data-novo>Testar outra dívida</button></div><div id="det"></div></div>
+<div id="res"><p class="mut" id="ex-aviso"></p><div id="ver"></div><div class="nav"><button type="button" id="b-rev">Ver ou alterar as respostas</button><button type="button" data-tela="mod" id="b-outro">Treinar com outro modelo</button><button type="button" data-novo id="b-meu">Testar outra dívida</button></div><div id="det"></div></div>
 </div>
+<button type="button" id="b-ac" aria-controls="ac" aria-expanded="false" hidden>Ver acessos e normas deste caso</button><aside id="mao"><h2>Tenha à mão, se puder</h2><p>O contrato ou termo de adesão, o regulamento do cartão, uma fatura e o contracheque ou extrato do benefício. Quem não tiver algum deles pode fazer o teste mesmo assim: o painel mostra o que falta e onde pedir.</p><p class="src">O que você digita fica neste aparelho e não é gravado. Quando há internet, o painel consulta o Banco Central e o Senado enviando só o número da série, o ano e o número da lei. Não escreva nomes, CPF nem número de processo.</p></aside>
 <aside id="ac" aria-label="Acessos e normas do caso"><h2>Acessos e normas deste caso</h2><p class="src">Os endereços abrem em outra aba.</p><ul id="ac-l"></ul><p class="src" id="ac-n"></p>
 <h3>O que a norma diz</h3><dl id="lei-l"></dl>
 <div id="w-renda"><label class="lb" for="renda" style="margin-top:16px">Valor mensal do benefício (opcional)</label><div class="in"><span>R$</span><input id="renda" inputmode="decimal" autocomplete="off"></div><p class="src">Só para calcular em reais a margem e o limite.</p></div>
@@ -599,17 +653,17 @@ function desenha(){
 }
 const ro=new ResizeObserver(desenha);
 // Navegação: início, perguntas, conferência e resultado
-let S={m:'home',p:0},volta=false,hs=false;
+let S={m:'home',p:0},volta=false,hs=false,tr=null;
 const vis=k=>[...pgs[k].children].some(e=>e.id&&!e.hidden)&&!pgs[k].firstElementChild.hidden;
 const pagDe=n=>+$('w-'+n).closest('.pg').dataset.k;
 const quest=k=>pgs[k].querySelector('h1').textContent;
 function mostraTela(foco=true){
   const{m,p}=S;
-  $('home').hidden=m!=='home';$('app').hidden=m==='home';$('quiz').hidden=m!=='q';$('rev').hidden=m!=='rev';$('res').hidden=m!=='res';$('band').hidden=m!=='res';$('foot').hidden=m==='q'||m==='rev';$('b-ini').hidden=m==='home';$('ex-aviso').hidden=!hs||m!=='res';
+  const ap=['q','rev','res'].includes(m);for(const k of['home','mod','info'])$(k).hidden=m!==k;$('app').hidden=!ap;document.querySelector('.top').hidden=m==='home';$('mao').hidden=m!=='q'||p!==0||!!tr||!!r('fonte');$('tr-aviso').hidden=!tr;$('tr-aviso').textContent=tr?'Treino: '+{d1:'Dívida 1',d2a:'Dívida 2, leitura A',d2b:'Dívida 2, leitura B',d3:'Dívida 3'}[tr]+'.'+(p===0?' As respostas já estão marcadas. Leia a pergunta, veja onde a informação se encontra e toque em Continuar.':''):'';$('b-outro').hidden=!hs;$('app').classList.toggle('so',m!=='res');$('ac').classList.remove('ab');$('b-ac').hidden=m!=='q'||!r('fonte');$('b-ac').setAttribute('aria-expanded','false');$('b-meu').textContent=hs?'Testar o meu caso':'Testar outra dívida';if(tr)document.querySelectorAll('.ond').forEach(e=>{e.open=true});$('quiz').hidden=m!=='q';$('rev').hidden=m!=='rev';$('res').hidden=m!=='res';$('band').hidden=m!=='res';$('foot').hidden=m!=='res'&&m!=='info';$('b-ini').hidden=m==='home';$('ex-aviso').hidden=!hs||m!=='res';
   $('err').innerHTML='';document.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));document.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));
   if(m==='q'){pgs.forEach((e,k)=>e.classList.toggle('cur',k===p));const e=PG[p][0],l=pgs.map((_,k)=>k).filter(k=>PG[k][0]===e&&vis(k));$('et').textContent=`Etapa ${e+1} de 6: ${ETAPAS[e]}. Pergunta ${l.indexOf(p)+1} de ${l.length} desta etapa.`;$('pb').style.width=(e+l.indexOf(p)/l.length)/6*100+'%'}
   calc();if(m==='rev')revisa();
-  const h=m==='home'?$('home').querySelector('h1'):m==='q'?pgs[p].querySelector('h1'):m==='rev'?$('rev').querySelector('h1'):$('ver').querySelector('h1');
+  const h=!ap?$(m).querySelector('h1'):m==='q'?pgs[p].querySelector('h1'):m==='rev'?$('rev').querySelector('h1'):$('ver').querySelector('h1');
   document.title=(m==='home'?'':(m==='res'?'Resultado':h.textContent)+' | ')+'Teste de aptidão restitutória';
   if(foco){scrollTo(0,0);h.tabIndex=-1;h.focus({preventScroll:true})}
 }
@@ -651,23 +705,26 @@ function continua(){
   for(let j=k+1;j<pgs.length;j++)if(vis(j))return vai('q',j);
   f.length?vai('q',f[0]):vai('rev');
 }
-function anterior(){if(volta)return vai('rev');for(let j=S.p-1;j>=0;j--)if(vis(j))return vai('q',j);vai('home')}
+function anterior(){if(volta)return vai('rev');for(let j=S.p-1;j>=0;j--)if(vis(j))return vai('q',j);vai(tr?'mod':'home')}
 const EX={
  d1:[{data:'2015-09-22',C:'1.149,60',enc:'20,29',O:'86,28',Omax:'164,45'},{encOk:'sim',alc:'tudo',varia:'aumenta',outras:'nao'},'Exemplo do caso-base: Dívida 1 do Apêndice A, pelo valor fixado no termo de adesão.'],
  d2a:[{data:'2018-04-13',C:'4.990,00',enc:'45,01',O:'86,28',Omax:'164,45'},{encOk:'sim',alc:'tudo',varia:'aumenta',outras:'nao'},'Exemplo do caso-base: Dívida 2 do Apêndice A, leitura A. O valor do termo é todo o pagamento obrigatório.'],
  d2b:[{data:'2018-04-13',C:'4.990,00',enc:'45,01',O:'86,28'},{encOk:'sim',alc:'min',minr:'ns',outras:'nao'},'Exemplo do caso-base: Dívida 2 do Apêndice A, leitura B. O obrigatório é o mínimo da fatura, cuja regra não está nos autos.'],
  d3:[{data:'2018-06-18',C:'632,73',enc:'3,54',O:'164,45',ant:'5.145,68'},{encOk:'sim',alc:'tudo',varia:'aumenta',outras:'sim',imp:'juros'},'Exemplo do caso-base: Dívida 3 do Apêndice A, sem tarifa, somada ao saldo projetado da Dívida 2, com o maior pagamento estimado e prioridade dos juros do conjunto.']};
-function limpa(){$('form').reset();$('alt').value='';$('renda').value='';altU=false;hs=volta=false;$('ex-aviso').textContent=''}
-function exemplo(k){limpa();const[a,b,t]=EX[k];Object.entries({i:'4,50',...a}).forEach(([n,v])=>$(n).value=v);Object.entries({fonte:'uf',tipo:'rmc',origem:'saque',sobe:'nao',reg:'fixo',final:'nao',...b}).forEach(([n,v])=>$(n+'-'+v).checked=true);$('uf').value='PE';$('ex-aviso').textContent=t;hs=true;vai('res')}
+function limpa(){tr=null;document.querySelectorAll('.ond').forEach(e=>{e.open=false});$('form').reset();$('alt').value='';$('renda').value='';altU=false;hs=volta=false;$('ex-aviso').textContent=''}
+function exemplo(k,treino){limpa();if(treino)tr=k;const[a,b,t]=EX[k];Object.entries({i:'4,50',...a}).forEach(([n,v])=>$(n).value=v);Object.entries({fonte:'uf',tipo:'rmc',origem:'saque',sobe:'nao',reg:'fixo',final:'nao',...b}).forEach(([n,v])=>$(n+'-'+v).checked=true);$('uf').value='PE';$('ex-aviso').textContent=t;hs=true;treino?vai('q',0):vai('res')}
 document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>exemplo(b.dataset.ex)));
 for(const b of document.querySelectorAll('[data-novo]'))b.addEventListener('click',()=>{limpa();vai('q',0)});
+document.querySelectorAll('[data-tr]').forEach(b=>b.addEventListener('click',()=>exemplo(b.dataset.tr,true)));
+document.querySelectorAll('[data-tela]').forEach(b=>b.addEventListener('click',()=>vai(b.dataset.tela)));
 $('b-ini').addEventListener('click',()=>vai('home'));
 $('form').addEventListener('submit',e=>{e.preventDefault();continua()});
 $('b-volta').addEventListener('click',anterior);
 $('b-ver').addEventListener('click',()=>{const{pe}=le();volta=true;pe.length?vai('q',Math.min(...pe.map(x=>pagDe(x[0])))):vai('res')});
 $('b-rev').addEventListener('click',()=>vai('rev'));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-alt]'),i=e.target.closest('[data-ir]');if(a){volta=true;vai('q',+a.dataset.alt)}if(i){e.preventDefault();$(i.dataset.ir).focus()}});
-document.addEventListener('input',e=>{if(e.target.id==='alt')altU=!!e.target.value.trim();if($('err').firstChild&&$('form').contains(e.target)){$('err').innerHTML='';document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));document.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'))}calc()});
+$('b-ac').addEventListener('click',()=>{const a=$('ac').classList.toggle('ab');$('b-ac').setAttribute('aria-expanded',a);if(a)$('ac').scrollIntoView({block:'start',behavior:'smooth'})});
+document.addEventListener('input',e=>{if(S.m==='q'){$('b-ac').hidden=!r('fonte');if(r('fonte'))$('mao').hidden=true}if(e.target.id==='alt')altU=!!e.target.value.trim();if($('err').firstChild&&$('form').contains(e.target)){$('err').innerHTML='';document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));document.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'))}calc()});
 $('b-copia').addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(memo);ok=true}catch{const a=document.createElement('textarea');a.value=memo;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove()}$('copiado').textContent=ok?'Copiado.':'O navegador não permitiu copiar. Selecione o texto dos passos.'});
 if(self===top){$('b-imp').hidden=false;$('b-imp').addEventListener('click',()=>print())}
 addEventListener('online',()=>{for(const k in cache)if(cache[k].e==='erro')cache[k].t=0;calc()});
