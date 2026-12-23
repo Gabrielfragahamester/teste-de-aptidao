@@ -45,7 +45,7 @@ footer{background:var(--cl);padding-block:24px;font-size:15px}footer p{max-width
 @media(max-width:820px){.g{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){#th{min-width:0}#th th:nth-child(2),#th td:nth-child(2){display:none}.f{grid-template-columns:minmax(0,1fr) 138px}table{font-size:13.5px}th,td{padding:7px 5px}}
 @media print{.ex,.ac{display:none}#r,header,thead th,.bar i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-.dif{background:var(--cl);border-radius:24px;padding:18px 22px;margin-top:10px}.dif p{margin:0 0 4px}.dif a{color:inherit;font-weight:600;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}@media print{.dif a{display:none}}
+.env{border:0;border-radius:24px;padding:28px;max-width:min(520px,92vw);background:var(--bg);color:var(--ink)}.env::backdrop{background:#0b1f27b3}.env h2{margin:0 0 8px;border:0;padding:0}.env p{overflow-wrap:anywhere}.env div{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.env a{display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;border-radius:99px;background:#1f4e5f;color:#fff;font-weight:600;text-decoration:none}[data-pdf=salva]{background:#1f4e5f;color:#fff;border-color:#1f4e5f}.dif{background:var(--cl);border-radius:24px;padding:18px 22px;margin-top:10px}.dif p{margin:0 0 4px}.dif a{color:inherit;font-weight:600;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}@media print{.dif a{display:none}}
 .nav a{color:#fff;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}@media print{.nav{display:none}}
 body{font-family:Inter,Arial,sans-serif}h1,h2,#r strong{font-weight:600;letter-spacing:-.025em}h2{border-bottom:0;font-size:24px;padding:0}header{background:#12333f}button{border-radius:99px;min-height:48px;padding-inline:20px}[data-ex=nova]{background:#1f4e5f;color:#fff;border-color:#1f4e5f}.f input,.f select{border-radius:14px;height:50px}#r{border-radius:24px;padding:26px}.bar i{border-radius:8px}
 </style></head><body>
@@ -57,9 +57,10 @@ body{font-family:Inter,Arial,sans-serif}h1,h2,#r strong{font-weight:600;letter-s
 <div><h2>Resultado</h2><div id="r" role="status"></div><div class="dif"><p><strong>Esta é só a conta.</strong> Ela não diz se a dívida é apta ou inapta, porque não examina as demais regras do contrato. É uma simulação e não substitui perícia, orientação de advogado nem decisão judicial.</p><a href="./">Fazer o teste completo</a></div><p class="nt" id="nt"></p><div class="bar" id="bar"></div><table id="tr"></table></div></div>
 <section id="hip"><h2>A resposta muda em outra hipótese?</h2><div class="s"><table id="th"></table></div><p id="hc" style="margin-top:10px"></p></section>
 <section id="par"><h2>Parcela que quitaria a dívida</h2><div style="max-width:560px"><div class="f"><label for="n">Prazo, em meses</label><small>De 1 a 600</small><input id="n" inputmode="numeric" value="48"></div></div><p id="pq" style="margin-top:12px"></p></section>
-<section id="prj"><h2>Projeção mês a mês</h2><div class="s"><table id="tp"></table></div><div class="ac"><button type="button" id="mais">Mostrar todos os meses</button><button type="button" id="cop">Copiar a memória de cálculo</button><span id="ok" role="status"></span></div></section>
+<section id="prj"><h2>Projeção mês a mês</h2><div class="s"><table id="tp"></table></div><div class="ac"><button type="button" id="mais">Mostrar todos os meses</button><button class="p" type="button" data-pdf="salva">Salvar em PDF</button><button type="button" data-pdf="envia">Enviar o PDF</button><button type="button" id="cop">Copiar a memória de cálculo</button><span id="ok" role="status"></span></div></section>
 </main>
 <footer><div class="w"><p><strong>Isto é a conta, e não a classificação da dívida.</strong> Antes de concluir, procure no contrato e nas normas da época regra que obrigue a quitar todo o saldo (passo 5 do manual) e aplique o passo 8. A calculadora não declara abusividade nem nulidade e não apura quanto é devido.</p><p>Convenção: juros mensais sobre o saldo anterior, pagamento no fim do mês, sem novos saques e sem arredondamento intermediário. O que você digita não é enviado nem guardado. Não escreva dados que identifiquem pessoas.</p></div></footer>
+<script src="relatorio.js"></script>
 <script id="motor">
 // Contas do teste, sem acesso à página. As mesmas da planilha.
 const EPS=1e-9;
@@ -93,7 +94,7 @@ const CP=[['C','Valor recebido pelo consumidor','Comprovante do crédito em cont
 $('cp').innerHTML=CP.map(([k,l,h,o])=>`<div class="f" id="w-${k}"><label for="${k}">${l}</label><small>${h}</small>${o?`<select id="${k}">${o.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select>`:`<input id="${k}" inputmode="decimal" aria-describedby="e-${k}">`}<em id="e-${k}"></em></div>`).join('');
 const EX={nova:{},d1:{C:'1.149,60',ac:'20,29',soma:'sim',i:'4,50',O:'86,28',O2:'164,45'},d2:{C:'4.990,00',ac:'45,01',i:'4,50',O:'164,45',O2:'86,28'},d3:{C:'632,73',ac:'3,54',ant:'4.825,55',i:'4,50',O:'164,45'}};
 const AV={nova:'Preencha os campos amarelos. Use uma dívida por vez.',d1:'Exemplo: primeira dívida (D1) do caso-base da tese.',d2:'Exemplo: segunda dívida (D2) do caso-base da tese. Para a sua conta, use o primeiro botão.',d3:'Exemplo: terceira dívida (D3), que divide o pagamento com o saldo da D2.'};
-let todos=false,memo='';
+let todos=false,memo='',REL=null;
 function carrega(k){const e=EX[k];CP.forEach(([c,,,o])=>$(c).value=e[c]??(o?o[0][0]:''));$('av').textContent=AV[k];todos=false;des()}
 function le(){
   const d={},er={};
@@ -131,13 +132,28 @@ function des(){
   const V=todos?c.L:c.L.slice(0,12);
   $('tp').innerHTML='<thead><tr><th>Mês</th><th>Saldo anterior</th><th>Juros</th>'+(d.E?'<th>Encargo</th>':'')+'<th>Pagamento</th><th>Saldo final</th></tr></thead><tbody>'+V.map(x=>`<tr><th>${x[0]}</th>`+[1,2,...(d.E?[3]:[]),4,5].map(k=>`<td>${fmt(x[k])}</td>`).join('')+'</tr>').join('')+'</tbody>';
   $('mais').hidden=c.L.length<=12;$('mais').textContent=todos?'Mostrar só o primeiro ano':`Mostrar os ${c.L.length} meses`;
-  memo=['TESTE DE APTIDÃO RESTITUTÓRIA: MEMÓRIA DE CÁLCULO','',`Resultado da conta: ${R[1]}. ${R[2]}`,`Valor recebido: ${rs(d.C)}. Acréscimos: ${rs(d.ac)} (${d.soma?'somados':'não somados'}). Saldo anterior: ${rs(d.ant)}.`,`Encargo mensal: ${rs(d.E)}. Regra do pagamento: ${$('rg').selectedOptions[0].textContent}${c.fx?'':`, ${pc(d.m)}, piso de ${rs(d.p)}`}.`,`Pagamento do primeiro mês: ${rs(c.O)}.`,...T.map(x=>`${x[0]}: ${x[1]}`),...(H.length?['','Outras hipóteses',...H.map(h=>`${h.t}: ${h.n?h.n+' meses':'não termina'}`)]:[]),'','Mês\tSaldo anterior\tJuros\tEncargo\tPagamento\tSaldo final',...c.L.map(x=>x[0]+'\t'+x.slice(1).map(y=>fmt(y)).join('\t')),'','Isto é a conta, e não a classificação da dívida (passos 5 e 8 do manual).','É uma simulação, feita só com os dados informados. Não substitui perícia, orientação de advogado nem decisão judicial.'].join('\n');
+  REL={R,T,H,hc,c,d};memo=['TESTE DE APTIDÃO RESTITUTÓRIA: MEMÓRIA DE CÁLCULO','',`Resultado da conta: ${R[1]}. ${R[2]}`,`Valor recebido: ${rs(d.C)}. Acréscimos: ${rs(d.ac)} (${d.soma?'somados':'não somados'}). Saldo anterior: ${rs(d.ant)}.`,`Encargo mensal: ${rs(d.E)}. Regra do pagamento: ${$('rg').selectedOptions[0].textContent}${c.fx?'':`, ${pc(d.m)}, piso de ${rs(d.p)}`}.`,`Pagamento do primeiro mês: ${rs(c.O)}.`,...T.map(x=>`${x[0]}: ${x[1]}`),...(H.length?['','Outras hipóteses',...H.map(h=>`${h.t}: ${h.n?h.n+' meses':'não termina'}`)]:[]),'','Mês\tSaldo anterior\tJuros\tEncargo\tPagamento\tSaldo final',...c.L.map(x=>x[0]+'\t'+x.slice(1).map(y=>fmt(y)).join('\t')),'','Isto é a conta, e não a classificação da dívida (passos 5 e 8 do manual).','É uma simulação, feita só com os dados informados. Não substitui perícia, orientação de advogado nem decisão judicial.'].join('\n');
 }
 document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{carrega(b.dataset.ex);if(b.dataset.ex==='nova')$('C').focus()}));
 $('fm').addEventListener('submit',e=>e.preventDefault());
 document.addEventListener('input',e=>{if(e.target.closest('#fm')&&e.isTrusted&&$('av').textContent.startsWith('Exemplo'))$('av').textContent='Você alterou os dados do exemplo.';des()});
 $('mais').addEventListener('click',()=>{todos=!todos;des()});
 $('cop').addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(memo);ok=true}catch{const a=document.createElement('textarea');a.value=memo;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove()}$('ok').textContent=ok?'Copiado.':'O navegador não permitiu copiar.'});
+// Conteúdo do PDF da calculadora
+function relatorio(){
+  const{R,T,H,hc,c,d}=REL,n=Math.min(c.L.length,c.n?120:60),at=new Date();
+  const dados=CP.filter(x=>!$('w-'+x[0]).hidden).map(([k,l,,o])=>[l,o?$(k).selectedOptions[0].textContent:$(k).value.trim()||'Em branco']);
+  return{titulo:'Calculadora do teste de aptidão',sub:'Relatório da conta',quando:at.toLocaleDateString('pt-BR')+', às '+at.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),url:'gabrielfragahamester.github.io/teste-de-aptidao',arquivo:'calculadora-do-teste',exemplo:$('av').textContent.startsWith('Exemplo')?$('av').textContent.split('. Para')[0].replace(/\.?$/,'.'):'',
+   caixas:[{cor:R[0]==='s'?'apto':'inapto',t:R[1],s:'',x:R[2]+' Esta é só a conta: ela não diz se a dívida é apta ou inapta, porque não examina as demais regras do contrato.'}],
+   blocos:[{h:'Dados informados',cab:['Campo','Valor'],lin:dados,ws:[3,2]},
+    {h:'A conta do primeiro mês',lin:[[d.E?'Juros e encargos':'Juros',rs(c.J+d.E)],['Pagamento',rs(c.O)],...T.map(x=>[x[0],x[1]])],ws:[3,2]},
+    {h:'Saldo da dívida',nota:'Em reais, com todos os pagamentos em dia e nenhum saque novo.',graf:{c:[c.S,...c.L.slice(0,n).map(x=>Math.max(0,x[5]))],fim:!!c.n&&n===c.L.length,eq:c.Se&&c.Se<c.S*3?c.Se:0}},
+    {h:'Outras hipóteses',nota:hc,cab:['Hipótese','Dívida','Sobra ou falta','Meses'],lin:H.map(h=>[h.t,rs(h.S),rs(h.A),h.n?String(h.n):'Não termina']),ws:[3,1.4,1.4,1.3]},
+    {h:'Limites',lista:['A calculadora não declara abusividade nem nulidade e não apura quanto é devido.','Antes de concluir, procure no contrato e nas normas da época regra que obrigue a quitar todo o saldo e faça o teste completo.','Este arquivo foi gerado no próprio aparelho e contém as respostas dadas. Confira a quem você o envia.']},
+    {h:'Projeção mês a mês',nota:(n===c.L.length&&c.n?'Até a quitação.':`Primeiros ${n} meses.`)+' Valores em reais. Juros mensais sobre o saldo anterior, pagamento no fim do mês, sem arredondamento intermediário.',cab:['Mês','Saldo anterior','Juros','Encargo','Pagamento','Saldo final'],lin:c.L.slice(0,n).map(x=>[String(x[0]),...x.slice(1).map(v=>fmt(v))]),ws:[.6,1.3,1.1,1,1.2,1.3],num:1}]};
+}
+document.querySelectorAll('[data-pdf]').forEach(b=>b.addEventListener('click',()=>Relatorio[b.dataset.pdf](relatorio(),m=>{$('ok').textContent=m})));
+Relatorio.prepara();
 carrega('d2');
 }</script><script src="app.js"></script>
 </body></html>
