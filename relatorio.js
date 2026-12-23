@@ -37,7 +37,7 @@ function monta(P,r){
   for(const c of r.caixas)caixa(COR[c.cor],1,[[c.t,18,1],[c.s,11,1],[c.x,10]]);
   for(const b of r.blocos){
     if(b.lin&&!b.lin.length)continue;
-    tit(b.h,b.graf?67:b.normas?40:22);if(b.nota)txt(b.nota,9,{c:CZ,dep:2.5});
+    tit(b.h,b.graf?67:b.normas||b.cab?42:22);if(b.nota)txt(b.nota,9,{c:CZ,dep:2.5});
     if(b.graf)graf(b.graf);
     if(b.lin)tab(b.cab,b.lin,b.ws||[1,1],b.num);
     if(b.passos)b.passos.forEach((p,k)=>{cabe(16);txt(`${k+1}. ${p[0]}`,10.5,{b:1,dep:.3});txt(p[1],10,{x:X+5,w:W-5,dep:2.6})});
