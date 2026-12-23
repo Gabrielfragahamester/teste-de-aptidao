@@ -45,6 +45,7 @@ footer{background:var(--cl);padding-block:24px;font-size:15px}footer p{max-width
 @media(max-width:820px){.g{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){#th{min-width:0}#th th:nth-child(2),#th td:nth-child(2){display:none}.f{grid-template-columns:minmax(0,1fr) 138px}table{font-size:13.5px}th,td{padding:7px 5px}}
 @media print{.ex,.ac{display:none}#r,header,thead th,.bar i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.dif{background:var(--cl);border-radius:24px;padding:18px 22px;margin-top:10px}.dif p{margin:0 0 4px}.dif a{color:inherit;font-weight:600;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}@media print{.dif a{display:none}}
 .nav a{color:#fff;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}@media print{.nav{display:none}}
 body{font-family:Inter,Arial,sans-serif}h1,h2,#r strong{font-weight:600;letter-spacing:-.025em}h2{border-bottom:0;font-size:24px;padding:0}header{background:#12333f}button{border-radius:99px;min-height:48px;padding-inline:20px}[data-ex=nova]{background:#1f4e5f;color:#fff;border-color:#1f4e5f}.f input,.f select{border-radius:14px;height:50px}#r{border-radius:24px;padding:26px}.bar i{border-radius:8px}
 </style></head><body>
@@ -53,7 +54,7 @@ body{font-family:Inter,Arial,sans-serif}h1,h2,#r strong{font-weight:600;letter-s
 <main class="w">
 <div class="ex"><span id="av"></span><button type="button" data-ex="nova"><strong>Fazer a minha conta</strong></button><button type="button" data-ex="d1">Exemplo D1</button><button type="button" data-ex="d2">Exemplo D2</button><button type="button" data-ex="d3">Exemplo D3</button></div>
 <div class="g"><form id="fm" autocomplete="off"><h2>Dados da dívida</h2><div id="cp"></div></form>
-<div><h2>Resultado</h2><div id="r" role="status"></div><p class="nt" id="nt"></p><div class="bar" id="bar"></div><table id="tr"></table></div></div>
+<div><h2>Resultado</h2><div id="r" role="status"></div><div class="dif"><p><strong>Esta é só a conta.</strong> Ela não diz se a dívida é apta ou inapta, porque não examina as demais regras do contrato.</p><a href="./">Fazer o teste completo</a></div><p class="nt" id="nt"></p><div class="bar" id="bar"></div><table id="tr"></table></div></div>
 <section id="hip"><h2>A resposta muda em outra hipótese?</h2><div class="s"><table id="th"></table></div><p id="hc" style="margin-top:10px"></p></section>
 <section id="par"><h2>Parcela que quitaria a dívida</h2><div style="max-width:560px"><div class="f"><label for="n">Prazo, em meses</label><small>De 1 a 600</small><input id="n" inputmode="numeric" value="48"></div></div><p id="pq" style="margin-top:12px"></p></section>
 <section id="prj"><h2>Projeção mês a mês</h2><div class="s"><table id="tp"></table></div><div class="ac"><button type="button" id="mais">Mostrar todos os meses</button><button type="button" id="cop">Copiar a memória de cálculo</button><span id="ok" role="status"></span></div></section>
