@@ -10,7 +10,8 @@ function monta(P,r){
   d.setProperties({title:r.titulo,subject:r.sub,creator:'Teste de aptidão restitutória'});d.setLanguage?.('pt-BR');
   const f=(n,b,c)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(n);d.setTextColor(...(c||TX))};
   const alt=n=>n*.3528*1.36,cabe=h=>{if(y+h>FIM){d.addPage();y=20;return true}return false};
-  const quebra=(t,w)=>d.splitTextToSize(L(t),w);
+  // O espaço entre R$ e o valor não quebra a linha
+  const quebra=(t,w)=>d.splitTextToSize(L(t).replace(/R\$ (?=\d)/g,'R$\u00a0'),w).map(l=>l.replace(/\u00a0/g,' '));
   // Texto corrido, linha a linha, para atravessar páginas
   const txt=(t,n=10,{b,c,x=X,w=W,dep=1.5}={})=>{f(n,b,c);const ls=quebra(t,w);for(const l of ls){if(cabe(alt(n)))f(n,b,c);d.text(l,x,y+n*.3528);y+=alt(n)}y+=dep};
   const tit=(t,h=22)=>{cabe(h);y+=4;f(13,1,AZ2);d.text(L(t),X,y+4.6);y+=9};
@@ -37,10 +38,11 @@ function monta(P,r){
   for(const c of r.caixas)caixa(COR[c.cor],1,[[c.t,18,1],[c.s,11,1],[c.x,10]]);
   for(const b of r.blocos){
     if(b.lin&&!b.lin.length)continue;
-    tit(b.h,b.graf?67:b.normas||b.cab?42:22);if(b.nota)txt(b.nota,9,{c:CZ,dep:2.5});
+    tit(b.h,b.graf?67:b.normas||b.cab||b.partes?42:22);if(b.nota)txt(b.nota,9,{c:CZ,dep:2.5});
     if(b.graf)graf(b.graf);
     if(b.lin)tab(b.cab,b.lin,b.ws||[1,1],b.num);
     if(b.passos)b.passos.forEach((p,k)=>{cabe(16);txt(`${k+1}. ${p[0]}`,10.5,{b:1,dep:.3});txt(p[1],10,{x:X+5,w:W-5,dep:2.6})});
+    if(b.partes)b.partes.forEach(p=>{cabe(18);txt(p[0],10.5,{b:1,dep:.4,c:AZ2});p[1].forEach(x=>{if(x[0]==='•'){cabe(8);f(10);d.text('•',X+1,y+3.5);txt(x.slice(2),10,{x:X+5,w:W-5,dep:1})}else txt(x,10,{dep:1.4})});y+=1.6});
     if(b.lista)b.lista.forEach(p=>{cabe(8);f(10);d.text('•',X+1,y+3.5);txt(p,10,{x:X+5,w:W-5,dep:1})});
     if(b.normas)b.normas.forEach(n=>{cabe(16);txt(n.t,10,{b:1,dep:.2});txt(n.v,10,{dep:.2});if(n.s)txt(n.s,9,{c:CZ,dep:.2});if(n.u){f(8.5,0,[11,92,125]);for(const l of quebra(n.u,W)){if(cabe(alt(8.5)))f(8.5,0,[11,92,125]);d.textWithLink(l,X,y+3,{url:n.u});y+=alt(8.5)}}y+=2.5});
   }
