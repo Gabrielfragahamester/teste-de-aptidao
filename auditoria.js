@@ -105,7 +105,7 @@ function passos(x,M){
   if(x.iMax>x.i)L.push({t:'Taxa aplicada',c:`A conta usa ${pc(x.iMax,2)} ao mês, a maior taxa que o contrato admite, conforme informado. Com ela, a dívida não termina.`});
   ad('Juros do primeiro mês','J = i × S',`${pc(x.im)} × ${rs(x.S0)}`,rs(x.J),'');
   if(E)ad('Juros e encargo','J + E',`${rs(x.J)} + ${rs(E)}`,rs(x.J+E),'');
-  ad('Pagamento exigido no primeiro mês',x.fx?x.pmt?'P = i × SD / [1 - (1 + i)^(-n)] + E':'O = valor fixo informado':'O = maior valor entre m × base e Omin',x.pmt?`Parcela que quita em ${x.pmt} meses: i × SD / [1 - (1 + i)^(-${x.pmt})]${E?' + E':''}`:contaR(x.regra,x.F,x.S0),rs(x.O),x.fx?'O valor não muda com o tamanho da dívida.':'O valor diminui junto com a dívida.');
+  ad('Pagamento exigido no primeiro mês',x.fx?x.pmt?'P = i × SD / [1 - (1 + i)^(-n)] + E':'O = valor fixo informado':'O = maior valor entre m × base e Omin',x.pmt?`Parcela que quita em ${x.pmt} meses: i × SD / [1 - (1 + i)^(-${x.pmt})]${E?' + E':''}`:contaR(x.regra,x.F,x.S0),rs(x.O),x.fx?'O valor não muda com o tamanho da dívida.'+(x.notaO?' '+x.notaO:''):'O valor diminui junto com a dívida.');
   ad('Amortização do primeiro mês',E?'Am = O - E - J':'Am = O - J',`${rs(x.O)}${cE} - ${rs(x.J)}`,rs(x.A),x.A>.005?'O pagamento cobre os juros'+(E?' e o encargo':'')+', e a sobra diminui a dívida.':x.A>=-.005?'O pagamento cobre só os juros'+(E?' e o encargo':'')+'. Nada diminui a dívida.':'O pagamento não cobre os juros'+(E?' e o encargo':'')+'. O que falta entra na dívida e rende juros.');
   if(x.ic!=null)ad('Taxa crítica',x.fx?'i* = (O - E) / S':'i* é a taxa em que O = i* × S + E',x.fx?`(${rs(x.O)}${E?` - ${rs(E)}`:' - R$ 0,00'}) / ${rs(x.S0)}`:`Com ${pc(x.ic)}, juros${E?' e encargo':''} de ${rs(x.ic*x.S0+E)} e pagamento de ${rs(exige(x.regra,x.S0*(1+x.ic)+E,x.S0))}`,pc(x.ic),`A taxa da conta, de ${pc(x.im,p.partes.length>1?4:2)}, é ${Math.abs(x.im-x.ic)<1e-9?'igual a ela':x.im<x.ic?'menor que ela. O saldo diminui.':'maior que ela. O saldo não diminui.'}`);
   if(x.Se!=null)ad('Saldo de equilíbrio','S* = (O - E) / i',`(${rs(x.O)}${E?` - ${rs(E)}`:' - R$ 0,00'}) / ${pc(x.im)}`,rs(x.Se),`O saldo da conta, de ${rs(x.S0)}, é ${x.S0<x.Se-.005?'menor que ele.':x.S0>x.Se+.005?'maior que ele.':'igual a ele.'}`);
@@ -254,6 +254,7 @@ async function xlsx(K){
   lin('Quitação na projeção, em meses','Primeiro mês com saldo zero',x=>pp(x)&&[x.p.fim??'Não quita',x.p.rFim,'int']);
   lin('Total pago até a quitação','Soma dos pagamentos da projeção',x=>pp(x)&&x.p.fim?[x.tot,x.p.rTot]:null);
   lin('O primeiro mês diminui a dívida?','Am > 0',(x,c)=>pp(x)&&[x.A>0?'Sim':'Não',`IF(${c}${rA}>0,"Sim","Não")`,'neg']);
+  if(div.some(x=>x.notaO))lin('Origem do pagamento','O que falta conferir nos documentos',x=>[x.notaO||'',null,'t']);
   lin('Projeção usada','Folha com todos os meses',x=>pp(x)&&[x.p.nome,null,'t']);
   lin(K.rotCl||'Classificação do aplicativo','Texto do resultado, com base também nas respostas sobre os documentos',x=>[x.res||'',null,'neg']);
   // Contraste

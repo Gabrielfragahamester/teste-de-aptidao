@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Teste de aptidão restitutória</title>
-<meta name="versao" content="24/12/2026, código 1717bd3cb9">
+<meta name="versao" content="24/12/2026, código 58b075ffd3">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.bcb.gov.br https://legis.senado.leg.br https://www.in.gov.br; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Pagando tudo em dia, esta dívida termina? Teste gratuito para o cartão de crédito consignado, com calculadora. Funciona sem internet.">
@@ -409,7 +409,7 @@ input::placeholder{text-overflow:ellipsis}input:placeholder-shown{text-overflow:
 <p style="margin-top:18px"><strong>O que o teste não decide.</strong> A aptidão é uma verificação sobre as regras de restituição. O aplicativo não declara abusividade nem nulidade, não apura quanto é devido, não examina informação ou consentimento e não substitui a análise jurídica dos documentos.</p>
 <p class="mut">O método do teste foi desenvolvido em tese de doutorado. Normas conferidas em 23 de dezembro de 2026; confirme a redação vigente na data da dívida antes de citar.</p></footer>
 <script src="relatorio.js?v=5e128360"></script>
-<script src="auditoria.js?v=a0e44f56"></script>
+<script src="auditoria.js?v=01973fac"></script>
 <script src="publicas.js?v=4347a666"></script>
 <script>
 // Várias dívidas do mesmo cartão: lista para preencher e conta do saldo somado, com um só pagamento por mês.
@@ -1529,7 +1529,7 @@ function auditoria(){
   const{M,a,d,sup,nm}=REL,d0=le().d,base=relatorio(),nor=base.blocos.find(b=>b.h==='Normas e fontes')?.normas||[];
   const div=(M?M.L:[{k:0,d,a,cen:REL.CAB?cenario(d,a):null}]).map(x=>{
     const D=x.d,c=contaDe(D,x.a),S=D.C==null?null:D.encOk==='nao'?D.C:D.C+(D.enc||0),pior=c?.nO==='menor pagamento admitido'||D.dif==='ns'&&x.a.r==='fluxo',rg=c?regraAud(D,pior):null,z=c&&S!=null?projeta(S,D.i,D.E,c.f):null;
-    return{nome:n>1?`Dívida ${x.k+1}`:'Dívida',data:D.data,C:D.C,enc:D.enc||0,soma:D.encOk!=='nao',S,i:D.i,pi:D.pi,propria:D.propria?{P:D.P,n:D.n}:null,regra:rg,pmt:rg?.n,so:c?.so,iMax:c?.nJ?D.imax:0,soz:z,pj:c?.pj,app:c&&{S0:c.S,J:c.J,O:c.O,ic:c.ic,Se:c.Se},res:tagR(x),
+    return{nome:n>1?`Dívida ${x.k+1}`:'Dívida',data:D.data,C:D.C,enc:D.enc||0,soma:D.encOk!=='nao',S,i:D.i,pi:D.pi,propria:D.propria?{P:D.P,n:D.n}:null,regra:rg,pmt:rg?.n,so:c?.so,iMax:c?.nJ?D.imax:0,soz:z,pj:c?.pj,app:c&&{S0:c.S,J:c.J,O:c.O,ic:c.ic,Se:c.Se},res:tagR(x),notaO:D.sc&&!D.propria?`O contrato não foi consultado. A conta considera que ${D.vf?'o mínimo da fatura informado':'o desconto informado'} é o pagamento exigido, o que precisa ser conferido no contrato.`:'',
      semConta:D.reg==='nenhuma'?'Nenhum dos documentos lidos traz a regra do pagamento. Não há valor a projetar, e a classificação decorre dessa ausência.':'',
      classe:[...(x.a.hs?.length?[{t:'Hipóteses examinadas',c:hipAud(D,x.a).join('\n')}]:[]),{t:'Classificação',c:`${tagR(x)}${x.a.r==='fluxo'||x.a.r==='indet'?`, ${T[x.a.r][1].toLowerCase()}`:''}. ${x.a.por?`Motivo: ${x.a.por}.`:x.a.falta?.length?`Falta: ${x.a.falta.join('; ')}.`:''}${(q=>q?` Vale ${q}.`:'')(cond0(D,x.a,c))}`}]};
   });
