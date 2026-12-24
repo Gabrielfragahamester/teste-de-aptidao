@@ -59,30 +59,44 @@ function janela(r){
   d.querySelector('[data-f]').addEventListener('click',()=>d.close());d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();
   return d;
 }
-const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),AND=/Android/.test(UA),CEL=IOS||AND;
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),AND=/Android/.test(UA),SAM=/SamsungBrowser/.test(UA),CEL=IOS||AND;
 const aceita=f=>{try{return!!navigator.share&&!!navigator.canShare?.({files:[f]})}catch{return false}};
 // Só o arquivo: com título ou texto, alguns aplicativos deixam o anexo de fora
 const manda=f=>navigator.share({files:[f]});
+// Resumo em imagem: o navegador da Samsung recusa PDF na lista de aplicativos, mas aceita imagem
+async function imagem(r){
+  try{await Promise.all([400,600].map(p=>document.fonts.load(p+' 30px Figtree')))}catch{}
+  const W=1080,M=72,c=document.createElement('canvas'),x=c.getContext('2d'),fam=' Figtree, Arial, sans-serif';let y=0,des=false;
+  const txt=(s,t,o={})=>{x.font=`${o.b?600:400} ${t}px${fam}`;x.fillStyle=o.c||'#0d1719';const L=[];let l='';for(const p of String(s).replace(/\u00a0/g,' ').split(' ')){const n=l?l+' '+p:p;if(x.measureText(n).width>W-2*M&&l){L.push(l);l=p}else l=n}L.push(l);for(const q of L){y+=t*1.38;if(des)x.fillText(q,M,y-t*.32)}y+=o.d??14};
+  const faz=()=>{y=0;let h0=0;const cx=r.caixas[0],cor={apto:'#00505f',inapto:'#c2281d',inc:'#ffcf4d'}[cx.cor]||'#00505f',ci=cx.cor==='inc'?'#2b2100':'#fff';
+    const topo=()=>{y=56;txt(r.titulo,32,{c:ci,d:26});txt(cx.t,84,{b:1,c:ci,d:14});if(cx.s)txt(cx.s,32,{c:ci});if(cx.x)txt(cx.x,38,{c:ci,d:44});return y};
+    const v=des;des=false;h0=topo();des=v;if(des){x.fillStyle=cor;x.fillRect(0,0,W,h0);topo()}y=h0+40;
+    for(const[t,v]of r.simples||[]){txt(t,30,{b:1,c:'#00505f',d:4});txt(v,36,{d:32})}
+    if(!r.simples)for(const b of r.blocos.filter(b=>b.lin&&!b.num).slice(0,2)){txt(b.h,34,{b:1,c:'#00505f',d:10});for(const l of b.lin.slice(0,10))txt(l.slice(0,2).join(': '),32,{d:8});y+=22}
+    for(const b of r.caixas.slice(1)){txt(b.t,34,{b:1,d:6});txt(b.x,32,{d:30})}
+    txt('Simulação feita com os dados informados. Não substitui perícia, orientação de advogado nem decisão judicial. O relatório completo está no PDF.',26,{c:'#55646a',d:8});txt(r.url+' · '+r.quando,26,{c:'#55646a',d:48})};
+  faz();const H=Math.ceil(y);c.width=W;c.height=H;x.fillStyle='#fff';x.fillRect(0,0,W,H);des=true;faz();
+  return new File([await new Promise(k=>c.toBlob(k,'image/png'))],r.arquivo+'.png',{type:'image/png'});
+}
 // O texto vai no endereço do WhatsApp: nunca incluir respostas nem resultado
-function opcoes(d,f,r,erro){
+function opcoes(d,f,r,erro,img){
   const c=d.querySelector('.env-c'),b=d.querySelector('.env-b'),fe=b.querySelector('[data-f]'),tx=encodeURIComponent('Segue o relatório em PDF: '+r.titulo+'.');
   b.querySelectorAll(':scope > :not([data-f])').forEach(e=>e.remove());
   const bot=(t,g,p)=>{const e=document.createElement('button');e.type='button';e.textContent=t;if(p)e.className='env-p';e.addEventListener('click',g);fe.before(e);return e};
   const lk=(t,u,n,p)=>{const a=document.createElement('a');a.textContent=t;a.href=u;if(p)a.className='env-p';if(n){a.target='_blank';a.rel='noopener noreferrer'}fe.before(a);return a};
   const salvar=p=>bot('Salvar o PDF',e=>{baixa(f);e.currentTarget.textContent='Salvar de novo'},p);
-  if(aceita(f)){
-    c.innerHTML=erro?'<p>A lista de aplicativos não abriu. Toque em tentar de novo. Se continuar, feche esta página, abra outra vez e repita, ou salve o PDF e anexe na conversa.</p><p class="env-n"></p>':'<p>O PDF está pronto. Toque no botão e escolha o WhatsApp, o e-mail ou outro aplicativo. O arquivo já vai anexado.</p>';
-    if(erro)c.querySelector('.env-n').textContent='Motivo informado pelo aparelho: '+erro+'.';
-    bot(erro?'Tentar de novo':'Escolher o aplicativo',()=>manda(f).then(()=>d.close(),e=>{if(e.name!=='AbortError')opcoes(d,f,r,e.name)}),1).focus();
-    if(erro)salvar();
+  if(aceita(f)&&!erro){
+    c.innerHTML='<p>O PDF está pronto. Toque no botão e escolha o WhatsApp, o e-mail ou outro aplicativo. O arquivo já vai anexado.</p>';
+    bot('Escolher o aplicativo',()=>manda(f).then(()=>d.close(),e=>{if(e.name!=='AbortError')opcoes(d,f,r,e.name,img)}),1).focus();
     return;
   }
   if(CEL){
-    const nav=IOS?'Safari':'Chrome',end=r.url+(location.pathname.endsWith('calculadora.html')?'/calculadora.html':'/');
-    c.innerHTML=`<p><strong>O navegador em que esta página está aberta não deixa anexar arquivos.</strong> Isso é comum quando o link é aberto dentro de outro aplicativo.</p><p>Para escolher o contato com o PDF já anexado, abra esta página no ${nav}. Como nada fica guardado, será preciso preencher de novo.</p><p>Para não preencher de novo, salve o PDF, abra o WhatsApp e anexe o arquivo pelo clipe da conversa.</p>`;
-    salvar(1).focus();
+    const nav=IOS?'Safari':'Chrome',end=r.url+(/\/(calculadora|taxa-critica)\.html$/.exec(location.pathname)?.[0]||'/');let dados='';try{dados='#r='+Transfere.pega()}catch{}
+    c.innerHTML=`<p><strong>${SAM?'O navegador da Samsung não anexa PDF.':'Este navegador não anexou o PDF.'}</strong> Escolha outro caminho:</p><ol><li><b>Pelo ${nav}:</b> a página abre lá com seus dados já preenchidos, e o PDF vai anexado.</li>${img&&aceita(img)?'<li><b>Em imagem:</b> o resumo do resultado vai anexado como foto.</li>':''}<li><b>Salvando o PDF:</b> depois de salvar, abra o WhatsApp ou o e-mail e anexe o arquivo pelo clipe.</li></ol><p class="env-n" role="status"></p>`;
+    const a=lk('Enviar o PDF pelo '+nav,IOS?'x-safari-https://'+end+dados:`intent://${end}${dados}#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent('https://'+end)};end`,0,1);a.focus();
+    if(img&&aceita(img))bot('Enviar o resumo em imagem',()=>manda(img).then(()=>d.close(),e=>{if(e.name!=='AbortError')c.querySelector('.env-n').textContent='A imagem também não foi aceita. Salve o PDF e anexe na conversa.'}));
+    salvar();
     lk('Abrir o WhatsApp','whatsapp://send?text='+tx);
-    lk('Abrir no '+nav,IOS?'x-safari-https://'+end:`intent://${end}#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent('https://'+end)};end`);
     return;
   }
   c.innerHTML='<p>Neste computador, o navegador não anexa o arquivo sozinho. Envie desta forma:</p><ol><li>Salve o PDF.</li><li>Abra o WhatsApp ou o seu e-mail e escolha para quem enviar.</li><li>Anexe o arquivo <strong></strong>.</li></ol>';
@@ -91,16 +105,16 @@ function opcoes(d,f,r,erro){
 // PDF feito de antemão, refeito quando os dados mudam
 let pronto=null,vez=0,espera;
 const chave=r=>JSON.stringify({...r,quando:''});
-async function adianta(g){const n=++vez;try{const r=g(),k=chave(r);if(pronto?.k===k)return;const f=await arquivo(r);if(n===vez)pronto={k,f}}catch{}}
+async function adianta(g){const n=++vez;try{const r=g(),k=chave(r);if(pronto?.k===k)return;const f=await arquivo(r),img=CEL?await imagem(r).catch(()=>null):null;if(n===vez)pronto={k,f,img}}catch{}}
 self.Relatorio={
   prepara:g=>{carrega().catch(()=>{});if(g){clearTimeout(espera);espera=setTimeout(()=>adianta(g),500)}},
   async salva(r,aviso){aviso('Preparando o PDF.');try{baixa(await arquivo(r));aviso('PDF salvo.')}catch{aviso(ERRO)}},
   async envia(r,aviso){
     aviso('');
     // Com o PDF pronto, o primeiro toque já abre a lista de aplicativos do aparelho
-    if(pronto?.k===chave(r)&&aceita(pronto.f)){const f=pronto.f;try{await manda(f)}catch(e){if(e.name!=='AbortError')opcoes(janela(r),f,r,e.name)}return}
+    if(pronto?.k===chave(r)&&aceita(pronto.f)){const f=pronto.f;try{await manda(f)}catch(e){if(e.name!=='AbortError')opcoes(janela(r),f,r,e.name,pronto?.img)}return}
     const d=janela(r);
-    try{const f=pronto?.k===chave(r)?pronto.f:await arquivo(r);if(d.open)opcoes(d,f,r)}catch{if(d.open)d.querySelector('.env-c').innerHTML=`<p>${ERRO}</p>`}
+    try{const ok=pronto?.k===chave(r),f=ok?pronto.f:await arquivo(r),img=ok?pronto.img:CEL?await imagem(r).catch(()=>null):null;if(d.open)opcoes(d,f,r,'',img)}catch{if(d.open)d.querySelector('.env-c').innerHTML=`<p>${ERRO}</p>`}
   }
 };
 })();

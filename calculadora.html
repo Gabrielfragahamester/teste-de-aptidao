@@ -86,7 +86,7 @@ table{font-size:16px}th,td{border:0;border-top:1px solid var(--lin);padding:14px
 /* Celular e tablet: nada pode passar da largura da tela. Carregado por último nas duas páginas */
 html{overflow-x:hidden}@supports(overflow:clip){html{overflow-x:clip}}@supports(-webkit-touch-callout:none){html{-webkit-text-size-adjust:100%}}
 body{overflow-wrap:break-word}img,svg,video{max-width:100%}
-h1,h2,h3,.top strong,summary,label{hyphens:auto;-webkit-hyphens:auto}#home h1{hyphens:manual;-webkit-hyphens:manual}
+h1,h2,h3,summary,label,p,span{hyphens:manual;-webkit-hyphens:manual}@media(max-width:360px){#quiz h1{font-size:29px}}
 input,select,textarea{max-width:100%;min-width:0}input[type=date]{-webkit-appearance:none;appearance:none;display:block}input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 .top .w{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}.top a,.top button,#b-volta{flex:none}.top strong{flex:1 1 0}
 .mods section>svg{width:100%;object-fit:contain}
@@ -118,7 +118,7 @@ input::placeholder{text-overflow:ellipsis}input:placeholder-shown{text-overflow:
 <section id="prj"><h2>Projeção mês a mês</h2><div class="s"><table id="tp"></table></div><div class="ac"><button type="button" id="mais">Mostrar todos os meses</button><button class="p" type="button" data-pdf="salva">Salvar em PDF</button><button type="button" data-pdf="envia">Enviar por WhatsApp ou e-mail</button><button type="button" id="cop">Copiar a memória de cálculo</button><span id="ok" role="status"></span></div></section>
 </main>
 <footer><div class="w"><p><strong>Isto é a conta, e não a classificação da dívida.</strong> Antes de concluir, procure no contrato e nas normas da época regra que obrigue a quitar todo o saldo e faça o teste completo. A calculadora não declara abusividade nem nulidade e não apura quanto é devido.</p><p>Convenção: juros mensais sobre o saldo anterior, pagamento no fim do mês, sem novos saques e sem arredondamento intermediário. O que você digita não é enviado nem guardado. Não escreva dados que identifiquem pessoas.</p></div></footer>
-<script src="relatorio.js?v=84ced664"></script>
+<script src="relatorio.js?v=53f4518e"></script>
 <script>
 // Várias dívidas do mesmo cartão: lista para preencher e conta do saldo somado, com um só pagamento por mês.
 // Conta: saldo novo = saldo anterior + juros + encargo + dívida nova - pagamento. As dívidas posteriores não entram no exame de cada uma.
@@ -272,5 +272,7 @@ function relatorio(){
 document.querySelectorAll('[data-pdf]').forEach(b=>b.addEventListener('click',()=>Relatorio[b.dataset.pdf](relatorio(),m=>{$('ok').textContent=m})));
 Relatorio.prepara(relatorio);for(const e of['input','change','click'])$('fm').addEventListener(e,()=>Relatorio.prepara(relatorio));
 carrega('d2');
-}</script><script src="app.js?v=30de668d"></script>
+}</script><script src="dinheiro.js?v=4ec578e3"></script>
+<script src="transfere.js?v=f1fa9aaf"></script>
+<script src="app.js?v=30de668d"></script>
 </body></html>
