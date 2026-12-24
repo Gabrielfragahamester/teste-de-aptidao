@@ -52,21 +52,39 @@ function monta(P,r){
 const arquivo=async r=>{const P=await carrega(),b=monta(P,r).output('blob'),dt=new Date(),z=n=>String(n).padStart(2,'0');return new File([b],`${r.arquivo}-${dt.getFullYear()}-${z(dt.getMonth()+1)}-${z(dt.getDate())}-${z(dt.getHours())}h${z(dt.getMinutes())}.pdf`,{type:'application/pdf'})};
 const baixa=f=>{const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)};
 const ERRO='Não foi possível gerar o PDF. Atualize a página e tente de novo.';
-// Sem envio de arquivos no navegador: salva o PDF e abre o canal escolhido para a pessoa anexar
-function janela(f,r){
-  const as=encodeURIComponent(r.titulo+': relatório em PDF'),d=document.createElement('dialog');d.className='env';
-  d.innerHTML=`<h2>PDF salvo neste aparelho</h2><p>Este navegador não anexa o arquivo sozinho. Escolha por onde enviar e anexe o arquivo <strong></strong>, que está na pasta de downloads.</p><div><a href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">Abrir o WhatsApp</a><a href="mailto:?subject=${as}">Abrir o e-mail</a><button type="button">Fechar</button></div>`;
-  d.querySelector('strong').textContent=f.name;d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();
+// Janela de envio. O PDF fica pronto antes do toque que abre a lista de aplicativos, porque o celular recusa o envio pedido depois de uma espera.
+function janela(r){
+  const d=document.createElement('dialog');d.className='env';d.setAttribute('aria-labelledby','env-t');
+  d.innerHTML='<h2 id="env-t" tabindex="-1">Enviar o PDF</h2><div class="env-c" role="status"><p>Preparando o PDF.</p></div><div class="env-b"><button type="button" data-f>Fechar</button></div>';
+  d.querySelector('[data-f]').addEventListener('click',()=>d.close());d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();
+  return d;
+}
+// O texto vai no endereço do WhatsApp e do e-mail: nunca incluir respostas nem resultado
+function opcoes(d,f,r,falha){
+  const c=d.querySelector('.env-c'),b=d.querySelector('.env-b'),fe=b.querySelector('[data-f]'),tx=encodeURIComponent('Segue o relatório em PDF: '+r.titulo+'.'),as=encodeURIComponent(r.titulo+': relatório em PDF');
+  const pode=!falha&&!!navigator.share&&!!navigator.canShare?.({files:[f]});
+  b.querySelectorAll(':scope > :not([data-f])').forEach(e=>e.remove());
+  const bot=(t,g,p)=>{const e=document.createElement('button');e.type='button';e.textContent=t;if(p)e.className='env-p';e.addEventListener('click',g);fe.before(e);return e};
+  const manual=()=>opcoes(d,f,r,'pedido');
+  if(pode){
+    c.innerHTML='<p>O PDF está pronto. Toque no botão abaixo e escolha o WhatsApp, o e-mail ou outro aplicativo. O arquivo já vai anexado.</p>';
+    // Só o arquivo: com título ou texto, alguns aplicativos deixam o anexo de fora
+    bot('Escolher o aplicativo',()=>{navigator.share({files:[f]}).then(()=>d.close(),e=>{if(e.name!=='AbortError')opcoes(d,f,r,'erro')})},1).focus();
+    bot('Anexar eu mesmo',manual);
+    return;
+  }
+  c.innerHTML=`${falha==='erro'?'<p>O aparelho não abriu a lista de aplicativos. Envie desta forma:</p>':falha?'':'<p>Este navegador não anexa o arquivo sozinho. Envie desta forma:</p>'}<ol><li>Salve o PDF neste aparelho.</li><li>Abra o WhatsApp ou o e-mail e escolha para quem enviar.</li><li>Anexe o arquivo <strong></strong>.</li></ol><p class="env-n">Se o PDF não for salvo, abra esta página no Safari ou no Chrome. Alguns aplicativos, como o WhatsApp e o Instagram, abrem os links em um navegador próprio, que pode bloquear arquivos.</p>`;
+  c.querySelector('strong').textContent=f.name;
+  bot('Salvar o PDF',e=>{baixa(f);e.currentTarget.textContent='Salvar de novo'},1).focus();
+  const lk=(t,u,n)=>{const a=document.createElement('a');a.textContent=t;a.href=u;if(n){a.target='_blank';a.rel='noopener noreferrer'}fe.before(a)};
+  lk('Abrir o WhatsApp','https://wa.me/?text='+tx,1);lk('Abrir o e-mail',`mailto:?subject=${as}&body=${tx}`);
 }
 self.Relatorio={
   prepara:()=>carrega().catch(()=>{}),
   async salva(r,aviso){aviso('Preparando o PDF.');try{baixa(await arquivo(r));aviso('PDF salvo.')}catch{aviso(ERRO)}},
-  // No celular, abre a lista de aplicativos do aparelho com o PDF anexado
   async envia(r,aviso){
-    aviso('Preparando o PDF.');let f;
-    try{f=await arquivo(r)}catch{return aviso(ERRO)}
-    if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],title:r.titulo});return aviso('')}catch(e){if(e.name==='AbortError')return aviso('')}}
-    baixa(f);aviso('');janela(f,r);
+    aviso('');const d=janela(r);
+    try{const f=await arquivo(r);if(d.open)opcoes(d,f,r)}catch{if(d.open)d.querySelector('.env-c').innerHTML=`<p>${ERRO}</p>`}
   }
 };
 })();
