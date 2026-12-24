@@ -65,7 +65,7 @@ body{font-family:Inter,Arial,sans-serif}h1,h2,#r strong{font-weight:600;letter-s
 <section id="prj"><h2>Projeção mês a mês</h2><div class="s"><table id="tp"></table></div><div class="ac"><button type="button" id="mais">Mostrar todos os meses</button><button class="p" type="button" data-pdf="salva">Salvar em PDF</button><button type="button" data-pdf="envia">Enviar o PDF</button><button type="button" id="cop">Copiar a memória de cálculo</button><span id="ok" role="status"></span></div></section>
 </main>
 <footer><div class="w"><p><strong>Isto é a conta, e não a classificação da dívida.</strong> Antes de concluir, procure no contrato e nas normas da época regra que obrigue a quitar todo o saldo e faça o teste completo. A calculadora não declara abusividade nem nulidade e não apura quanto é devido.</p><p>Convenção: juros mensais sobre o saldo anterior, pagamento no fim do mês, sem novos saques e sem arredondamento intermediário. O que você digita não é enviado nem guardado. Não escreva dados que identifiquem pessoas.</p></div></footer>
-<script src="relatorio.js"></script>
+<script src="relatorio.js?v=1801369e"></script>
 <script>
 // Várias dívidas do mesmo cartão: lista para preencher e conta do saldo somado, com um só pagamento por mês.
 // Conta: saldo novo = saldo anterior + juros + encargo + dívida nova - pagamento. As dívidas posteriores não entram no exame de cada uma.
@@ -219,5 +219,5 @@ function relatorio(){
 document.querySelectorAll('[data-pdf]').forEach(b=>b.addEventListener('click',()=>Relatorio[b.dataset.pdf](relatorio(),m=>{$('ok').textContent=m})));
 Relatorio.prepara();
 carrega('d2');
-}</script><script src="app.js"></script>
+}</script><script src="app.js?v=30de668d"></script>
 </body></html>
