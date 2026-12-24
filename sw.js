@@ -1,5 +1,5 @@
 // Guarda o aplicativo no aparelho. Com internet, busca a versão mais nova; sem internet, usa a cópia.
-const V='aptidao-38f2be4598',F=['./','index.html','calculadora.html','app.js','relatorio.js','jspdf.min.js','manifest.webmanifest','icone-192.png','icone-512.png','apple-touch-icon.png'];
+const V='aptidao-e6798c0652',F=['./','index.html','calculadora.html','app.js','relatorio.js','jspdf.min.js','manifest.webmanifest','icone-192.png','icone-512.png','apple-touch-icon.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('aptidao-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{

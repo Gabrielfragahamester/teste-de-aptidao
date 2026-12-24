@@ -59,32 +59,48 @@ function janela(r){
   d.querySelector('[data-f]').addEventListener('click',()=>d.close());d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();
   return d;
 }
-// O texto vai no endereço do WhatsApp e do e-mail: nunca incluir respostas nem resultado
-function opcoes(d,f,r,falha){
-  const c=d.querySelector('.env-c'),b=d.querySelector('.env-b'),fe=b.querySelector('[data-f]'),tx=encodeURIComponent('Segue o relatório em PDF: '+r.titulo+'.'),as=encodeURIComponent(r.titulo+': relatório em PDF');
-  const pode=!falha&&!!navigator.share&&!!navigator.canShare?.({files:[f]});
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),AND=/Android/.test(UA),CEL=IOS||AND;
+const aceita=f=>{try{return!!navigator.share&&!!navigator.canShare?.({files:[f]})}catch{return false}};
+// Só o arquivo: com título ou texto, alguns aplicativos deixam o anexo de fora
+const manda=f=>navigator.share({files:[f]});
+// O texto vai no endereço do WhatsApp: nunca incluir respostas nem resultado
+function opcoes(d,f,r,erro){
+  const c=d.querySelector('.env-c'),b=d.querySelector('.env-b'),fe=b.querySelector('[data-f]'),tx=encodeURIComponent('Segue o relatório em PDF: '+r.titulo+'.');
   b.querySelectorAll(':scope > :not([data-f])').forEach(e=>e.remove());
   const bot=(t,g,p)=>{const e=document.createElement('button');e.type='button';e.textContent=t;if(p)e.className='env-p';e.addEventListener('click',g);fe.before(e);return e};
-  const manual=()=>opcoes(d,f,r,'pedido');
-  if(pode){
-    c.innerHTML='<p>O PDF está pronto. Toque no botão abaixo e escolha o WhatsApp, o e-mail ou outro aplicativo. O arquivo já vai anexado.</p>';
-    // Só o arquivo: com título ou texto, alguns aplicativos deixam o anexo de fora
-    bot('Escolher o aplicativo',()=>{navigator.share({files:[f]}).then(()=>d.close(),e=>{if(e.name!=='AbortError')opcoes(d,f,r,'erro')})},1).focus();
-    bot('Anexar eu mesmo',manual);
+  const lk=(t,u,n,p)=>{const a=document.createElement('a');a.textContent=t;a.href=u;if(p)a.className='env-p';if(n){a.target='_blank';a.rel='noopener noreferrer'}fe.before(a);return a};
+  const salvar=p=>bot('Salvar o PDF',e=>{baixa(f);e.currentTarget.textContent='Salvar de novo'},p);
+  if(aceita(f)){
+    c.innerHTML=erro?'<p>A lista de aplicativos não abriu. Toque em tentar de novo. Se continuar, feche esta página, abra outra vez e repita, ou salve o PDF e anexe na conversa.</p><p class="env-n"></p>':'<p>O PDF está pronto. Toque no botão e escolha o WhatsApp, o e-mail ou outro aplicativo. O arquivo já vai anexado.</p>';
+    if(erro)c.querySelector('.env-n').textContent='Motivo informado pelo aparelho: '+erro+'.';
+    bot(erro?'Tentar de novo':'Escolher o aplicativo',()=>manda(f).then(()=>d.close(),e=>{if(e.name!=='AbortError')opcoes(d,f,r,e.name)}),1).focus();
+    if(erro)salvar();
     return;
   }
-  c.innerHTML=`${falha==='erro'?'<p>O aparelho não abriu a lista de aplicativos. Envie desta forma:</p>':falha?'':'<p>Este navegador não anexa o arquivo sozinho. Envie desta forma:</p>'}<ol><li>Salve o PDF neste aparelho.</li><li>Abra o WhatsApp ou o e-mail e escolha para quem enviar.</li><li>Anexe o arquivo <strong></strong>.</li></ol><p class="env-n">Se o PDF não for salvo, abra esta página no Safari ou no Chrome. Alguns aplicativos, como o WhatsApp e o Instagram, abrem os links em um navegador próprio, que pode bloquear arquivos.</p>`;
-  c.querySelector('strong').textContent=f.name;
-  bot('Salvar o PDF',e=>{baixa(f);e.currentTarget.textContent='Salvar de novo'},1).focus();
-  const lk=(t,u,n)=>{const a=document.createElement('a');a.textContent=t;a.href=u;if(n){a.target='_blank';a.rel='noopener noreferrer'}fe.before(a)};
-  lk('Abrir o WhatsApp','https://wa.me/?text='+tx,1);lk('Abrir o e-mail',`mailto:?subject=${as}&body=${tx}`);
+  if(CEL){
+    const nav=IOS?'Safari':'Chrome',end=r.url+(location.pathname.endsWith('calculadora.html')?'/calculadora.html':'/');
+    c.innerHTML=`<p><strong>O navegador em que esta página está aberta não deixa anexar arquivos.</strong> Isso é comum quando o link é aberto dentro de outro aplicativo.</p><p>Para escolher o contato com o PDF já anexado, abra esta página no ${nav}. Como nada fica guardado, será preciso preencher de novo.</p><p>Para não preencher de novo, salve o PDF, abra o WhatsApp e anexe o arquivo pelo clipe da conversa.</p>`;
+    salvar(1).focus();
+    lk('Abrir o WhatsApp','whatsapp://send?text='+tx);
+    lk('Abrir no '+nav,IOS?'x-safari-https://'+end:`intent://${end}#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent('https://'+end)};end`);
+    return;
+  }
+  c.innerHTML='<p>Neste computador, o navegador não anexa o arquivo sozinho. Envie desta forma:</p><ol><li>Salve o PDF.</li><li>Abra o WhatsApp ou o seu e-mail e escolha para quem enviar.</li><li>Anexe o arquivo <strong></strong>.</li></ol>';
+  c.querySelector('strong').textContent=f.name;salvar(1).focus();lk('Abrir o WhatsApp Web','https://wa.me/?text='+tx,1);
 }
+// PDF feito de antemão, refeito quando os dados mudam
+let pronto=null,vez=0,espera;
+const chave=r=>JSON.stringify({...r,quando:''});
+async function adianta(g){const n=++vez;try{const r=g(),k=chave(r);if(pronto?.k===k)return;const f=await arquivo(r);if(n===vez)pronto={k,f}}catch{}}
 self.Relatorio={
-  prepara:()=>carrega().catch(()=>{}),
+  prepara:g=>{carrega().catch(()=>{});if(g){clearTimeout(espera);espera=setTimeout(()=>adianta(g),500)}},
   async salva(r,aviso){aviso('Preparando o PDF.');try{baixa(await arquivo(r));aviso('PDF salvo.')}catch{aviso(ERRO)}},
   async envia(r,aviso){
-    aviso('');const d=janela(r);
-    try{const f=await arquivo(r);if(d.open)opcoes(d,f,r)}catch{if(d.open)d.querySelector('.env-c').innerHTML=`<p>${ERRO}</p>`}
+    aviso('');
+    // Com o PDF pronto, o primeiro toque já abre a lista de aplicativos do aparelho
+    if(pronto?.k===chave(r)&&aceita(pronto.f)){const f=pronto.f;try{await manda(f)}catch(e){if(e.name!=='AbortError')opcoes(janela(r),f,r,e.name)}return}
+    const d=janela(r);
+    try{const f=pronto?.k===chave(r)?pronto.f:await arquivo(r);if(d.open)opcoes(d,f,r)}catch{if(d.open)d.querySelector('.env-c').innerHTML=`<p>${ERRO}</p>`}
   }
 };
 })();

@@ -83,6 +83,27 @@ table{font-size:16px}th,td{border:0;border-top:1px solid var(--lin);padding:14px
 .dvl{border-radius:24px;padding:20px}.dvg input,.dvg select{border:0;height:54px;background:var(--bg)}.dvh button{color:var(--slate);text-decoration:none;font-weight:600}
 @media(min-width:821px){.g>div:last-child{position:sticky;top:20px}}
 @media(max-width:820px){.g{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.f{grid-template-columns:minmax(0,1fr) 136px}.f input,.f select{padding-inline:12px}table{font-size:15px}th,td{padding:12px 6px}.ex button,.ac button{flex:1 1 100%}}
+/* Celular e tablet: nada pode passar da largura da tela. Carregado por último nas duas páginas */
+html{overflow-x:hidden}@supports(overflow:clip){html{overflow-x:clip}}@supports(-webkit-touch-callout:none){html{-webkit-text-size-adjust:100%}}
+body{overflow-wrap:break-word}img,svg,video{max-width:100%}
+h1,h2,h3,.top strong,summary,label{hyphens:auto;-webkit-hyphens:auto}#home h1{hyphens:manual;-webkit-hyphens:manual}
+input,select,textarea{max-width:100%;min-width:0}input[type=date]{-webkit-appearance:none;appearance:none;display:block}input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+.top .w{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}.top a,.top button,#b-volta{flex:none}.top strong{flex:1 1 0}
+.mods section>svg{width:100%;object-fit:contain}
+.k strong,.dif strong{overflow-wrap:anywhere}.k{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.s table{min-width:0}
+@media(max-width:760px){.top .ncal{display:none}}
+@media(max-width:1100px){
+#tdv,#tdv tbody{display:block}#tdv thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#tdv tbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}#tdv tr{display:block;background:var(--pan);border-radius:24px;padding:18px 20px}
+#tdv th,#tdv td{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;text-align:right;border-top:1px solid var(--lin);min-width:0}#tdv tbody th{border:0;font-size:19px;padding-top:0;justify-content:flex-start}#tdv tbody th::before{content:"Dívida "attr(data-n);display:none}
+#tdv td::before{content:attr(data-l);color:var(--mut);text-align:left;flex:1 1 0}#tdv td{font-weight:600}}
+@media(max-width:599px){#tp{font-size:14px;letter-spacing:-.02em}#tp th,#tp td{padding:11px 3px}#tp th:first-child{padding-left:0}#tp td:last-child,#tp th:last-child{padding-right:0}#tp thead th{font-size:13px;line-height:1.2;vertical-align:bottom}#th{font-size:15px}#hip #th th,#hip #th td{padding-inline:5px}
+#res .v h1{font-size:clamp(46px,15.2vw,72px)}.dv summary{flex-wrap:wrap;gap:8px 12px}.dv .dn{flex:1 1 180px}}
+@media(max-width:380px){.top strong{font-size:15px}.top a,.top button{padding-inline:12px;font-size:14px}#quiz .nav .p{padding-inline:12px;min-width:0}#b-volta{padding-inline:16px}.f{grid-template-columns:minmax(0,1fr) 122px;gap:10px}.f input,.f select{font-size:17px}#cp{padding-inline:14px}}
+/* Celular deitado: menos altura, barra de botões baixa */
+@media(max-height:480px) and (orientation:landscape){.top .w{min-height:54px}#quiz .nav .p,#b-volta{min-height:48px}#quiz .nav{padding-block:6px max(6px,env(safe-area-inset-bottom))}#home h1{font-size:clamp(36px,6vw,54px)}}
+input::placeholder{text-overflow:ellipsis}input:placeholder-shown{text-overflow:ellipsis}@media(max-width:480px){#quiz .nav .p{min-width:0}}
 .top{padding:0}.top .w{display:flex;align-items:center}</style></head><body>
 <header class="top"><div class="w"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#00505f"/><g fill="#8ff0dd"><rect x="9" y="10" width="5" height="20" rx="2.5"/><rect x="17.5" y="16" width="5" height="14" rx="2.5"/><rect x="26" y="23" width="5" height="7" rx="2.5"/></g></svg><strong>Teste de aptidão restitutória</strong><a href="./">Início</a></div></header>
 <header class="hc"><div class="w"><h1>Calculadora</h1><p>Se o consumidor pagar em dia tudo o que o contrato exige e não voltar a usar o crédito, esta dívida termina?</p></div></header>
@@ -94,10 +115,10 @@ table{font-size:16px}th,td{border:0;border-top:1px solid var(--lin);padding:14px
 <section id="dvc" hidden><h2>Cada dívida</h2><p>O saldo somado inclui o que restaria das dívidas anteriores, com tudo pago em dia. As posteriores ficam fora da conta de cada uma.</p><div class="s"><table id="tdv"></table></div></section>
 <section id="hip"><h2>A resposta muda em outra hipótese?</h2><div class="s"><table id="th"></table></div><p id="hc" style="margin-top:10px"></p></section>
 <section id="par"><h2>Parcela que quitaria a dívida</h2><div style="max-width:560px"><div class="f"><label for="n">Prazo, em meses</label><small>De 1 a 600</small><input id="n" inputmode="numeric" value="48"></div></div><p id="pq" style="margin-top:12px"></p></section>
-<section id="prj"><h2>Projeção mês a mês</h2><div class="s"><table id="tp"></table></div><div class="ac"><button type="button" id="mais">Mostrar todos os meses</button><button class="p" type="button" data-pdf="salva">Salvar em PDF</button><button type="button" data-pdf="envia">Enviar o PDF</button><button type="button" id="cop">Copiar a memória de cálculo</button><span id="ok" role="status"></span></div></section>
+<section id="prj"><h2>Projeção mês a mês</h2><div class="s"><table id="tp"></table></div><div class="ac"><button type="button" id="mais">Mostrar todos os meses</button><button class="p" type="button" data-pdf="salva">Salvar em PDF</button><button type="button" data-pdf="envia">Enviar por WhatsApp ou e-mail</button><button type="button" id="cop">Copiar a memória de cálculo</button><span id="ok" role="status"></span></div></section>
 </main>
 <footer><div class="w"><p><strong>Isto é a conta, e não a classificação da dívida.</strong> Antes de concluir, procure no contrato e nas normas da época regra que obrigue a quitar todo o saldo e faça o teste completo. A calculadora não declara abusividade nem nulidade e não apura quanto é devido.</p><p>Convenção: juros mensais sobre o saldo anterior, pagamento no fim do mês, sem novos saques e sem arredondamento intermediário. O que você digita não é enviado nem guardado. Não escreva dados que identifiquem pessoas.</p></div></footer>
-<script src="relatorio.js?v=57a4c67c"></script>
+<script src="relatorio.js?v=84ced664"></script>
 <script>
 // Várias dívidas do mesmo cartão: lista para preencher e conta do saldo somado, com um só pagamento por mês.
 // Conta: saldo novo = saldo anterior + juros + encargo + dívida nova - pagamento. As dívidas posteriores não entram no exame de cada uma.
@@ -211,7 +232,7 @@ function des(){
    parada:['n',`O pagamento cobre só ${en}`,'A dívida não diminui.'],
    residuo:['n','A dívida diminui, mas não chega a zero','O pagamento cai junto com o saldo.'],
    longa:['n','A dívida não termina em 360 meses','A projeção vai até esse limite.']}[c.k];
-  if(V2){R[1]=c.n?`O conjunto termina em ${c.n} ${c.n===1?'mês':'meses'}`:({cresce:'O pagamento não cobre os juros do conjunto',parada:'O pagamento cobre só os juros do conjunto',residuo:'O conjunto diminui, mas não chega a zero',longa:'O conjunto não termina em 360 meses'})[c.k];R[2]+=` Conta feita sobre o saldo somado das ${V2.L.length} dívidas, de ${rs(c.S)}, na data da última.`;$('tdv').innerHTML='<thead><tr>'+COLV.map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>'+V2.L.map(x=>'<tr>'+linV(x).map((y,k)=>k?`<td>${y}</td>`:`<th>${y}</th>`).join('')+'</tr>').join('')+'</tbody>'}
+  if(V2){R[1]=c.n?`O conjunto termina em ${c.n} ${c.n===1?'mês':'meses'}`:({cresce:'O pagamento não cobre os juros do conjunto',parada:'O pagamento cobre só os juros do conjunto',residuo:'O conjunto diminui, mas não chega a zero',longa:'O conjunto não termina em 360 meses'})[c.k];R[2]+=` Conta feita sobre o saldo somado das ${V2.L.length} dívidas, de ${rs(c.S)}, na data da última.`;$('tdv').innerHTML='<thead><tr>'+COLV.map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>'+V2.L.map(x=>'<tr>'+linV(x).map((y,k)=>k?`<td data-l="${COLV[k]}">${y}</td>`:`<th><span class="sal">Dívida </span>${y}</th>`).join('')+'</tr>').join('')+'</tbody>'}
   r.dataset.k=R[0];r.innerHTML=`<strong>${R[1]}</strong><p>${R[2]}</p>`;
   if(d.ant)$('nt').textContent+=' A conta vale para o conjunto das dívidas que dividem o pagamento.';
   const J=c.J+d.E,mx=Math.max(J,c.O);
@@ -249,7 +270,7 @@ function relatorio(){
     {h:'Projeção mês a mês',nota:(n===c.L.length&&c.n?'Até a quitação.':`Primeiros ${n} meses.`)+' Valores em reais. Juros mensais sobre o saldo anterior, pagamento no fim do mês, sem arredondamento intermediário.',cab:['Mês','Saldo anterior','Juros','Encargo','Pagamento','Saldo final'],lin:c.L.slice(0,n).map(x=>[String(x[0]),...x.slice(1).map(v=>fmt(v))]),ws:[.6,1.3,1.1,1,1.2,1.3],num:1}]};
 }
 document.querySelectorAll('[data-pdf]').forEach(b=>b.addEventListener('click',()=>Relatorio[b.dataset.pdf](relatorio(),m=>{$('ok').textContent=m})));
-Relatorio.prepara();
+Relatorio.prepara(relatorio);for(const e of['input','change','click'])$('fm').addEventListener(e,()=>Relatorio.prepara(relatorio));
 carrega('d2');
 }</script><script src="app.js?v=30de668d"></script>
 </body></html>
