@@ -189,7 +189,7 @@ function regua(ic,M){
 const ST={};
 function fontes(){
   const p=regras();if(!p||p.espera)return;const li=(t,x,u,ao)=>`<li><strong>${t}</strong>${ao?`<em>${ao}</em>`:''}<p>${x}</p>${u?`<a href="${esc(u[1])}" target="_blank" rel="noopener noreferrer">${esc(u[0])}</a>`:''}</li>`;
-  let h=li('A conta','Taxa crítica = (pagamento obrigatório menos encargos fixos) dividido pela dívida. É a fórmula da tese que deu origem ao teste. A conta supõe pagamento fixo, juros constantes e nenhum gasto novo no cartão.');
+  let h=li('A conta','Taxa crítica = (pagamento obrigatório menos encargos fixos) dividido pela dívida. A conta supõe pagamento fixo, juros constantes e nenhum gasto novo no cartão.');
   if(p.fonte)h+=li('Margem e regras',p.fonte[0],[p.fonte[1],p.fonte[2]],'Conferido em 23/12/2026');
   if(q==='inss')h+=li('Juros máximos',`${fmt(TETO[1])}% ao mês para o cartão consignado do INSS.`+(TETO[4]==='r'?' Valor conferido em reprodução do ato.':''),TETO[3]?[TETO[2],TETO[3]]:0,'Conferido em 23/12/2026');
   if(p.serie){const m=med(p),b=VIVO['b'+p.mod];h+=li('Juros praticados',`Média do ${p.nome}: ${fmt(m.v)}% ao mês em ${m.mes}. É a média do empréstimo, não a do cartão.${b?` Entre ${b.n} bancos, de ${fmt(b.min)}% a ${fmt(b.max)}%, de ${b.de} a ${b.ate}.`:''}`,['Banco Central, série '+p.serie,SN[p.serie][1]],m.copia?ST[q]==='busca'?'Buscando agora':'Cópia de 23/12/2026, sem consulta agora':'Buscado agora')}

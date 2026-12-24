@@ -6,7 +6,7 @@ self.Foto=(()=>{
   // Campo do teste: nome, palavras que o acompanham no documento, palavras que o excluem e tipo do dado
   const C={
     fat:{n:'Pagamento mínimo da fatura',k:/pag(amento|to)?\.?\s*minimo|valor\s+minimo(?!\s+consignado)|minimo\s+(a\s+pagar|desta|da\s+fatura)|^\W*minimo\b/,nao:/n\s?signado|parcelamento|juros|encargo|%/,t:'rs',dica:'pagamento mínimo'},
-    O:{n:'Desconto mensal escrito no contrato',k:/(valor|minimo)\s+(minimo\s+)?\W*\w{0,3}\s?\w{0,2}signado|valor\s+(da\s+)?(margem|reserva)|valor\s+reservado|margem\s+consignavel|reserva\s+de\s+margem|emprestimo\s+sobre\s+a\s+rmc|desconto\s+(em\s+folha|mensal|de\s+cartao)/,nao:/%/,t:'rs',dica:'valor consignado'},
+    O:{n:'Desconto mensal',k:/(valor|minimo)\s+(minimo\s+)?\W*\w{0,3}\s?\w{0,2}signado|valor\s+(da\s+)?(margem|reserva)|valor\s+reservado|margem\s+consignavel|reserva\s+de\s+margem|emprestimo\s+sobre\s+a\s+rmc|desconto\s+(em\s+folha|mensal|de\s+cartao)/,nao:/%/,t:'rs',dica:'valor consignado'},
     C:{n:'Valor recebido ou gasto',k:/saque|valor\s+(liberado|creditado|solicitado|do\s+credito|do\s+emprestimo)|credito\s+em\s+conta|\bted\b/,nao:/tarifa|\bt[a-z]{2,5}a\s+de\s+saque|iof|limite|disponivel|juros|encargo|retirada|exterior|pais\b|%/,t:'rs',dica:'saque ou valor liberado'},
     data:{n:'Data do saque ou da compra',k:/saque|liberado|creditado|credito\s+em\s+conta|\bted\b|data\s+d[ao]\s+(liberacao|credito|contratacao|operacao)/,nao:/tarifa|vencimento|limite/,t:'dt',dica:'data ao lado do saque'},
     enc:{n:'Tarifa e impostos',k:/\biof\b|tarifa\s+(de\s+|do\s+)?(saque|emissao|cadastro)|\btar\.?\s+saque/,nao:/isent|total\s+de\s+encargos|%/,t:'rs',dica:'IOF ou tarifa de saque'},

@@ -329,6 +329,7 @@ input::placeholder{text-overflow:ellipsis}input:placeholder-shown{text-overflow:
 .dvp{margin-top:12px}.dvp summary{cursor:pointer;color:var(--slate);font-weight:600;min-height:44px;display:flex;align-items:center}.dvp p{margin:0 0 10px;color:var(--mut)}
 .dvl[hidden]{display:none}#w-mais.esp{display:none}.trn{margin:0 0 12px;font-weight:600;color:var(--slate)}#quiz #err .nav{position:static;background:none;margin:12px 0 0;padding:0;flex-wrap:wrap}#quiz #err .nav button{background:var(--bg);flex:0 1 auto}.dvl:has(.trn) .dvh{display:none}.dv summary{flex-wrap:nowrap}#para .nav{margin-top:26px}
 .ftw{margin-top:22px}#foto details{background:var(--pan);border-radius:22px;padding:0 20px}#foto summary{cursor:pointer;min-height:60px;display:flex;align-items:center;gap:12px;font-weight:600;color:var(--slate);list-style:none}#foto summary::-webkit-details-marker{display:none}#foto summary::before{content:"";flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:var(--cam) center/contain no-repeat;mask:var(--cam) center/contain no-repeat}#foto{--cam:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 8h4l2-3h6l2 3h4v11H3z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E")}.ft-b{display:flex;flex-wrap:wrap;gap:10px;padding:14px 0 20px}.ft-b label{position:relative;flex:1 1 150px;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:99px;background:var(--bg);font-weight:600;cursor:pointer;padding:6px 18px}.ft-b input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}.ft-b label:has(:focus-visible){outline:3px solid var(--slate);outline-offset:2px}.ft-b .oc{opacity:.45;pointer-events:none}#ft-s{margin:14px 0 0;font-weight:600}#ft-s:empty,#ft-x:empty{display:none}#ft-l{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}#ft-l li{border:1px solid var(--lin);border-radius:22px;padding:16px}#ft-l img{display:block;max-width:100%;max-height:150px;border-radius:10px;background:#fff}#ft-l p{margin:12px 0 0}#ft-l strong{font-size:22px;white-space:nowrap}#ft-l button{margin-top:12px;width:100%}
+#w-esp fieldset,#w-esp>.fi{margin-top:26px}#w-esp .lb2{font-weight:600}#w-esp h1+.h{margin-bottom:0}
 </style></head><body>
 <a class="sal" href="#conteudo">Ir para o conteúdo</a>
 <header class="top"><div class="w"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#00505f"/><g fill="#8ff0dd"><rect x="9" y="10" width="5" height="20" rx="2.5"/><rect x="17.5" y="16" width="5" height="14" rx="2.5"/><rect x="26" y="23" width="5" height="7" rx="2.5"/></g></svg><strong>Teste de aptidão restitutória</strong><a class="ncal" href="calculadora.html">Calculadora</a><button type="button" id="b-ini" hidden>Voltar ao início</button></div></header>
@@ -346,13 +347,13 @@ input::placeholder{text-overflow:ellipsis}input:placeholder-shown{text-overflow:
 <div class="pe"><p>Gratuito e sem cadastro. Suas respostas não são guardadas.<br>O resultado é uma simulação e não substitui perícia.</p><nav aria-label="Outros recursos"><button type="button" data-tela="info" data-alvo="priv">Privacidade</button><button type="button" data-tela="info" id="b-info">Instalar e saber mais</button></nav></div></div></div>
 <div class="w tela" id="pre" hidden><h1>Como o teste funciona</h1><p class="lead">O teste verifica se, com tudo pago em dia, as regras do contrato levam a dívida ao fim. As perguntas são curtas, uma por tela, em cinco etapas. Você só responde ao que faz diferença no seu caso.</p>
 <div class="sim"><strong>É uma simulação, e não uma perícia.</strong> O resultado usa só os dados que você informar. Ele não substitui perícia, orientação de advogado nem decisão judicial.</div>
-<ol class="ets"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.500a3.700 3.700 0 1 0 0-7.400 3.700 3.700 0 0 0 0 7.400M4.500 20c.8-4 3.800-5.800 7.500-5.800s6.700 1.800 7.500 5.800"/></svg><b>Quem paga</b><span>De onde vem o salário ou o benefício.</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6.500h17v11h-17zM3.500 10.500h17M7 14.500h3"/></svg><b>A dívida</b><span>A data, o valor e se há outras no mesmo cartão.</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M8 9.500a1.700 1.700 0 1 0 0-3.400 1.700 1.700 0 0 0 0 3.400M16 18a1.700 1.700 0 1 0 0-3.400 1.700 1.700 0 0 0 0 3.400"/></svg><b>Os juros</b><span>A taxa escrita no contrato ou na fatura.</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 6h15v14h-15zM4.500 10.500h15M8.500 3.500V7M15.500 3.500V7"/></svg><b>O pagamento</b><span>O desconto escrito no contrato e o mínimo da fatura.</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2.500 3.500L17 12H6"/></svg><b>O fim da dívida</b><span>Se o contrato diz quando ela termina.</span></li></ol>
+<ol class="ets"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.500a3.700 3.700 0 1 0 0-7.400 3.700 3.700 0 0 0 0 7.400M4.500 20c.8-4 3.800-5.800 7.500-5.800s6.700 1.800 7.500 5.800"/></svg><b>Quem paga</b><span>De onde vem o salário ou o benefício.</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6.500h17v11h-17zM3.500 10.500h17M7 14.500h3"/></svg><b>A dívida</b><span>A data, o valor e se há outras no mesmo cartão.</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M8 9.500a1.700 1.700 0 1 0 0-3.400 1.700 1.700 0 0 0 0 3.400M16 18a1.700 1.700 0 1 0 0-3.400 1.700 1.700 0 0 0 0 3.400"/></svg><b>Os juros</b><span>A taxa que aparece na fatura ou no contrato.</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 6h15v14h-15zM4.500 10.500h15M8.500 3.500V7M15.500 3.500V7"/></svg><b>O pagamento</b><span>O desconto no salário ou no benefício e o mínimo da fatura.</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2.500 3.500L17 12H6"/></svg><b>O contrato</b><span>Só se você o tiver em mãos. Ele não é obrigatório para ver o resultado.</span></li></ol>
 <div class="pre2"><section><h2>Ao responder</h2><ul><li>Comece por uma dívida, de preferência a mais antiga. O teste pergunta em seguida pelas outras do mesmo cartão.</li><li>Se não encontrar um dado, marque a opção "Não sei". O resultado mostra o que falta e onde pedir.</li><li>Em caso de dúvida, abra "Onde encontro esta informação?".</li></ul></section>
 <section><h2>O que você vai receber</h2><ul><li><strong>Apto:</strong> as regras levam a dívida ao fim.</li><li><strong>Inapto:</strong> as regras não asseguram que a dívida termine.</li><li><strong>Inconclusivo:</strong> falta uma informação que pode mudar a resposta.</li></ul></section>
 <section><h2>Tenha à mão, se puder</h2><p>O contrato ou termo de adesão, o regulamento do cartão, uma fatura e o contracheque ou extrato do benefício. Sem algum deles, você pode fazer o teste mesmo assim.</p></section></div>
 <section class="priv"><h2>Seus dados pessoais</h2><p>Suas respostas não são guardadas e desaparecem quando você fecha ou recarrega a página. Quando há internet, saem do aparelho só a data da dívida, o número da série de juros e o número da lei, para consulta ao Banco Central, ao Senado e ao Diário Oficial. Não escreva nomes, CPF nem número de processo.</p><button type="button" class="lkb" data-tela="info" data-alvo="priv">Ler o aviso de privacidade</button></section>
 <div class="ini"><button class="p" type="button" data-novo id="b-comeca">Começar</button><button type="button" data-tela="mod">Treinar antes</button></div></div>
-<div class="w tela" id="mod" hidden><h1>Treinar com um caso real</h1><p class="lead">É o mesmo teste, com as mesmas perguntas e telas, já respondido com o caso-base da tese.</p>
+<div class="w tela" id="mod" hidden><h1>Treinar com um caso real</h1><p class="lead">É o mesmo teste, com as mesmas perguntas e telas, já respondido com um caso real.</p>
 <div class="mods um"><section><svg viewBox="0 0 440 170" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="--c:#0d1719;--l:#ff9d8f"><path d="M40 142H400" stroke="#ff9d8f" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/><polyline points="40.0,134.2 46.2,134.4 52.4,134.6 58.6,134.9 64.8,135.1 71.0,135.4 77.2,135.7 83.4,136.0 89.7,136.3 95.9,136.6 102.1,136.9 108.3,137.3 114.5,137.7 120.7,138.0 126.9,138.4 133.1,138.8 139.3,139.3 145.5,139.7 151.7,140.2 157.9,140.7 164.1,141.2 170.3,141.8 176.6,142.0 182.8,142.0 189.0,142.0 195.2,142.0 201.4,142.0 207.6,142.0 213.8,142.0 220.0,142.0 226.2,142.0 232.4,142.0 232.4,108.4 238.6,107.5 244.8,106.5 244.8,102.2 251.0,101.0 257.2,99.7 263.4,98.4 269.7,97.0 275.9,95.6 282.1,94.1 288.3,92.5 294.5,90.8 300.7,89.1 306.9,87.3 313.1,85.4 319.3,83.5 325.5,81.4 331.7,79.3 331.7,77.5 337.9,75.2 337.9,71.7 344.1,69.1 350.3,66.4 356.6,63.6 362.8,60.6 369.0,57.5 375.2,54.3 381.4,51.0 387.6,47.4 393.8,43.8 400.0,39.9 400.0,34.0"/><circle cx="400" cy="34.0" r="9" fill="#ff9d8f"/></svg><h2>Seis dívidas no mesmo cartão</h2><p>Saques feitos de 2015 a 2020 por um servidor do Estado de Pernambuco.</p><ul><li>Cada tela explica de onde veio a resposta e por que ela foi escolhida.</li><li>Você só toca em Continuar, do início ao fim.</li><li>No final, vê o resultado das seis dívidas.</li></ul><div><button class="p" type="button" data-tr="d3">Começar o treino</button><button type="button" data-ex="d3">Ver só o resultado</button></div></section></div></div>
 <div class="w tela" id="para" hidden><h1>O que falta para fazer o teste</h1><p class="lead">Sem estes dados, a conta não pode ser feita. A dívida não foi classificada.</p><ul class="fl" id="para-l"></ul><h2 class="r">Como pedir ao banco</h2><p id="para-b"></p><div class="nav"><button class="p" type="button" id="para-v">Voltar à pergunta</button><button type="button" id="para-p">Salvar a lista em PDF</button><button type="button" id="para-c">Copiar a lista</button></div><p class="mut" id="para-s" role="status"></p></div>
 <div class="w tela" id="info" hidden><h1>Instalar e saber mais</h1>
@@ -583,7 +584,7 @@ function avalia(d){
     if(Cs.length>1)rx(h=>h.C,'saber se a tarifa e os impostos financiados são devidos');
     if(d.reg==='perc'&&regs.length>1)rx(h=>h.nome,'saber se a diferença entre o mínimo e o desconto deve ser paga no mês ou é financiada');
   }
-  return{r,hs,falta:[...new Set(falta)],por:hs.find(h=>h.r===r)?.por||hs.find(h=>h.por)?.por,conj:hs.some(h=>h.conj)};
+  return{r:d.vf&&d.final==='nao'?'inc':r,hs,falta:d.vf&&d.final==='nao'?['conferir no contrato quanto se exige por mês e como esse valor é calculado']:[...new Set(falta)],por:hs.find(h=>h.r===r)?.por||hs.find(h=>h.por)?.por,conj:hs.some(h=>h.conj)};
 }
 // Tetos do cartão do INSS: [início, % ao mês, ato, endereço, conferência]. o = Diário Oficial ou texto compilado oficial; r = reprodução do ato.
 const INSS_IN='https://www.gov.br/inss/pt-br/centrais-de-conteudo/legislacao/instrucao-normativa/2022/in138pres-inss-alterada19-5-2026.pdf/view';
@@ -713,7 +714,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const lk=(t,u)=>`<a class="lk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`;
 const rad=(n,l,h,ops)=>`<fieldset id="w-${n}"${h?` aria-describedby="h-${n}"`:''}><legend class="lb">${l}</legend>${h?`<p class="h" id="h-${n}">${h}</p>`:''}${ops.map(([v,t,x])=>`<label class="op"><input type="radio" name="${n}" id="${n}-${v}" value="${v}"><span>${x?`<span>${t}</span><small>${x}</small>`:t}</span></label>`).join('')}</fieldset>`;
 const num=(n,l,h,pre,suf,ns=1,nt='Não sei')=>`<div class="fi" id="w-${n}"><label class="lb" for="${n}">${l}</label>${h?`<p class="h" id="h-${n}">${h}</p>`:''}<div class="in">${pre?`<span>${pre}</span>`:''}<input id="${n}" inputmode="decimal"${h?` aria-describedby="h-${n}"`:''}>${suf?`<span>${suf}</span>`:''}${ns?`<label class="ns"><input type="checkbox" id="${n}-x">${nt}</label>`:''}</div></div>`;
-const ETAPAS=['Quem paga','A dívida','Os juros','O pagamento','O fim da dívida'];
+const ETAPAS=['Quem paga','A dívida','Os juros','O pagamento','O contrato'];
 const NS=['ns','Não sei'],rot=e=>[...e.parentNode.querySelectorAll('span')].at(-1).textContent.trim();
 // Uma pergunta por tela: [etapa, conteúdo, onde encontrar]
 const PG=[
@@ -725,36 +726,31 @@ const PG=[
 [1,num('C','Quanto a pessoa recebeu ou gastou?','O valor que entrou na conta ou o preço da compra, sem tarifas. Exemplo: 1.500,00.','R$',''),'No saque, é o valor do depósito no extrato da conta. Na compra, é o valor que aparece na fatura.'],
 [1,rad('mult','Houve outros saques ou compras financiadas nesse cartão?','Compra financiada é a que não foi paga inteira na fatura. O teste examina cada dívida e o conjunto.',[['nao','Não, só essa'],['sim','Sim, quero incluir'],['ns','Não sei, ou não tenho os valores']])+'<fieldset id="w-mais"><legend class="lb2">Informe as outras dívidas</legend><p class="h">A primeira já foi informada. O teste vai perguntar os juros e o pagamento uma vez só, para todas. Se uma delas for diferente, indique isso na própria dívida.</p></fieldset>','Veja as faturas do cartão, os depósitos no extrato da conta e, no INSS, o extrato de empréstimo consignado.'],
 [1,num('enc','Quanto o banco somou de tarifa e impostos?','','R$','',1,'Não somou nada, ou não encontrei cobrança'),'Procure "IOF" e "tarifa de saque" no contrato e na primeira fatura depois do saque.'],
-[1,rad('encOk','O contrato prevê essa tarifa e esses impostos?','',[['sim','Sim'],['nao','Não'],NS])],
-[1,rad('loc','A lei do desconto em folha obriga a quitar a dívida em um número máximo de parcelas?','Você não precisa saber. O aplicativo procura por você, e pode continuar sem essa informação.',[['ns','Continuar sem essa informação'],['sim','Encontrei a norma: ela exige parcelas, com número máximo'],['nao','Li a norma, e ela não traz essa regra']])+num('locn','Número máximo de parcelas','','','parcelas',0)+'<div id="w-busca"><div id="nb"></div></div>'],
-[2,`<div class="fi" id="w-i"><label class="lb" for="i">Quais são os juros do contrato?</label><p class="h" id="h-i">Use a taxa de juros, e não o custo efetivo total (CET). Exemplo: 4,50.</p><div class="in"><input id="i" inputmode="decimal" aria-describedby="h-i i-av"><span>%</span><select id="iu" aria-label="Período da taxa"><option value="m">ao mês</option><option value="a">ao ano (efetiva)</option></select><label class="ns"><input type="checkbox" id="i-x">Não sei</label></div><p class="h" id="i-av" style="margin-top:12px" role="status"></p></div>`,'A taxa aparece no contrato e nas faturas, no quadro de encargos.'],
-[2,num('E','O banco cobra um valor fixo todo mês, como seguro ou tarifa?','Informe só o que estiver previsto no contrato.','R$','',1,'Não cobra, ou não encontrei cobrança'),'Olhe o contrato e os lançamentos que se repetem nas faturas.'],
-[3,num('O','Qual valor de desconto por mês está escrito no contrato?','Costuma aparecer como "valor consignado". É o desconto no salário ou no benefício.','R$','',1,'Não encontrei, ou não há um valor')+`<div class="fi" id="w-Omax"><details class="opc"><summary>O contrato prevê aumento desse valor? (opcional)</summary><label for="Omax">Maior valor que o desconto já alcançou</label><p class="h" id="h-Omax">O resultado mostra se a resposta mudaria com ele. O teste não conta com aumentos que o contrato não garante.</p><div class="in"><span>R$</span><input id="Omax" inputmode="decimal" aria-describedby="h-Omax"></div></details></div>`],
-[3,rad('reg','Como o contrato define o pagamento de cada mês?','A fatura mostra quanto foi cobrado. Aqui importa o que está escrito no contrato.',[['fixo','Um valor fixo em reais','Exemplo: R$ 150,00 todo mês'],['perc','Uma porcentagem da fatura ou da dívida','Exemplo: 15% do total da fatura'],['parc','Parcelas iguais até quitar','Exemplo: 24 vezes de R$ 150,00'],['fora','Manda olhar outro documento, que não tenho'],['nenhuma','Li todos os documentos e nenhum explica'],['ns','Não sei']])+`<div class="fi" id="w-dp"><details class="opc"><summary>Indicar a cláusula (opcional)</summary><label for="dp">Em que documento e cláusula isso está?</label><p class="h" id="h-dp">Exemplo: "termo de adesão, cláusula 10". A indicação aparece no resultado e no PDF.</p><div class="in"><input id="dp" maxlength="160" autocomplete="off" aria-describedby="h-dp"></div></details></div>`],
-[3,num('fat','Quanto aparece como "pagamento mínimo" na fatura?','Se ele muda de um mês para outro, informe o que mais se repete. O teste compara esse valor com o do contrato.','R$','',1,'Não recebo fatura, ou não sei')],
-[3,rad('minr','O contrato explica como esse mínimo é calculado?','O mínimo da fatura é maior que o valor do contrato. O teste examina os dois.',[['perc','Sim, é uma porcentagem da fatura','Exemplo: 5% do total da fatura'],['fixo','Sim, é um valor fixo em reais'],['ns','Não explica, ou não encontrei']])+num('minm','Qual é a porcentagem?','','','% da fatura')+num('minp','Há um valor mínimo em reais?','','R$','',1,'Não há')],
-[3,num('m','Qual é a porcentagem?','Exemplo: 5. A conta segue essa porcentagem, e não o valor cobrado em um mês.','','%'),'Procure "pagamento mínimo" no regulamento do cartão.'],
-[3,rad('base','Essa porcentagem é calculada sobre qual valor?','',[['fat','Sobre a fatura fechada, já com os juros do mês'],['ant','Sobre o saldo do mês anterior']])],
-[3,num('piso','Existe um valor mínimo em reais?','Exemplo: "5% da fatura ou R$ 50,00, o que for maior".','R$','',1,'Não existe valor mínimo')],
-[3,num('marg','Existe um limite para o desconto em folha?','É a margem reservada ao cartão, em reais.','R$','',1,'Não existe limite'),'O contracheque ou o extrato do benefício mostra a margem do cartão.'],
-[3,rad('dif','O que o contrato diz sobre a parte que o desconto não cobre?','É a diferença entre o mínimo da fatura e o limite do desconto.',[['paga','Precisa ser paga no mesmo mês, por boleto ou débito'],['fin','É financiada, sem que a pessoa fique em atraso'],['ns','Não diz, ou não sei']])],
-[3,num('n','Quantas são as parcelas?','','','parcelas')],
-[3,`<fieldset id="w-docs" aria-describedby="h-docs"><legend class="lb">Quais documentos foram lidos por inteiro?</legend><p class="h" id="h-docs">A falta da regra só fica demonstrada quando todas foram examinadas. </p>${[['termo','Termo de adesão ou contrato'],['regul','Regulamento do cartão'],['conv','Convênio com a fonte pagadora, ou ficou provado que não trata do assunto'],['norma','Normas aplicáveis na data da dívida'],['nada','Nenhum deles por inteiro']].map(([v,t])=>`<label class="op"><input type="checkbox" id="doc-${v}"><span>${t}</span></label>`).join('')}</fieldset>`],
-[4,rad('final','O contrato diz quando a dívida termina?','Procure uma data final ou um número de parcelas. O vencimento mensal da fatura e a validade do cartão não contam.',[['sim','Sim, diz a data ou o número de parcelas'],['nao','Não','O que não é pago continua na fatura seguinte, ou a dívida só acaba se alguém cancelar o contrato'],['ns','Não sei']])+`<div class="fi" id="w-df"><details class="opc"><summary>Indicar a cláusula (opcional)</summary><label for="df">Em que documento e cláusula isso está?</label><p class="h" id="h-df">Exemplo: "regulamento do cartão, cláusula 23". A indicação aparece no resultado e no PDF.</p><div class="in"><input id="df" maxlength="160" autocomplete="off" aria-describedby="h-df"></div></details></div>`],
-[4,rad('fin2','O que o contrato manda fazer nessa data?','Só conta o que é obrigatório.',[['data','Pagar todo o saldo que restar'],['parc','Pagar o saldo em parcelas iguais, em número certo'],['nao','Nada: o contrato se renova, ou a dívida continua'],['ns','Não sei']])],
-[4,rad('sobe','O contrato diz que os juros podem aumentar?','Com os números informados, a dívida terminaria. Um aumento dos juros pode mudar isso.',[['nao','Não, os juros ficam iguais até o fim'],['sim','Sim, podem aumentar'],['ns','Não sei']])+num('imax','Até quanto por mês?','','','%')],
-[4,rad('varia','O contrato diz que o desconto mensal pode diminuir?','Com o valor informado, a dívida terminaria. Um desconto menor pode mudar isso.',[['nao','Não, ele fica igual ou só aumenta'],['diminui','Sim, pode diminuir'],['ns','Não sei']])+num('Omin','Qual é o menor valor possível?','','R$','')]];
+[2,`<div class="fi" id="w-i"><label class="lb" for="i">Quais são os juros do cartão?</label><p class="h" id="h-i">Use a taxa de juros, e não o custo efetivo total (CET). Exemplo: 4,50.</p><div class="in"><input id="i" inputmode="decimal" aria-describedby="h-i i-av"><span>%</span><select id="iu" aria-label="Período da taxa"><option value="m">ao mês</option><option value="a">ao ano (efetiva)</option></select><label class="ns"><input type="checkbox" id="i-x">Não sei</label></div><p class="h" id="i-av" style="margin-top:12px" role="status"></p></div>`,'A taxa aparece nas faturas, no quadro de encargos, e no contrato.'],
+[2,num('E','O banco cobra um valor fixo todo mês, como seguro ou tarifa?','Olhe os lançamentos que se repetem na fatura.','R$','',1,'Não cobra, ou não encontrei cobrança'),'Na lista de lançamentos da fatura. Procure "seguro", "anuidade" e "tarifa". O IOF e os juros não entram aqui.'],
+[3,num('O','Quanto é descontado por mês por causa desse cartão?','É o desconto no salário ou no benefício. Se tiver o contrato, use o valor escrito nele.','R$','',1,'Não sei, ou não há desconto')+`<div class="fi" id="w-Omax"><details class="opc"><summary>O desconto já foi maior? (opcional)</summary><label for="Omax">Maior valor que o desconto já alcançou</label><p class="h" id="h-Omax">O resultado mostra se a resposta mudaria com ele. O teste não conta com aumentos que o contrato não garante.</p><div class="in"><span>R$</span><input id="Omax" inputmode="decimal" aria-describedby="h-Omax"></div></details></div>`],
+[3,num('fat','Quanto aparece como "pagamento mínimo" na fatura?','Se ele muda de um mês para outro, informe o que mais se repete. O teste compara esse valor com o desconto.','R$','',1,'Não recebo fatura, ou não sei')],
+[3,rad('final','A dívida tem data ou número de parcelas para acabar?','Olhe a fatura. O vencimento do mês e a validade do cartão não contam.',[['sim','Sim, há data final ou número de parcelas'],['nao','Não','O que não é pago passa para a fatura seguinte'],['ns','Não sei']])+`<div class="fi" id="w-df"><details class="opc"><summary>Indicar a cláusula (opcional)</summary><label for="df">Em que documento e cláusula isso está?</label><p class="h" id="h-df">Exemplo: "regulamento do cartão, cláusula 23". A indicação aparece no resultado e no PDF.</p><div class="in"><input id="df" maxlength="160" autocomplete="off" aria-describedby="h-df"></div></details></div>`],
+[3,rad('fin2','O que é obrigatório pagar nessa data?','',[['data','Pagar todo o saldo que restar'],['parc','Pagar o saldo em parcelas iguais, em número certo'],['nao','Nada: a dívida continua'],['ns','Não sei']])],
+[4,rad('ct','Você tem o contrato do cartão em mãos?','Pode ser o termo de adesão ou o regulamento. Sem ele, o resultado sai com os dados que você já informou.',[['nao','Não tenho, quero ver o resultado'],['sim','Tenho o contrato','São mais algumas perguntas. Um advogado ou um perito pode ajudar.']]),'O contrato é o termo de adesão assinado na contratação. O regulamento traz as regras gerais do cartão. Se quiser uma cópia, peça ao banco por escrito ou pelo Consumidor.gov.br.'],
+[4,rad('reg','Como o contrato define o pagamento de cada mês?','Se o contrato trouxer um desconto diferente do que você informou, volte e use o valor do contrato.',[['fixo','Um valor fixo em reais','Exemplo: R$ 150,00 todo mês'],['perc','Uma porcentagem da fatura ou da dívida','Exemplo: 15% do total da fatura'],['parc','Parcelas iguais até quitar','Exemplo: 24 vezes de R$ 150,00'],['fora','Manda olhar outro documento, que não tenho'],['nenhuma','Li todos os documentos e nenhum explica'],['ns','Não sei']])+`<div class="fi" id="w-dp"><details class="opc"><summary>Indicar a cláusula (opcional)</summary><label for="dp">Em que documento e cláusula isso está?</label><p class="h" id="h-dp">Exemplo: "termo de adesão, cláusula 10". A indicação aparece no resultado e no PDF.</p><div class="in"><input id="dp" maxlength="160" autocomplete="off" aria-describedby="h-dp"></div></details></div>`],
+[4,num('m','Qual é a porcentagem?','Exemplo: 5. A conta segue essa porcentagem, e não o valor cobrado em um mês.','','%'),'Procure "pagamento mínimo" no regulamento do cartão.'],
+[4,rad('base','Essa porcentagem é calculada sobre qual valor?','',[['fat','Sobre a fatura fechada, já com os juros do mês'],['ant','Sobre o saldo do mês anterior']])],
+[4,num('piso','Existe um valor mínimo em reais?','Exemplo: "5% da fatura ou R$ 50,00, o que for maior".','R$','',1,'Não existe valor mínimo')],
+[4,num('marg','Existe um limite para o desconto em folha?','É a margem reservada ao cartão, em reais.','R$','',1,'Não existe limite'),'O contracheque ou o extrato do benefício mostra a margem do cartão.'],
+[4,rad('dif','O que o contrato diz sobre a parte que o desconto não cobre?','É a diferença entre o mínimo da fatura e o limite do desconto.',[['paga','Precisa ser paga no mesmo mês, por boleto ou débito'],['fin','É financiada, sem que a pessoa fique em atraso'],['ns','Não diz, ou não sei']])],
+[4,num('n','Quantas são as parcelas?','','','parcelas')],
+[4,`<fieldset id="w-docs" aria-describedby="h-docs"><legend class="lb">Quais documentos foram lidos por inteiro?</legend><p class="h" id="h-docs">A falta da regra só fica demonstrada quando todas foram examinadas. </p>${[['termo','Termo de adesão ou contrato'],['regul','Regulamento do cartão'],['conv','Convênio com a fonte pagadora, ou ficou provado que não trata do assunto'],['norma','Normas aplicáveis na data da dívida'],['nada','Nenhum deles por inteiro']].map(([v,t])=>`<label class="op"><input type="checkbox" id="doc-${v}"><span>${t}</span></label>`).join('')}</fieldset>`],
+[4,rad('minr','O contrato explica como esse mínimo é calculado?','O mínimo da fatura é maior que o desconto. O teste examina os dois.',[['perc','Sim, é uma porcentagem da fatura','Exemplo: 5% do total da fatura'],['fixo','Sim, é um valor fixo em reais'],['ns','Não explica, ou não encontrei']])+num('minm','Qual é a porcentagem?','','','% da fatura')+num('minp','Há um valor mínimo em reais?','','R$','',1,'Não há')],
+[4,`<div class="fi" id="w-esp"><span class="lb">Detalhes para advogado ou perito</span><p class="h">São opcionais. Se não souber, toque em Continuar.</p>${[rad('sobe','Cláusula que permite aumentar os juros','',[['nao','Não existe'],['sim','Existe'],['ns','Não sei']]),num('imax','Maior taxa admitida por mês','','','%',0),rad('varia','Cláusula que permite reduzir o desconto mensal','',[['nao','Não existe: ele fica igual ou aumenta'],['diminui','Existe'],['ns','Não sei']]),num('Omin','Menor desconto admitido por mês','','R$','',0),rad('encOk','Tarifa e impostos somados à dívida','',[['sim','Estão previstos no contrato'],['nao','Não estão previstos'],['ns','Não sei']]),rad('loc','A lei do desconto em folha obriga a quitar a dívida em um número máximo de parcelas?','Você não precisa saber. O aplicativo procura por você, e pode continuar sem essa informação.',[['ns','Continuar sem essa informação'],['sim','Encontrei a norma: ela exige parcelas, com número máximo'],['nao','Li a norma, e ela não traz essa regra']])+num('locn','Número máximo de parcelas','','','parcelas',0)+'<div id="w-busca"><div id="nb"></div></div>'].join('').replaceAll('class="lb"','class="lb2"')}</div>`]];
 // Ajuda das perguntas que dependem do contrato: onde olhar, palavras a procurar, exemplo de redação e o efeito de "Não sei"
 const NSI='Marque "Não sei". ',AJ={
- O:{o:'No termo de adesão, no quadro com os dados do cartão. O contracheque mostra quanto foi descontado, mas o teste precisa do que o contrato prevê.',p:['valor consignado','valor mínimo consignado','valor reservado'],e:'Valor consignado para pagamento mensal: R$ 86,28.',n:'Marque a opção abaixo do campo. Se o contrato usar uma porcentagem, esse valor não será necessário. Se ele fixar um valor em reais, o teste mostra como pedi-lo ao banco.'},
- fat:{o:'No quadro de resumo da fatura do cartão, perto do total e do vencimento.',p:['pagamento mínimo','valor mínimo','mínimo a pagar'],n:'O resultado será dado só com o valor do contrato e avisará que falta conferir a fatura.'},
+ O:{o:'No contracheque ou no extrato do benefício, na linha do cartão consignado. No contrato, no quadro com os dados do cartão.',p:['cartão consignado','RMC','valor consignado','valor mínimo consignado'],e:'Valor consignado para pagamento mensal: R$ 86,28.',n:'Marque a opção abaixo do campo. A conta usará o pagamento mínimo da fatura, que é a próxima pergunta.'},
+ fat:{o:'No quadro de resumo da fatura do cartão, perto do total e do vencimento.',p:['pagamento mínimo','valor mínimo','mínimo a pagar'],n:'Marque a opção abaixo do campo. A conta será feita só com o desconto, se você o informou.'},
  minr:{o:'No regulamento do cartão. A fatura mostra o valor, mas costuma não mostrar o cálculo.',p:['pagamento mínimo','percentual do valor total da fatura'],e:'O pagamento mínimo corresponderá a 5% do valor da fatura.',n:'Marque a última opção. O resultado mostra o que já se sabe pelo contrato e como pedir a regra ao banco.'},
- final:{o:'No regulamento, nas partes sobre prazo, vencimento, cancelamento e liquidação do saldo.',p:['vencimento final','liquidação integral do saldo','número de parcelas','prazo indeterminado'],e:'O contrato vigorará por prazo indeterminado.',ed:'Nesse exemplo, a resposta é "Não".',n:NSI+'Se o pagamento mensal já termina a dívida, isso não muda o resultado. Se não termina, falta esse dado para concluir.'},
- sobe:{o:'No regulamento, na parte sobre encargos. Se os juros mudaram de uma fatura para outra, o banco pôde alterá-los.',p:['os encargos poderão ser alterados','taxa informada na fatura','taxa vigente'],e:'Os encargos do próximo período serão informados na fatura.',n:NSI+'O resultado fica inconclusivo e mostra o prazo que a dívida teria com os juros de hoje.'},
- varia:{o:'No termo e no regulamento, na parte que liga o desconto ao salário, ao benefício ou à margem.',p:['conforme a margem disponível','percentual da remuneração','redução da margem'],n:NSI+'O resultado fica inconclusivo e mostra o prazo que a dívida teria com o desconto informado.'},
+ final:{o:'Na fatura, junto dos lançamentos. Se a dívida tiver fim, costuma aparecer o número da parcela, como "5 de 48". Se a fatura traz só o saldo e o pagamento mínimo, marque "Não". Quem tem o contrato pode conferir a parte sobre prazo.',p:['parcela','quitação','prazo final'],n:NSI+'Se o pagamento mensal já termina a dívida, isso não muda o resultado. Se não termina, falta esse dado para concluir.'},
  dif:{o:'No regulamento do cartão, na parte sobre o pagamento mínimo.',p:['complemento','diferença entre o mínimo e o valor consignado','financiamento do saldo'],e:'A diferença não descontada deverá ser paga até o vencimento.',n:'Marque a última opção. O resultado avisa se esse dado fizer falta.'},
- encOk:{o:'No contrato e na primeira fatura depois do saque.',p:['IOF','tarifa de saque','encargos'],n:NSI+'O resultado só depende disso se a tarifa e os impostos mudarem a conta.'},
- i:{o:'No contrato, no quadro de encargos, e na fatura.',p:['taxa de juros ao mês','a.m.','encargos do rotativo'],e:'Juros remuneratórios: 4,50% a.m.',n:'Sem os juros, a conta não pode ser feita. Toque em "Não sei" e em Continuar para ver como pedi-los ao banco.'},
+ i:{o:'Na fatura, no quadro de encargos, e no contrato.',p:['taxa de juros ao mês','a.m.','encargos do rotativo'],e:'Juros remuneratórios: 4,50% a.m.',n:'Sem os juros, a conta não pode ser feita. Toque em "Não sei" e em Continuar para ver como pedi-los ao banco.'},
  reg:{o:'No termo de adesão e no regulamento do cartão, perto do valor do desconto e do "pagamento mínimo".',p:['valor consignado','pagamento mínimo','percentual do valor da fatura','em até tantas parcelas'],n:NSI+'O resultado será inconclusivo e trará um pedido pronto para o banco.'},
  m:{o:'No regulamento do cartão.',p:['pagamento mínimo','% do valor total da fatura'],n:'Sem a porcentagem, a conta não pode ser feita. Toque em "Não sei" e em Continuar para ver como pedi-la ao banco.'},
  base:{o:'No regulamento do cartão, junto da regra do pagamento mínimo.',p:['valor total da fatura','saldo devedor','saldo anterior']},
@@ -775,54 +771,55 @@ const mostra=(id,c)=>{$('w-'+id).hidden=!c};
 // Sem estes dados não há conta: "Não sei" não avança e oferece a lista do que buscar
 const NEC={C:1,i:1,m:1,n:1};
 function le(){
-  const V0=n=>X(n)?null:V(n),reg=r('reg'),fonte=r('fonte'),uf=$('uf').value,varia=r('varia'),sobe=r('sobe'),data=$('data').value,final=r('final')==='sim'?r('fin2'):r('final');
+  const V0=n=>X(n)?null:V(n),ct=r('ct'),CT=ct==='sim',SC=!CT,reg=CT?r('reg'):SC?'fixo':null,fonte=r('fonte'),uf=$('uf').value,varia=CT&&r('varia')||'ns',sobe=CT&&r('sobe')||'ns',data=$('data').value,final=r('final')==='sim'?r('fin2'):r('final');
   const vt=['inss','uf','fed'].includes(fonte),vo=fonte==='uf'&&['SC','RO'].includes(uf)&&r('tipo')==='rcc',tipo=vt?r('tipo'):'ntp',origem=vo?r('origem'):null;
   const local=fonte&&['fed','mun','mil','clt','uf'].includes(fonte)&&!(fonte==='uf'&&(!uf||uf==='PE'))&&!normas({fonte,uf,data,tipo,origem}).nmax;
   const fx=reg==='fixo',pp=reg==='perc',fim=final==='data'||final==='parc',mult=r('mult'),outras=reg!=='parc'&&!fim?mult:null;
   if(mult==='sim'&&!Varias.qtd())Varias.nova();
   const EXT=(mult==='sim'?Varias.le():[]).map(x=>vo?x:{...x,origem:null}),tar=V0('enc')>0||EXT.some(x=>x.enc>0);
   $('w-mais').classList.toggle('so',!vo);
-  mostra('uf',fonte==='uf');mostra('tipo',vt);mostra('origem',vo);$('w-renda').hidden=fonte!=='inss';mostra('encOk',tar);
+  mostra('uf',fonte==='uf');mostra('tipo',vt);mostra('origem',vo);$('w-renda').hidden=fonte!=='inss';mostra('encOk',tar&&CT);mostra('ct',true);mostra('reg',CT);
   mostra('mult',true);mostra('mais',mult==='sim');
-  if(local&&!r('loc'))$('loc-ns').checked=true;mostra('loc',local);mostra('busca',local);mostra('locn',local&&r('loc')==='sim');
-  mostra('O',true);mostra('Omax',true);mostra('dp',['fixo','perc','parc'].includes(reg));mostra('fat',fx);
+  if(local&&!r('loc'))$('loc-ns').checked=true;mostra('loc',local&&CT);mostra('busca',local&&CT);mostra('locn',local&&CT&&r('loc')==='sim');
+  mostra('O',true);mostra('Omax',true);mostra('dp',CT&&['fixo','perc','parc'].includes(reg));mostra('fat',true);
   mostra('m',pp);mostra('base',pp);mostra('piso',pp);mostra('marg',pp);mostra('dif',pp&&V0('marg')>0);mostra('n',reg==='parc');mostra('docs',reg==='nenhuma');
   for(const e of document.querySelectorAll('.ns input'))$(e.id.slice(0,-2)).disabled=e.checked;
   const pe=[],pend=(n,t)=>{pe.push([n,t]);return null},N=(n,t,k=1)=>{if(X(n))return NEC[n]?pend(n,t):null;const v=V(n);return v==null?pend(n,t):v*k},Z=(n,t)=>{if(X(n))return null;const v=V(n);return v==null?pend(n,t):v},Q=(n,t)=>r(n)||pend(n,t),cl=n=>$(n).value.trim().replace(/\.$/,'');
-  const d={dp:['fixo','perc','parc'].includes(reg)?cl('dp'):'',df:final&&final!=='ns'?cl('df'):''};
+  const d={sc:SC?1:0,dp:CT&&['fixo','perc','parc'].includes(reg)?cl('dp'):'',df:final&&final!=='ns'?cl('df'):''};
   d.fonte=Q('fonte','de onde vem o salário ou o benefício');d.uf=uf;if(fonte==='uf'&&!uf)pend('uf','o estado');
   d.tipo=vt?Q('tipo','o tipo do cartão'):'ntp';d.origem=vo?Q('origem','a origem da dívida'):null;
   d.data=data||pend('data','a data da dívida');
-  d.C=N('C','o valor da dívida');d.enc=Z('enc','a tarifa e os impostos')||0;d.encOk=tar?Q('encOk','se os acréscimos estão no contrato'):'sim';
-  d.renda=fonte==='inss'?V('renda'):null;d.loc=local?Q('loc','o que diz a lei do desconto em folha'):null;d.locn=d.loc==='sim'?V('locn')||pend('locn','o número máximo de parcelas'):null;
+  d.C=N('C','o valor da dívida');d.enc=Z('enc','a tarifa e os impostos')||0;d.encOk=tar?CT&&r('encOk')||'ns':'sim';
+  d.renda=fonte==='inss'?V('renda'):null;d.loc=local?CT&&r('loc')||'ns':null;d.locn=d.loc==='sim'?V('locn')||null:null;
   let i=N('i','a taxa de juros',.01);if(i!=null&&$('iu').value==='a')i=Math.pow(1+i,1/12)-1;d.i=i;d.E=Z('E','a cobrança mensal fixa')||0;
   Q('mult','se há outras dívidas');
-  d.reg=Q('reg','a regra do pagamento');
+  if(!CT&&X('O')&&X('fat'))pend('fat','o desconto ou o pagamento mínimo');else if(!X('fat')&&V('fat')==null)pend('fat','o pagamento mínimo da fatura');
+  Q('ct','se há contrato em mãos');d.reg=CT?Q('reg','a regra do pagamento'):reg;
   if(!fx&&!X('O')&&V('O')==null)pend('O','o valor do desconto mensal');
   // Valor do contrato (leitura principal) e mínimo da fatura (d.B), que só entra se for maior ou desconhecido
   let maior=false;
   if(fx){
-    d.O=X('O')?pend('O','o valor do desconto mensal'):N('O','o valor do desconto mensal');d.fat=N('fat','o pagamento mínimo da fatura');d.alc='tudo';d.Omax=V('Omax');
+    d.fat=V0('fat');d.vf=SC&&X('O')?1:0;d.O=d.vf?d.fat:X('O')?pend('O','o valor do desconto mensal'):N('O','o valor do desconto mensal');d.alc='tudo';d.Omax=V('Omax');
     maior=d.fat!=null&&(d.O==null||d.fat>d.O+.005);
-    if(maior||d.fat==null)d.B={alc:'min',minr:maior?r('minr'):null,Omax:null,Omin:null,varia:null,dp:''};
+    if(maior||d.fat==null)d.B={alc:'min',minr:maior?CT?r('minr'):'ns':null,Omax:null,Omin:null,varia:null,dp:''};
   }
-  const mp=maior&&r('minr')==='perc';mostra('minr',maior);mostra('minm',mp);mostra('minp',mp);
-  if(maior){Q('minr','como o mínimo da fatura é calculado');if(mp){d.B.minm=N('minm','a porcentagem do mínimo',.01);d.B.minp=Z('minp','o valor mínimo em reais')}if(d.B.minr==='fixo')d.B.minO=d.fat}
+  const mp=maior&&CT&&r('minr')==='perc';mostra('minr',maior&&CT);mostra('minm',mp);mostra('minp',mp);
+  if(maior&&CT){Q('minr','como o mínimo da fatura é calculado');if(mp){d.B.minm=N('minm','a porcentagem do mínimo',.01);d.B.minp=Z('minp','o valor mínimo em reais')}if(d.B.minr==='fixo')d.B.minO=d.fat}
   if(pp){d.m=N('m','o percentual exigido',.01);d.base=Q('base','a base do percentual');d.piso=Z('piso','o valor mínimo em reais');d.marg=Z('marg','o limite do desconto')||null;d.dif=d.marg?Q('dif','o destino da diferença'):null}
   if(reg==='parc'){d.n=N('n','o número de parcelas');d.P=X('O')?null:V('O')}
   if(reg==='nenhuma'&&!['termo','regul','conv','norma','nada'].some(x=>$('doc-'+x).checked))pend('docs','os documentos lidos');
   d.docs=['termo','regul','conv','norma'].every(x=>$('doc-'+x).checked);
   // Parcelas iguais que zeram a dívida já definem o fim
   let vf=reg!=='parc';if(reg==='parc'&&d.n&&d.P!=null&&d.C!=null&&i!=null){let S=d.C+(d.encOk==='nao'?0:d.enc);for(let t=0;t<d.n;t++)S=(1+i)*S+d.E-d.P;vf=S>.01*d.C}
-  const vs=vf&&r('final')==='sim';mostra('final',vf);mostra('fin2',vs);mostra('df',vf&&!!final&&final!=='ns');
-  d.final=!vf?'nao':Q('final','se o contrato diz quando a dívida termina');if(vs)d.final=Q('fin2','o que acontece na data final');
+  const vs=vf&&r('final')==='sim';mostra('final',vf);mostra('fin2',vs);mostra('df',vf&&CT&&!!final&&final!=='ns');
+  d.final=!vf?'nao':Q('final','se a dívida tem data para acabar');if(vs)d.final=Q('fin2','o que acontece na data final');
   const Pool=[{C:d.C,i},...EXT.filter(x=>!x.P).map(x=>({C:x.C,i:x.i??i}))];
   // Juros maiores ou desconto menor só importam quando alguma dívida terminaria com os números informados
   const acaba=x=>{const f=pagRegra(x);return!!f&&i!=null&&!f.resto&&Pool.every(c=>c.C!=null&&!Number.isNaN(c.C))&&Pool.some(c=>projeta(c.C,c.i,d.E,f).fim)};
   const tA=!fim&&reg!=='parc'&&acaba(d),tB=!fim&&!!d.B&&acaba({...d,...d.B}),vJ=tA||tB,vV=tA&&fx;
-  mostra('sobe',vJ);mostra('imax',vJ&&sobe==='sim');mostra('varia',vV);mostra('Omin',vV&&varia==='diminui');
-  d.sobe=vJ?Q('sobe','se os juros podem aumentar'):null;d.imax=vJ&&sobe==='sim'?N('imax','até quanto os juros podem subir',.01):null;
-  if(fx){const up=d.O!=null&&d.Omax>d.O;d.varia=vV?Q('varia','se o desconto pode diminuir'):'nao';if(d.varia==='diminui')d.Omin=N('Omin','o menor desconto');if(d.varia==='nao'&&up)d.varia='aumenta';if(!up)d.Omax=null}
+  mostra('sobe',vJ&&CT);mostra('imax',vJ&&sobe==='sim');mostra('varia',vV&&CT);mostra('Omin',vV&&varia==='diminui');mostra('esp',CT&&!!d.reg&&!tr&&(vJ||vV||tar||!!local));
+  d.sobe=vJ?sobe==='ns'?'nao':sobe:null;d.sU=vJ&&sobe==='ns';d.imax=vJ&&sobe==='sim'&&V('imax')?V('imax')*.01:null;
+  if(fx){const up=d.O!=null&&d.Omax>d.O;d.varia=vV&&varia!=='ns'?varia:'nao';d.vU=vV&&varia==='ns';if(d.varia==='diminui')d.Omin=V('Omin')||null;if(d.varia==='nao'&&up)d.varia='aumenta';if(!up)d.Omax=null}
   d.outras=reg==='parc'?'nao':fim?undefined:mult;if(mult==='sim'){if(Varias.erro())pend('mais','as outras dívidas');d.extras=EXT;d.ant=null}
   // Um pagamento só para a fatura: primeiro os juros de todas as dívidas (art. 354 do CC); a sobra, na dívida mais onerosa (art. 355 do CC)
   if(outras==='sim')d.imp='juros';
@@ -907,7 +904,7 @@ const FALTA={
   sobe:['Se a taxa de juros pode subir','No regulamento do cartão, na cláusula sobre alteração de encargos.','b'],
   imax:['Até quanto a taxa de juros pode subir','No regulamento do cartão, na cláusula sobre alteração de encargos.','b'],
   reg:['A regra do pagamento de cada mês','No termo de adesão, no regulamento do cartão e no convênio do banco com a fonte pagadora.','bf'],
-  O:['O valor do desconto mensal escrito no contrato','No termo de adesão, como valor consignado ou valor reservado.','b'],
+  O:['O valor do desconto mensal','No contracheque ou no extrato do benefício, na linha do cartão. No termo de adesão, como valor consignado.','b'],
   fat:['O pagamento mínimo da fatura','No quadro de resumo da fatura do cartão. O banco deve fornecer as faturas.','b'],
   min:['A regra de cálculo do mínimo da fatura','No regulamento do cartão e no convênio. Procure "pagamento mínimo". As faturas mostram quanto foi cobrado, e não a regra.','bf'],
   m:['O percentual exigido da fatura','No regulamento do cartão. Procure "pagamento mínimo".','b'],
@@ -921,10 +918,11 @@ const FALTA={
   ant:['As outras dívidas do cartão, com data e valor','Nas faturas e nos depósitos do extrato da conta. No INSS, o extrato de empréstimo consignado mostra o cartão.','b'],
   saldoant:['O saldo das dívidas anteriores, se a taxa subir ou o pagamento diminuir','No regulamento do cartão, na cláusula sobre alteração de encargos, e no termo de adesão, na parte sobre a variação do pagamento.','b'],
   imp:['Como o pagamento é dividido entre as dívidas','No regulamento, na ordem de imputação ou de abatimento dos pagamentos.','b'],
-  docs:['A leitura de todas as fontes','','bf']
+  docs:['A leitura de todas as fontes','','bf'],
+  ct:['O contrato e o regulamento do cartão','No banco. Eles mostram quanto se exige por mês e como esse valor é calculado.','b']
 };
 // Texto do motor -> chave acima e pergunta que recebe a resposta
-const CHAVE=[[/^o número de parcelas/,'n'],[/^o valor da dívida/,'C'],[/^a taxa de juros/,'i'],[/^a regra para o saldo/,'resto','final'],[/^a leitura de todos/,'docs'],[/^o documento que contém|^a regra que define/,'reg'],[/^a regra de cálculo do mínimo/,'min','minr'],[/^o percentual exigido/,'m'],[/^o valor do pagamento/,'O'],[/^o valor das outras/,'ant','mult'],[/^o saldo que as dívidas/,'saldoant'],[/^a regra que divide/,'imp'],[/^saber se a taxa de juros/,'sobe'],[/^até quanto a taxa/,'imax'],[/^saber se o valor do pagamento/,'varia'],[/^até quanto o pagamento/,'Omin'],[/^saber se a maior taxa/,'junto','varia'],[/^saber se existe data/,'final'],[/^saber se a tarifa/,'encOk'],[/^saber se a diferença/,'dif']];
+const CHAVE=[[/^conferir no contrato/,'ct'],[/^o número de parcelas/,'n'],[/^o valor da dívida/,'C'],[/^a taxa de juros/,'i'],[/^a regra para o saldo/,'resto','final'],[/^a leitura de todos/,'docs'],[/^o documento que contém|^a regra que define/,'reg'],[/^a regra de cálculo do mínimo/,'min','minr'],[/^o percentual exigido/,'m'],[/^o valor do pagamento/,'O'],[/^o valor das outras/,'ant','mult'],[/^o saldo que as dívidas/,'saldoant'],[/^a regra que divide/,'imp'],[/^saber se a taxa de juros/,'sobe'],[/^até quanto a taxa/,'imax'],[/^saber se o valor do pagamento/,'varia'],[/^até quanto o pagamento/,'Omin'],[/^saber se a maior taxa/,'junto','varia'],[/^saber se existe data/,'final'],[/^saber se a tarifa/,'encOk'],[/^saber se a diferença/,'dif']];
 const visto=n=>$('w-'+n)&&!$('w-'+n).hidden;
 function faltantes(a,d){
   const L=[],usa=(k,q,f)=>{
@@ -955,11 +953,37 @@ const F_OU=a=>a.r==='inc'?['Outros dados que você não soube informar','Podem s
 const memoFalta=(F,a)=>{const l=x=>x.map(y=>`- ${y.t}. Onde conseguir: ${y.o}`).join('\n');return(F.pr.length?'\n\nO que falta e onde conseguir\n'+l(F.pr):'')+(F.ou.length?`\n\n${F_OU(a)[0]}\n`+l(F.ou):'')};
 // Exame de cada dívida e do conjunto
 let sel=0;
+// O que a conta mostra quando falta um dado do contrato: a mesma avaliação, com os juros e o desconto mantidos e sem data de quitação
+function cenario(d,a){
+  if(a.r!=='inc')return null;
+  const sU=d.sU||d.sobe==='sim'&&d.imax==null,vU=d.vU||d.varia==='diminui'&&d.Omin==null,
+   r=avalia({...d,vf:0,final:d.final==='ns'?'nao':d.final,sU:0,vU:0,sobe:sU?'nao':d.sobe,varia:vU?'nao':d.varia,encOk:d.encOk==='ns'?'sim':d.encOk,...(d.outras==='ns'?{outras:'nao'}:{})}).r;
+  return r==='apto'||r==='fluxo'?{r,sU,vU,oU:d.outras==='ns'}:null;
+}
+// Condição suficiente para a dívida terminar: juros sempre abaixo da taxa crítica, com o mesmo pagamento
+function condicao(k,c,d){
+  const pg=d.vf?'o pagamento':'o desconto',L=[],cr=c&&c.fx&&c.ic!=null?pc(Math.floor(c.ic*1e5+1e-9)/1e5,3):'';
+  if(k.vU&&!k.sU&&c&&c.fx)L.push(`${pg} ficar acima de ${R$(Math.ceil(c.J*100-1e-6)/100)} por mês, com os mesmos juros`);
+  else{if(k.vU)L.push(`${pg} não diminuir`);if(k.sU)L.push(cr?`${c.med?'a média dos juros':'os juros'} ${c.med?'ficar':'ficarem'} abaixo de ${cr} ao mês`:'os juros não aumentarem')}
+  if(k.oU)L.push('não houver outra dívida no mesmo pagamento');
+  return L.length?'enquanto '+lista(L):'';
+}
+const tagR=x=>x.cen?x.cen.r==='apto'?'Termina, a confirmar':'Não termina, a confirmar':T[x.a.r][0];
+// Dívida apta sem que se saiba se os juros ou o desconto mudam: a condição acompanha a classificação
+const cond0=(d,a,c)=>a.r==='apto'&&(d.sU||d.vU)&&d.final==='nao'&&c?condicao(d,c,d):'';
+// Título da página e do PDF: primeiro a resposta da conta, depois a classificação
+function cabeca(M,a,d,c,cen){
+  if(M?geral(M).r!=='inc'||!M.L.every(x=>x.a.r==='apto'||x.cen):!cen)return null;
+  const s='Classificação do teste: inconclusiva. '+(d.vf?'Falta conferir o contrato.':'Falta um dado para concluir.');
+  if(M){const n=M.L.length,ni=M.L.filter(x=>x.cen?.r==='fluxo').length;return{t:ni?`Com estes valores, ${ni===n?`as ${n}`:`${ni} de ${n}`} dívidas não terminam`:`Com estes valores, as ${n} dívidas terminam`,s,x:ni?'Quem paga tudo em dia continua devendo.':`Isso vale enquanto os juros não aumentarem e ${d.vf?'o pagamento':'o desconto'} não diminuir.`}}
+  if(cen.r==='fluxo')return{t:'Com estes valores, a dívida não termina',s,x:c&&c.O<c.J-.005?`Os juros do mês são de ${R$(c.J)}, e ${d.vf?'o pagamento':'o desconto'} é de ${R$(c.O)}.`:'Quem paga tudo em dia continua devendo.'};
+  const q=condicao(cen,c,d);return{t:`Com estes valores, a dívida termina${c?.pj.fim?` em ${meses(c.pj.n)}`:''}`,s,x:q?`Isso vale ${q}.`:'Pagando tudo em dia, o saldo chega a zero.'};
+}
 // Explicação em linguagem comum, com os números informados. A parte técnica vem logo abaixo na página e no PDF.
-function simples(d,a,c,M,nm,sup){
+function simples(d,a,c,M,nm,sup,cen){
   if(a.r==='pend')return null;
   const L=[],jr=d.E?'juros e encargos':'juros',R=geralR(M,a),apto=R==='apto',ina=ehIna(R),val=d.C==null?null:d.encOk==='nao'?d.C:d.C+(d.enc||0),
-   pg=d.reg==='fixo'?d.O!=null&&`desconto de ${R$(d.O)} por mês, escrito no contrato`:d.reg==='perc'?d.m!=null&&`pagamento de ${pcM(d.m)} ${d.base==='ant'?'do saldo anterior':'da fatura'} por mês${d.m<1&&d.piso?`, com mínimo de ${R$(d.piso)}`:''}`:d.reg==='parc'?d.n&&`${d.n} parcelas${d.P!=null?` de ${R$(d.P)}`:' iguais'}`:'';
+   pg=d.reg==='fixo'?d.O!=null&&`${d.vf?'pagamento mínimo da fatura':'desconto'} de ${R$(d.O)} por mês${d.sc?'':', escrito no contrato'}`:d.reg==='perc'?d.m!=null&&`pagamento de ${pcM(d.m)} ${d.base==='ant'?'do saldo anterior':'da fatura'} por mês${d.m<1&&d.piso?`, com mínimo de ${R$(d.piso)}`:''}`:d.reg==='parc'?d.n&&`${d.n} parcelas${d.P!=null?` de ${R$(d.P)}`:' iguais'}`:'';
   const inf=[M?M.L.every(x=>x.S!=null)&&`${M.L.length} dívidas no mesmo cartão, que somam ${R$(M.L.reduce((s,x)=>s+x.S,0))} nos valores de origem`:val!=null&&`dívida de ${R$(val)}${d.enc&&d.encOk!=='nao'?', já com tarifa e impostos':''}`,(M?M.i:d.i)!=null&&`juros de ${pcT(M?M.i:d.i)} ao mês`,M?.pi.length&&`juros próprios ${M.pi.length>1?'nas Dívidas':'na Dívida'} ${lista(M.pi)}`,M?.pro.length&&`parcelas próprias ${M.pro.length>1?'nas Dívidas':'na Dívida'} ${lista(M.pro)}`,pg,d.E&&`cobrança fixa de ${R$(d.E)} por mês`].filter(Boolean);
   L.push(['Você informou',inf.length?mai(lista(inf))+'.':'Ainda faltam os números principais.']);
   const q=M?M.conj:c,falta=q&&q.O<q.J-.005,fecho=x=>L.push(['Por isso',x]);
@@ -972,10 +996,16 @@ function simples(d,a,c,M,nm,sup){
     else x='A dívida diminui no começo, mas cada pagamento quita só uma parte do que resta, e o saldo nunca chega a zero.';
     L.push(['O que isso significa',x]);
     const ap=M?M.L.filter(z=>z.a.r==='apto').map(z=>z.k+1):[],ni=M?M.L.filter(z=>ehIna(z.a.r)).map(z=>z.k+1):[],nm2=v=>v.length===1?`a Dívida ${v[0]}`:`as Dívidas ${lista(v)}`;
-    fecho(M?`Mesmo com tudo pago em dia, ${nm2(ni)} ${ni.length===1?'não termina':'não terminam'}${ap.length?`. Já ${nm2(ap)} ${ap.length===1?'termina':'terminam'}`:''}. "Inapta" quer dizer isto: as regras do contrato não levam a dívida ao fim.`:`Mesmo que a pessoa pague tudo em dia, a dívida ${falta?'aumenta':'continua'} e não tem data para acabar. "Inapto" quer dizer isto: as regras do contrato não levam a dívida ao fim.`);
+    fecho(M?`Mesmo com tudo pago em dia, ${nm2(ni)} ${ni.length===1?'não termina':'não terminam'}${ap.length?`. Já ${nm2(ap)} ${ap.length===1?'termina':'terminam'}`:''}. "Inapta" quer dizer isto: as regras de pagamento não levam a dívida ao fim.`:`Mesmo que a pessoa pague tudo em dia, a dívida ${falta?'aumenta':'continua'} e não tem data para acabar. "Inapto" quer dizer isto: as regras de pagamento não levam a dívida ao fim.`);
   }else if(apto){
-    L.push(['O que isso significa',sup?`Os documentos não dizem como pagar, mas a norma exige parcelas iguais, em no máximo ${nm.nmax}.`:d.final==='data'?'O contrato obriga a pagar todo o saldo em uma data certa.':d.final==='parc'||d.reg==='parc'?'O contrato obriga a pagar a dívida em um número certo de parcelas.':M?'O pagamento cobre os juros e ainda diminui o saldo somado das dívidas até zero.':c?`No primeiro mês, os ${jr} custam ${R$(c.J)}. O pagamento é de ${R$(c.O)}. Sobram ${R$(c.O-c.J)} para diminuir a dívida.`:'As regras informadas levam a dívida ao fim.']);
-    fecho(`Quem paga tudo em dia termina ${M?'todas as dívidas':'a dívida'}${!M&&!sup&&d.final==='nao'&&c?.pj.fim?` em ${meses(c.pj.n)}`:''}. "Apto" quer dizer isto: as regras do contrato levam a dívida ao fim. Não quer dizer que os juros sejam baixos nem que a cobrança esteja certa.`);
+    L.push(['O que isso significa',sup?`Os documentos não dizem como pagar, mas a norma exige parcelas iguais, em no máximo ${nm.nmax}.`:d.final==='data'?'É obrigatório pagar todo o saldo em uma data certa.':d.final==='parc'||d.reg==='parc'?'É obrigatório pagar a dívida em um número certo de parcelas.':M?'O pagamento cobre os juros e ainda diminui o saldo somado das dívidas até zero.':c?`No primeiro mês, os ${jr} custam ${R$(c.J)}. O pagamento é de ${R$(c.O)}. Sobram ${R$(c.O-c.J)} para diminuir a dívida.`:'As regras informadas levam a dívida ao fim.']);
+    fecho(`Quem paga tudo em dia termina ${M?'todas as dívidas':'a dívida'}${!M&&!sup&&d.final==='nao'&&c?.pj.fim?` em ${meses(c.pj.n)}`:''}${(z=>z?', '+z:'')(M?M.L.some(x=>cond0(x.d,x.a,x.rz?.c))?'enquanto os juros não aumentarem e o desconto não diminuir':'':cond0(d,a,c))}. "Apto" quer dizer isto: as regras de pagamento levam a dívida ao fim. Não quer dizer que os juros sejam baixos nem que a cobrança esteja certa.`);
+  }else if(M?M.L.every(x=>x.a.r==='apto'||x.cen):cen){
+    const ni=M?M.L.filter(x=>x.cen?.r==='fluxo').map(x=>x.k+1):[],te=M?M.L.filter(x=>x.cen?.r!=='fluxo').map(x=>x.k+1):[],nx=v=>v.length===1?`a Dívida ${v[0]}`:`as Dívidas ${lista(v)}`,ruim=M?ni.length:cen.r==='fluxo';
+    if(q)L.push(['O que isso significa',`${M?`Quando nasce a última dívida, o saldo somado é de ${R$(q.S)}. S`:'No primeiro mês, s'}ó os ${jr} custam ${R$(q.J)}. O pagamento é de ${R$(q.O)}. ${falta?`Faltam ${R$(q.J-q.O)}, e o valor que falta entra de novo na dívida.`:q.O<=q.J+.005?'Ele cobre só isso, e nada é abatido do valor emprestado.':`Sobram ${R$(q.O-q.J)} para diminuir a dívida.`}`]);
+    fecho(ruim?`Com esses valores, quem paga tudo em dia continua devendo${M&&te.length?`: ${nx(ni)} ${ni.length===1?'não termina':'não terminam'}, e ${nx(te)} ${te.length===1?'termina':'terminam'}`:''}.`:M?`Com esses valores, todas as dívidas terminam, enquanto os juros não aumentarem e ${d.vf?'o pagamento':'o desconto'} não diminuir. O limite de cada uma está em "Cada dívida".`:`Com esses valores, a dívida termina${c?.pj.fim?` em ${meses(c.pj.n)}`:''}${(z=>z?', '+z:'')(condicao(cen,c,d))}.`);
+    const f=[...new Set(M?M.L.flatMap(x=>x.a.falta||[]):a.falta)];
+    L.push(['O que falta para concluir',`${d.vf?'É preciso ':'Falta '}${f.join('; ')}.`]);
   }else{
     const f=[...new Set(M?M.L.flatMap(x=>x.a.falta||[]):a.falta)];
     L.push(['O que ainda falta',(!M&&c?.pj.fim?`Com esses números, a dívida terminaria em ${meses(c.pj.n)}. `:falta&&!M?`Com esses números, faltariam ${R$(c.J-c.O)} só para cobrir os ${jr} do primeiro mês. `:'')+`Para concluir, falta: ${f.join('; ')}.`]);
@@ -990,14 +1020,14 @@ const htmlSimples=L=>L?`<section class="bl sp" id="sp"><h2 class="r">Entenda o r
 function leituraB(d0,M,a){
   const B=d0.B;if(!B||a.r==='pend'||d0.final==='data'||d0.final==='parc')return null;
   const res=x=>x.extras?geral(exame(x)).r:avalia(x).r,rA=d0.extras&&M?geral(M).r:a.r,f=d0.fat,mu=!!d0.extras,div=mu?'as dívidas':'a dívida',nome=r=>r==='apto'?'apto':r==='inc'?'inconclusivo':'inapto',cor=r=>r==='apto'?'apto':r==='inc'?'inc':'inapto';
-  if(f==null)return rA==='inc'?null:{cor:'inc',t:'Falta conferir o pagamento mínimo da fatura',x:'O resultado considera que o valor escrito no contrato é tudo o que a pessoa precisa pagar no mês. Se a fatura trouxer um pagamento mínimo maior, refaça o teste com ele, porque a conclusão pode mudar.'};
-  const ini=`A fatura traz um mínimo de ${R$(f)}${d0.O!=null?`, maior que os ${R$(d0.O)} do contrato`:''}.`;
+  if(f==null)return rA==='inc'?null:{cor:'inc',t:'Falta conferir o pagamento mínimo da fatura',x:'O resultado considera que o desconto é tudo o que a pessoa precisa pagar no mês. Se a fatura trouxer um pagamento mínimo maior, refaça o teste com ele, porque a conclusão pode mudar.'};
+  const ini=`A fatura traz um mínimo de ${R$(f)}${d0.O!=null?`, maior que os ${R$(d0.O)} ${d0.sc?'do desconto':'do contrato'}`:''}.`;
   if(B.minr&&B.minr!=='ns'){
     const r=res({...d0,...B});
     return{cor:cor(r),t:nome(r)===nome(rA)?`Pelo mínimo da fatura, o resultado também é ${nome(r)}`:`Pelo mínimo da fatura, o resultado é ${nome(r)}`,x:`${ini} O teste examinou os dois valores com o mesmo critério. ${r==='apto'?`Com a regra do mínimo informada, ${mu?'as dívidas terminam':'a dívida termina'}.`:r==='inc'?'Com a regra do mínimo informada, ainda falta dado para concluir.':`Com a regra do mínimo informada, ${mu?'há dívida que não termina':'a dívida não termina'}.`}${nome(r)===nome(rA)?'':' Qual dos dois valores é o obrigatório depende da interpretação do contrato.'}`};
   }
-  const s=d0.i!=null&&d0.C!=null?res({...d0,...B,minr:'fixo',minO:f,sobe:'nao',imax:null,final:'nao'}):'inc',c=mu?null:contaDe({...d0,...B,minr:'fixo',minO:f},{r:s});
-  return{cor:'inc',t:'Pelo mínimo da fatura, ainda não há conclusão',x:`${ini} Os documentos podem ser lidos das duas formas, mas falta a regra que calcula esse mínimo. ${s==='inc'?'':`Se ele fosse sempre de ${R$(f)}, ${div} ${s==='apto'?mu?'terminariam':`terminaria${c?.pj.fim?` em ${meses(c.pj.n)}`:''}`:mu?'não terminariam todas':'também não terminaria'}. Isso é só uma simulação, porque a fatura mostra o valor cobrado, e não a regra. `}Peça ao banco a regra do pagamento mínimo.`};
+  const s=d0.i!=null&&d0.C!=null?res({...d0,...B,vf:0,encOk:d0.encOk==='ns'?'sim':d0.encOk,minr:'fixo',minO:f,sobe:'nao',imax:null,final:'nao'}):'inc',c=mu?null:contaDe({...d0,...B,minr:'fixo',minO:f},{r:s});
+  return{cor:'inc',t:'Pelo mínimo da fatura, ainda não há conclusão',x:`${ini} ${d0.sc?'Só o contrato diz qual dos dois é o exigido e como esse mínimo é calculado.':'Os documentos podem ser lidos das duas formas, mas falta a regra que calcula esse mínimo.'} ${s==='inc'?'':`Se ele fosse sempre de ${R$(f)}, ${div} ${s==='apto'?mu?'terminariam':`terminaria${c?.pj.fim?` em ${meses(c.pj.n)}`:''}`:mu?'não terminariam todas':'também não terminaria'}. Isso é só uma simulação, porque a fatura mostra o valor cobrado, e não a regra. `}Peça ao banco a regra do pagamento mínimo.`};
 }
 const pagRegra=(d,pior)=>{
   if(d.reg==='fixo'){if(d.alc==='min')return d.minr==='fixo'&&d.minO!=null?fixo(d.minO):d.minr==='perc'&&d.minm!=null?perc(d.minm,'fat',d.minp):null;return d.O==null?null:fixo(pior&&d.Omin!=null?Math.min(d.O,d.Omin):d.O)}
@@ -1057,8 +1087,8 @@ const JUIZ='O teste demonstra a inaptidão. Dizer se ela torna a regra abusiva o
 // Conta que demonstra o resultado, com o valor, a taxa e o pagamento da hipótese decisiva
 function contaDe(d,a){
   const S0=d.C==null?null:d.encOk==='nao'?d.C:d.C+(d.enc||0);if(S0==null||d.i==null)return null;
-  const fx=d.reg==='fixo'&&d.minr!=='perc'||d.reg==='parc';
-  let f=d.reg==='parc'?(d.n?fixo(d.P??parcela(S0,d.i,d.n)+d.E):null):pagRegra(d),nO=d.reg==='parc'?(d.P!=null?'parcela':'parcela calculada'):d.reg==='fixo'?d.alc==='min'?'mínimo da fatura':'pagamento do contrato':'pagamento do 1º mês';
+  const fx=d.reg==='fixo'&&d.minr!=='perc'||d.reg==='parc',nC=d.sc?d.vf?'mínimo da fatura':'desconto informado':'pagamento do contrato';
+  let f=d.reg==='parc'?(d.n?fixo(d.P??parcela(S0,d.i,d.n)+d.E):null):pagRegra(d),nO=d.reg==='parc'?(d.P!=null?'parcela':'parcela calculada'):d.reg==='fixo'?d.alc==='min'?'mínimo da fatura':nC:'pagamento do 1º mês';
   if(!f)return null;
   const ant=d.outras==='sim'&&d.ant!=null&&d.imp!=='esta'?d.ant:0,fim=(S,i,g)=>projeta(S,i,d.E,g).fim;
   let S=S0+ant,i=ant&&d.mx?d.mx(S0):d.i,nJ='',so=false;
@@ -1084,6 +1114,7 @@ function regrasDe(d){
   else if(d.reg==='fixo'&&d.minr==='perc'&&d.minm!=null){o=FALTA.min[1];p=`O pagamento obrigatório é o mínimo da fatura, de ${pcM(d.minm)} do total${mg(d.minp)}.`}
   else if(d.reg==='perc'&&d.m!=null){o=FALTA.m[1];p=`O pagamento obrigatório é de ${pcM(d.m)} ${d.base==='ant'?'do saldo do mês anterior':'da fatura'}${d.m<1?mg(d.piso):''}.${d.marg&&d.dif==='fin'?` O que passa de ${R$(d.marg)} é financiado.`:''}`}
   else if(d.reg==='parc'&&d.n){o=FALTA.n[1];p=`O contrato prevê ${d.n} parcelas iguais${d.P!=null?`, de ${R$(d.P)}`:''}.`}
+  if(d.sc&&p){p=`A conta considera ${d.vf?'o mínimo da fatura informado':'o desconto informado'}, de ${R$(d.O)} por mês, como o pagamento exigido.`;o=FALTA.reg[1]}
   if(p)L.push(['Pagamento',p,on(d.dp,o)]);
   if(d.i!=null)L.push(['Juros',`${pcT(d.i)} ao mês.${d.E?` Há também um encargo fixo de ${R$(d.E)} por mês.`:''}${d.sobe==='sim'&&d.imax!=null?` A taxa pode subir até ${pcT(d.imax)}.`:''}`,'Onde conferir: '+FALTA.i[1].split('.')[0].toLowerCase()+'.']);
   if(d.final==='nao'&&d.reg!=='parc')L.push(['Quitação','Nenhuma regra obriga a quitar todo o saldo em algum momento. O que não é pago continua na dívida e rende juros.',on(d.df,FALTA.final[1])]);
@@ -1096,15 +1127,15 @@ function regrasDe(d){
 const contaTx=(c,d)=>{const e=d.E?` + ${R$(d.E)} de encargos`:'';
   return`${c.junto?`Saldo somado de ${R$(c.S)}`:`Dívida de ${R$(c.S)}`} × ${pcT(c.i)}${c.med?' (média dos juros das dívidas, pelo saldo de cada uma)':''}${e} = ${R$(c.J)}${d.E?'':' de juros'} no primeiro mês${c.nJ?`, ${c.nJ}`:''}. O ${c.nO.startsWith('parcela')?'valor da parcela':c.nO} é de ${R$(c.O)}. ${c.O>c.J+.005?`Sobram ${R$(c.O-c.J)} para diminuir a dívida.`:c.O<c.J-.005?`Faltam ${R$(c.J-c.O)}.`:'Não sobra nada.'}`};
 // Devolve {t: título, r: razão, c: conta, ct: textos da conta, g: regras, m: o que mudaria, fim: observações}
-function razao(d,a,nm,sup){
+function razao(d,a,nm,sup,cen){
   const c=contaDe(d,a),R={r:'',c,ct:[],g:regrasDe(d),m:[],mt:'',fim:[]},tipo=T[a.r][0].toLowerCase(),jr=d.E?'juros e encargos':'juros';
   R.t=`Por que o resultado é ${tipo}`;
   if(a.r==='fluxo'||a.r==='inapto'){
     R.mt='O resultado muda se um documento ou uma norma da data da dívida demonstrar um destes pontos:';
-    if(!c)R.r='Quem paga em dia tudo o que o contrato exige continua devendo por tempo indefinido. Cada pagamento quita só uma parte do que resta, e nenhuma regra manda pagar o resíduo.';
+    if(!c)R.r='Quem paga em dia tudo o que é exigido continua devendo por tempo indefinido. Cada pagamento quita só uma parte do que resta, e nenhuma regra manda pagar o resíduo.';
     else if(c.O<=c.J+.005){
-      R.r=`Quem paga em dia tudo o que o contrato exige continua devendo por tempo indefinido. ${c.nJ?'Com a maior taxa que o contrato admite, o':c.nO==='menor pagamento admitido'?'O menor pagamento que o contrato admite':'O'}${c.nO==='menor pagamento admitido'?'':` ${d.reg==='parc'?'valor da parcela':'pagamento obrigatório'}`} ${c.O<c.J-.005?`é menor que os ${jr} do mês`:`cobre só os ${jr} do mês`}, e por isso nada é devolvido do valor ${d.origem==='compra'?'financiado':'recebido'}.`;
-    }else R.r='Quem paga em dia tudo o que o contrato exige continua devendo por tempo indefinido. No começo a dívida diminui, mas cada pagamento quita só uma parte do que resta, e nenhuma regra leva o saldo a zero.';
+      R.r=`Quem paga em dia tudo o que é exigido continua devendo por tempo indefinido. ${c.nJ?'Com a maior taxa que o contrato admite, o':c.nO==='menor pagamento admitido'?'O menor pagamento que o contrato admite':'O'}${c.nO==='menor pagamento admitido'?'':` ${d.reg==='parc'?'valor da parcela':'pagamento obrigatório'}`} ${c.O<c.J-.005?`é menor que os ${jr} do mês`:`cobre só os ${jr} do mês`}, e por isso nada é devolvido do valor ${d.origem==='compra'?'financiado':'recebido'}.`;
+    }else R.r='Quem paga em dia tudo o que é exigido continua devendo por tempo indefinido. No começo a dívida diminui, mas cada pagamento quita só uma parte do que resta, e nenhuma regra leva o saldo a zero.';
     if(c){
       if(c.so)R.r+=' Isso acontece mesmo que todo o pagamento seja destinado a esta dívida.';
       if(c.junto){const z=projeta(c.S0,c.i,d.E,c.f);R.r+=z.fim?` Se recebesse sozinha todo o pagamento, ela terminaria em ${meses(z.n)}. O pagamento, porém, é dividido com as dívidas anteriores, que ainda somariam ${R$(c.ant)}.`:` O pagamento é dividido com as dívidas anteriores, que ainda somariam ${R$(c.ant)}.`}
@@ -1134,7 +1165,7 @@ function razao(d,a,nm,sup){
     else if(d.final==='data'||d.final==='parc'){R.r=`Pagando tudo em dia, a dívida termina, porque ${a.por}.`;R.m.push('Essa regra de quitação não existe, não é obrigatória ou não valia na data da dívida.')}
     else if(d.reg==='parc'||!c||c.O<=c.J+.005||!c.pj.fim){R.r=`Pagando tudo em dia, a dívida termina, porque ${a.por}.`;if(c&&c.pj.fim&&d.P==null&&d.reg==='parc')R.ct.push(`Com ${pcT(d.i)} ao mês, cada uma das ${d.n} parcelas seria de ${R$(c.O)}.`);R.m.push(d.reg==='parc'?'O número ou o valor das parcelas é outro, e elas não levam o saldo a zero.':'A regra do pagamento é outra.')}
     else{
-      R.r=`Quem paga em dia tudo o que o contrato exige termina a dívida em ${meses(c.pj.n)}. O pagamento obrigatório é maior que os ${jr} do mês, e a sobra diminui o saldo até zero.${c.junto?` A conta inclui as dívidas anteriores, que ainda somariam ${R$(c.ant)}.`:''}`;
+      R.r=`Quem paga em dia tudo o que é exigido termina a dívida em ${meses(c.pj.n)}${(z=>z?', '+z:'')(cond0(d,a,c))}. O pagamento obrigatório é maior que os ${jr} do mês, e a sobra diminui o saldo até zero.${c.junto?` A conta inclui as dívidas anteriores, que ainda somariam ${R$(c.ant)}.`:''}`;
       R.ct.push(contaTx(c,d));if(d.sobe==='sim'||d.varia==='diminui')R.ct.push('A dívida também termina com a maior taxa e o menor pagamento que o contrato admite.');
       if(c.fx){R.m.push(`O pagamento obrigatório é de ${R$(c.J)} por mês ou menos.`);if(c.ic!=null)R.m.push(`A taxa de juros é de ${pc(c.ic,3)} ao mês ou mais, mantido o pagamento de ${R$(c.O)}.`);if(c.Se!=null)R.m.push(`${c.junto?'O saldo somado':'A dívida'}, na data em que ${c.junto?'esta dívida':'ela'} nasceu, era de ${R$(c.Se)} ou mais, contadas as outras que dividem o mesmo pagamento.`)}
       else R.m.push(d.piso||d.minp?'O valor mínimo em reais do pagamento não existe ou não cobre os juros do mês.':'A regra do pagamento é outra.');
@@ -1142,6 +1173,12 @@ function razao(d,a,nm,sup){
     R.fim.push('O resultado vale só para esta dívida. Não prova que as regras do cartão bastem para outras, nem que a cobrança feita pelo banco esteja correta.');
   }else if(a.r==='inc'){
     R.r=a.conj?'O pagamento não termina o conjunto das dívidas, mas falta saber como ele é dividido entre elas. Sem isso, não se pode dizer se esta dívida é apta ou inapta.':'Há informação que ainda falta e que pode mudar a resposta. Sem ela, dizer que a dívida é apta ou inapta seria uma suposição.';
+    if(cen){
+      R.r=cen.r==='fluxo'?`Com os valores informados, quem paga tudo em dia continua devendo${c&&c.O<c.J-.005?`, porque o ${c.nO} é menor que os ${jr} do mês`:''}.`:`Com os valores informados, a dívida termina${c?.pj.fim?` em ${meses(c.pj.n)}`:''}${(z=>z?', '+z:'')(condicao(cen,c,d))}.`;
+      R.r+=' O teste só diz que a dívida é apta ou inapta depois de conferir o contrato.';
+      if(c&&c.fx){R.mt=cen.r==='fluxo'?'Com os mesmos valores, a dívida terminaria se o contrato trouxesse um destes pontos:':'A dívida deixa de terminar em uma destas situações:';
+        R.m=cen.r==='fluxo'?[`Um pagamento obrigatório maior que ${R$(c.J)} por mês.`,'Uma data ou um número certo de parcelas para quitar todo o saldo.']:[`O pagamento cai para ${R$(c.J)} por mês ou menos.`,...(c.ic!=null?[`Os juros chegam a ${pc(c.ic,3)} ao mês, com o pagamento de ${R$(c.O)}.`]:[])]}
+    }
     R.r+=` Falta: ${a.falta.join('; ')}.`;
     if(c)R.ct.push('Com o que já se sabe: '+contaTx(c,d)[0].toLowerCase()+contaTx(c,d).slice(1));
     R.fim.push('A falta de um documento não prova que a regra não exista. Também não prova que a dívida termine.');
@@ -1161,8 +1198,8 @@ function razaoM(M){
     else R.m.push('Existe um critério objetivo para calcular o pagamento de cada mês.');
     R.m.push('Existe uma regra que obriga a quitar todo o saldo, em data certa ou em parcelas fixas com número certo.');
     R.fim.push('Os limites de cada uma estão em "Cada dívida". Pagar mais do que o exigido é um direito, e não uma regra do contrato. Por isso, essa possibilidade não muda o resultado.',JUIZ);
-  }else if(inc.length){R.t='Por que o resultado é inconclusivo';R.r=`Falta informação para concluir sobre ${nome(inc)}: ${[...new Set(M.L.flatMap(x=>x.a.falta||[]))].join('; ')}.`;R.fim.push('A falta de um documento não prova que a regra não exista. Também não prova que a dívida termine.')}
-  else{R.t='Por que as dívidas são aptas';R.r='Quem paga em dia tudo o que o contrato exige termina todas as dívidas informadas.';R.mt='O resultado muda, por exemplo, em uma destas situações:';R.m.push('O pagamento obrigatório é menor ou a taxa de juros é maior do que o informado.','Há outra dívida no mesmo cartão que não foi informada.');R.fim.push('O resultado vale só para estas dívidas. Não prova que as regras do cartão bastem para outras.')}
+  }else if(inc.length){R.t='Por que o resultado é inconclusivo';const cf=M.L.filter(x=>x.cen?.r==='fluxo').map(x=>x.k+1),ca=M.L.filter(x=>x.cen?.r==='apto').map(x=>x.k+1);R.r=[cf.length&&`Com os valores informados, quem paga tudo em dia continua devendo ${nome(cf)}.`,ca.length&&`${mai(nome(ca))} ${ca.length===1?'termina':'terminam'}, na condição indicada em "Cada dívida".`,`Falta, para concluir: ${[...new Set(M.L.flatMap(x=>x.a.falta||[]))].join('; ')}.`].filter(Boolean).join(' ');R.fim.push('A falta de um documento não prova que a regra não exista. Também não prova que a dívida termine.')}
+  else{R.t='Por que as dívidas são aptas';R.r='Quem paga em dia tudo o que é exigido termina todas as dívidas informadas.';R.mt='O resultado muda, por exemplo, em uma destas situações:';R.m.push('O pagamento obrigatório é menor ou a taxa de juros é maior do que o informado.','Há outra dívida no mesmo cartão que não foi informada.');R.fim.push('O resultado vale só para estas dívidas. Não prova que as regras do cartão bastem para outras.')}
   if(M.pro.length)R.r+=` ${mai(nome(M.pro))} ${M.pro.length===1?'tem parcelas próprias e foi examinada':'têm parcelas próprias e foram examinadas'} à parte do pagamento comum.`;
   if(c)R.ct=txConj(c);
   return R;
@@ -1185,7 +1222,7 @@ function barras(J,O,nome,enc,nJ='',qd='no primeiro mês'){
 }
 const quadro=(b,g)=>`<div class="qd${b&&g?' dois':''}">${b?`<div>${b}</div>`:''}${g?`<div>${g}</div>`:''}</div>`;
 // Uma linha por dívida; a conta de cada uma abre ao toque
-const linhasM=M=>`<section class="bl"><h2 class="r">Cada dívida</h2><p class="mut">Cada uma é examinada na data em que nasceu, com o que ainda restaria das anteriores. Toque para ver a razão e a conta.</p><div class="dv">${M.L.map(x=>`<details data-r="${x.a.r}"><summary><span class="dn"><strong>Dívida ${x.k+1}</strong><small>${diaBr(x.d.data)}${x.S!=null?`, ${R$(x.S)}`:''}</small></span><span class="tag">${T[x.a.r][0]}</span></summary><div class="dc"><dl>${M.un?`<div><dt>Se recebesse sozinha todo o pagamento</dt><dd>${sozT(x)}</dd></div>`:''}${x.ini!=null?`<div><dt>Restante das anteriores</dt><dd>${x.ant===0&&x.k===0?'É a primeira':x.ant<.005?'Já quitadas':R$(x.ant)}</dd></div><div><dt>Saldo somado</dt><dd>${R$(x.ini)}</dd></div>`:''}</dl>${htmlRazao({...x.rz,g:[],fim:[]},'')}<button type="button" data-dv="${x.k}">Ver os passos desta dívida</button></div></details>`).join('')}</div></section>`;
+const linhasM=M=>`<section class="bl"><h2 class="r">Cada dívida</h2><p class="mut">Cada uma é examinada na data em que nasceu, com o que ainda restaria das anteriores. Toque para ver a razão e a conta.</p><div class="dv">${M.L.map(x=>`<details data-r="${x.a.r}"><summary><span class="dn"><strong>Dívida ${x.k+1}</strong><small>${diaBr(x.d.data)}${x.S!=null?`, ${R$(x.S)}`:''}</small></span><span class="tag">${tagR(x)}</span></summary><div class="dc"><dl>${M.un?`<div><dt>Se recebesse sozinha todo o pagamento</dt><dd>${sozT(x)}</dd></div>`:''}${x.ini!=null?`<div><dt>Restante das anteriores</dt><dd>${x.ant===0&&x.k===0?'É a primeira':x.ant<.005?'Já quitadas':R$(x.ant)}</dd></div><div><dt>Saldo somado</dt><dd>${R$(x.ini)}</dd></div>`:''}</dl>${htmlRazao({...x.rz,g:[],fim:[]},'')}<button type="button" data-dv="${x.k}">Ver os passos desta dívida</button></div></details>`).join('')}</div></section>`;
 const conjuntoM=(M,nome)=>{const c=M.conj,R=razaoM(M);
   return`<section class="bl" id="pq"><h2 class="r">${R.t}</h2>${htmlRazao(R,c?quadro(barras(c.J,c.O,nome,M.L[0].d.E,'','no mês seguinte à última dívida'),'<svg id="grm" role="img" aria-label="Saldo somado das dívidas, mês a mês"></svg>')+`<p class="mut">Simulação com tudo pago em dia${M.mista?' e um só pagamento, que cobre primeiro os juros de todas as dívidas e depois diminui a de juros mais altos (arts. 354 e 355 do Código Civil)':', a mesma taxa e a mesma regra de pagamento em todo o período'}. Os números no gráfico marcam a entrada de cada dívida. Os saldos podem ser diferentes dos que aparecem nas faturas.</p>`:'')}</section>`};
 const curtaM=M=>{const r=M.L.map(x=>x.a.r),i=r.some(ehIna),a=r.includes('apto');return i&&a?'As regras do cartão permitem a quitação, mas não a asseguram.':i?'Mesmo com tudo pago em dia, as regras do cartão não asseguram que as dívidas terminem.':r.includes('inc')?'Falta informação que pode mudar a resposta.':'Pagando tudo em dia, todas terminam.'};
@@ -1217,7 +1254,7 @@ function calc(){
   const S0t=d.C==null?null:d.encOk==='nao'?d.C:d.C+d.enc;
   // Regra usada no gráfico e nos números
   let pag=null,nomeP='';
-  if(d.reg==='fixo'&&d.alc!=='min'&&d.O!=null){pag=fixo(d.O);nomeP='pagamento do contrato'}
+  if(d.reg==='fixo'&&d.alc!=='min'&&d.O!=null){pag=fixo(d.O);nomeP=d.sc?d.vf?'mínimo da fatura':'desconto informado':'pagamento do contrato'}
   else if(d.reg==='fixo'&&d.minr==='fixo'&&d.minO!=null){pag=fixo(d.minO);nomeP='mínimo da fatura'}
   else if(d.reg==='fixo'&&d.minr==='perc'&&d.minm!=null){pag=perc(d.minm,'fat',d.minp);nomeP='mínimo da fatura'}
   else if(d.reg==='perc'&&d.m!=null){pag=perc(d.m,d.base,d.piso,d.dif==='fin'?d.marg:null);nomeP='pagamento do 1º mês'}
@@ -1235,23 +1272,23 @@ function calc(){
   else if(a.r==='inapto')txt='As hipóteses possíveis levam todas à inaptidão, mas por motivos diferentes.';
   else txt='Isso não quer dizer que a dívida seja apta nem inapta.';
   const conf=pronto&&nm.nmax&&!sup&&d.reg!=='parc',confTx=conf?`${nm.local?'A norma local informada':d.fonte==='uf'?`A norma estadual (${UF[d.uf][0]})`:'A norma do INSS'} exige parcelas iguais, em no máximo ${nm.nmax}. Se essa regra incide sobre o contrato, a dívida termina.${S0t!=null&&d.i!=null?` No prazo máximo, a parcela seria de ${R$(parcela(S0t,d.i,nm.nmax))}.`:''} Isso não corrige o resultado do contrato: os dois são apresentados em separado.`:'';
-  const F=faltantes(a,d),FM=juntaFalta(M,F),quem=junto?'esta dívida e as anteriores terminam':'a dívida termina';
-  const frase=a.r==='pend'?txt:a.r==='apto'?`Pagando tudo em dia, ${quem}${pj?.fim&&!sup&&d.final==='nao'?` em ${meses(pj.n)}`:''}.`:a.r==='fluxo'?'A pessoa pode pagar tudo em dia e continuar devendo por tempo indefinido.':a.r==='indet'?'Nenhum documento ou norma traz o critério de pagamento nem a regra de quitação.':a.r==='inapto'?txt:(pj?.fim&&d.final!=='data'&&d.final!=='parc'?`Com os números informados, a dívida terminaria em ${meses(pj.n)}. `:'')+'Falta informação que pode mudar a resposta. Isso não quer dizer que a dívida seja apta nem inapta.';
-  const LB=leituraB(d0,M,a),tgB=LB&&a.r!=='inc'?'Pelo valor escrito no contrato':'';
-  if(M)M.L.forEach(x=>{x.rz=razao(x.d,x.a,normas(x.d),x.d.reg==='nenhuma'&&x.a.r==='apto')});
-  const Rz=pronto?razao(d,a,nm,sup):null;
+  const Rz0=pronto&&a.r==='apto'?razao(d,a,nm,sup):null,F=faltantes(a,d),FM=juntaFalta(M,F),quem=junto?'esta dívida e as anteriores terminam':'a dívida termina';
+  const frase=(x=>{const q=Rz0&&cond0(d,a,Rz0.c);return q?x.replace(/\.$/,`, ${q}.`):x})(a.r==='pend'?txt:a.r==='apto'?`Pagando tudo em dia, ${quem}${pj?.fim&&!sup&&d.final==='nao'?` em ${meses(pj.n)}`:''}.`:a.r==='fluxo'?'A pessoa pode pagar tudo em dia e continuar devendo por tempo indefinido.':a.r==='indet'?'Nenhum documento ou norma traz o critério de pagamento nem a regra de quitação.':a.r==='inapto'?txt:(pj?.fim&&d.final!=='data'&&d.final!=='parc'?`Com os números informados, a dívida terminaria em ${meses(pj.n)}. `:'')+'Falta informação que pode mudar a resposta. Isso não quer dizer que a dívida seja apta nem inapta.');
+  const LB=leituraB(d0,M,a),tgB=LB&&a.r!=='inc'?'Pelo desconto mensal':'';
+  if(M)M.L.forEach(x=>{x.cen=cenario(x.d,x.a);x.rz=razao(x.d,x.a,normas(x.d),x.d.reg==='nenhuma'&&x.a.r==='apto',x.cen)});
+  const cen=pronto?cenario(d,a):null,Rz=pronto?razao(d,a,nm,sup,cen):null,CAB=pronto?cabeca(M,a,d,Rz?.c,cen):null;
   // Quando a hipótese decisiva é outra (maior taxa, menor pagamento, só esta dívida), os números da página são os dela
   if(a.r==='fluxo'&&Rz.c){const c=Rz.c;J=c.J;O1=c.O;ic=c.ic;Se=c.Se;S0=c.S;pj=c.pj;iu=c.i;nomeP=c.nO;junto=c.junto}
-  poe('ver',fundo(M?.B?M.B.cam.map(x=>x.S):pj?pj.c.slice(0,pj.fim?pj.n+1:61):null)+(M?cartao(geral(M).r,geral(M).t,[geral(M).r==='inc'?geral(M).s:'',LB&&geral(M).r!=='inc'?'Pelo valor escrito no contrato':''].filter(Boolean).join(' '),curtaM(M)):cartao(a.r,t[0],[a.r==='fluxo'||a.r==='indet'?t[1]:'',tgB].filter(Boolean).join('. '),esc(frase))));
+  poe('ver',fundo(M?.B?M.B.cam.map(x=>x.S):pj?pj.c.slice(0,pj.fim?pj.n+1:61):null)+(CAB?cartao('inc',CAB.t,CAB.s,esc(CAB.x)):M?cartao(geral(M).r,geral(M).t,[geral(M).r==='inc'?geral(M).s:'',LB&&geral(M).r!=='inc'?'Pelo desconto mensal':''].filter(Boolean).join(' '),curtaM(M)):cartao(a.r,t[0],[a.r==='fluxo'||a.r==='indet'?t[1]:'',tgB].filter(Boolean).join('. '),esc(frase))));
   const nota=conf?`<div class="nota"><strong>Pela norma, o resultado seria apto.</strong><p>${confTx}</p></div>`:'';
   const br=O1!=null&&J!=null?barras(J,O1,nomeP,d.E,Rz?.c?.nJ):'',gr=pj?`<svg id="gr" role="img" aria-label="${pj.fim?`O saldo chega a zero em ${pj.n} meses`:'O saldo não chega a zero'}"></svg>`:'';
   const lg=pj?`<p class="mut">Saldo ${junto?'somado ':''}mês a mês, com o ${esc(nomeP)}, tudo pago em dia, juros sobre o saldo e nenhuma compra ou saque novo.${d.final==='data'||d.final==='parc'?' Não inclui a regra final de quitação que você indicou.':''}</p>`:'';
-  const SP=simples(d,a,Rz?.c,M,nm,sup);let q=htmlSimples(SP);q+=LB?`<div class="nota lb" id="lb"><strong>${esc(LB.t)}</strong><p>${esc(LB.x)}</p></div>`:'';
+  const SP=simples(d,a,Rz?.c,M,nm,sup,cen);let q=htmlSimples(SP);q+=LB?`<div class="nota lb" id="lb"><strong>${esc(LB.t)}</strong><p>${esc(LB.x)}</p></div>`:'';
   const mais=(d.i==null&&ic!=null?`<p>Com os demais dados, a dívida só diminui se os juros forem menores que <strong>${pc(ic,3)} ao mês</strong>.</p>`:'')+(d.outras==='ns'&&fx&&Se!=null&&S0t!=null&&S0t<Se?`<p>O conjunto só se extingue se as outras dívidas somarem menos de <strong>${R$(Se-S0t)}</strong>.</p>`:'');
   const caso=pronto?htmlRazao(Rz,br||gr?quadro(br,gr)+lg:'',M?'h4':'h3')+mais+nota:'';
   $('lv').hidden=!(pronto&&d0.C&&d0.i&&O1!=null);document.querySelector('[data-leva=c]').hidden=!!d0.marg;if(M)q+=tr?linhasM(M)+conjuntoM(M,nomeP||'pagamento')+faltaPr(FM):conjuntoM(M,nomeP||'pagamento')+faltaPr(FM)+linhasM(M);
   else if(caso)q+=`<section class="bl" id="pq"><h2 class="r">${Rz.t}</h2>${caso}</section>`+faltaPr(FM);
-  if(!M&&a.r==='inc'){
+  if(!M&&a.r==='inc'&&!d.vf){
     const cond=[];const vis=new Set;a.hs.forEach(x=>{if(x.r==='inc')return;const c=[];if(d.alc==='ns')c.push('se o valor do contrato for o pagamento inteiro');if(d.final==='ns')c.push(x.final==='data'?'se houver data ou regra de quitação total':'se não houver regra de quitação total');if(d.encOk==='ns'&&d.enc)c.push(x.C>d.C?'com os acréscimos':'sem os acréscimos');if(d.reg==='perc'&&d.dif==='ns')c.push(x.marg?'se a diferença for financiada':'se a diferença for paga no mês');const s=c.join(', ')+': '+T[x.r][0].toLowerCase()+(x.r==='fluxo'?' por insuficiência de fluxo':x.r==='indet'?' por indeterminabilidade':'');if(c.length&&!vis.has(s)){vis.add(s);cond.push(s)}});
     if(cond.length)q+=`<section class="bl"><h2 class="r">O que já se pode dizer</h2><ul>${cond.map(c=>`<li>${esc(mai(c))}.</li>`).join('')}</ul></section>`;
   }
@@ -1280,16 +1317,16 @@ function calc(){
   // Passos
   const nd='não informado',dt=d.data?d.data.split('-').reverse().join('/'):nd,opt=n=>{const e=document.querySelector(`input[name=${n}]:checked`);return e?rot(e):nd};
   const P=[
-   ['Identificar a dívida, o capital e a data',`${d.origem==='saque'?'Dinheiro que caiu na conta (saque),':d.origem?'Compra que não foi paga inteira na fatura,':'Dívida nascida'} em ${dt}. Valor recebido: ${d.C!=null?R$(d.C):nd}.${d.enc?` Acréscimos: ${R$(d.enc)}. Previstos no contrato: ${opt('encOk').toLowerCase()}.`:''}`],
+   ['Identificar a dívida, o capital e a data',`${d.origem==='saque'?'Dinheiro que caiu na conta (saque),':d.origem?'Compra que não foi paga inteira na fatura,':'Dívida nascida'} em ${dt}. Valor recebido: ${d.C!=null?R$(d.C):nd}.${d.enc?` Acréscimos: ${R$(d.enc)}. Previstos no contrato: ${{sim:'sim',nao:'não',ns:'falta conferir'}[d.encOk]}.`:''}`],
    ['Identificar a fonte pagadora e as normas da data',`${d.fonte?opt('fonte')+(d.fonte==='uf'&&d.uf?` (${UF[d.uf][0]})`:''):nd}. ${nm.teto?`Juros máximos: ${pc(nm.teto)} ao mês. `:''}${nm.nmax?`A norma exige parcelas iguais, em no máximo ${nm.nmax}.`:d.fonte&&d.data?'O aplicativo não identificou norma que assegure a quitação.':''}`],
-   ['Determinar os juros e os encargos',`Taxa: ${d.i!=null?pc(d.i,$('iu').value==='a'?4:2)+' ao mês':nd}. ${d.sobe?`Pode subir: ${opt('sobe').toLowerCase()}.`:ehIna(a.r)?'Um aumento não mudaria o resultado.':''} Encargo mensal fixo: ${R$(d.E)}.`],
-   ['Determinar o pagamento obrigatório',`${d.propria?`${d.n} parcelas próprias, de ${R$(d.P)}`:opt('reg')}.${d.reg==='fixo'&&O1!=null&&LB?' Considerado o valor escrito no contrato.':''}${O1!=null?` Pagamento do primeiro mês: ${R$(O1)}.`:''}${d.reg==='fixo'?` Mínimo da fatura: ${d.fat!=null?R$(d.fat):nd}.`:''}${LB?` ${LB.t}. ${LB.x}`:''}`],
-   ['Verificar a regra de liquidação do saldo',visto('final')?`O contrato diz quando a dívida termina? ${opt('final')}.${visto('fin2')?` Nessa data: ${opt('fin2').toLowerCase()}.`:''}`:'As parcelas iguais já definem o fim.'],
+   ['Determinar os juros e os encargos',`Taxa: ${d.i!=null?pc(d.i,$('iu').value==='a'?4:2)+' ao mês':nd}. ${d.sobe?`Cláusula de aumento: ${d.sU?'não informada':d.sobe==='sim'?'existe':'não existe'}.`:ehIna(a.r)?'Um aumento não mudaria o resultado.':''} Encargo mensal fixo: ${R$(d.E)}.`],
+   ['Determinar o pagamento obrigatório',`${d.propria?`${d.n} parcelas próprias, de ${R$(d.P)}`:d.sc?`Considerado ${d.vf?'o mínimo da fatura':'o desconto informado'}, ainda sem conferir no contrato`:opt('reg')}.${d.reg==='fixo'&&O1!=null&&LB&&!d.sc?' Considerado o valor escrito no contrato.':''}${O1!=null?` Pagamento do primeiro mês: ${R$(O1)}.`:''}${d.reg==='fixo'?` Mínimo da fatura: ${d.fat!=null?R$(d.fat):nd}.`:''}${LB?` ${LB.t}. ${LB.x}`:''}`],
+   ['Verificar a regra de liquidação do saldo',visto('final')?`Data ou número de parcelas para acabar: ${opt('final')}.${visto('fin2')?` Nessa data: ${opt('fin2').toLowerCase()}.`:''}`:'As parcelas iguais já definem o fim.'],
    ['Verificar as dívidas que dividem o mesmo pagamento',d.propria?'Esta dívida tem parcelas só dela, além do pagamento comum.':d.reg==='parc'?'Não se aplica: a dívida tem parcelas próprias.':d.outras===undefined?'Não influi: há regra que obriga a quitar todo o saldo.':d.outras==='nao'&&M?sel?'As dívidas anteriores já estariam quitadas nesta data.':'É a primeira dívida do cartão.':d.outras==='nao'?'Só há esta dívida.':d.outras==='ns'?'Não se sabe se há outras dívidas.':`Há dívidas anteriores.${d.ant!=null?` Saldo anterior: ${R$(d.ant)}.${d.imp?' O pagamento da fatura cobre primeiro os juros de todas e, se sobrar, a de juros mais altos.':''}`:''}`],
    ['Projetar o saldo com tudo pago em dia',O1!=null&&J!=null?`Juros e encargos do primeiro mês: ${R$(J)}. Amortização: ${R$(O1)} − ${R$(J)} = ${R$(O1-J)}. ${Se!=null?`Saldo de equilíbrio: ${R$(Se)}. `:''}${ic!=null?`Taxa crítica: ${pc(ic,3)} ao mês. `:''}${pj?pj.fim?`Quitação em ${pj.n} vencimentos, com total pago de ${R$(pj.tot)}.`:'O saldo não chega a zero.':''}`:'Depende do valor da dívida, dos juros e do pagamento.'],
    ['Classificar',pronto?`${t[0]}${a.r==='fluxo'||a.r==='indet'?' '+t[1].toLowerCase():''}. ${txt}${a.r==='inc'?' Falta: '+a.falta.join('; ')+'.':''}${conf?` Pela norma, examinada em separado: apto, em no máximo ${nm.nmax} parcelas.`:''}`:'Depende das respostas que faltam.']];
   $('passos').innerHTML=P.map(p=>`<li><strong>${p[0]}</strong><div>${esc(p[1])}</div></li>`).join('');
-  REL={SP,LB,tgB,Rz,frase,iu,confTx,M,F,a,t,txt,conf,nm,sims,P,MD,pj,J,O1,ic,Se,S0,d,nomeP,regra:pag,fx};memo='TESTE DE APTIDÃO RESTITUTÓRIA: MEMÓRIA\n\nEste resultado é uma simulação, feita só com os dados que você informou. Não substitui perícia, orientação de advogado nem decisão judicial.'+(SP?'\n\n'+SP.map(x=>x[0]+'\n'+x[1]).join('\n\n'):'')+(LB?`\n\n${LB.t}\n${LB.x}`:'')+(M?memoM(M):'')+(Rz?'\n\n'+partes(M?razaoM(M):Rz).map(x=>x[0]+'\n'+x[1].join('\n')).join('\n\n'):'')+'\n\n'+P.map((p,k)=>`${k+1}. ${p[0]}\n${p[1]}`).join('\n\n')+memoFalta(F,a)+(nm.L.length?'\n\nNormas indicadas pelo aplicativo, conferidas em 23/12/2026 (confirmar no ato oficial a redação da data)\n'+nm.L.map(x=>`- ${x.t}: ${x.v}${x.s?` (${x.s})`:''}${x.u?` ${x.u}`:''}`).join('\n'):'')+(MD.txt?'\n\nTaxa média do Banco Central (só comparação)\n'+MD.txt:'')+(sims.length?'\n\nSimulações de contraste\n'+sims.map(s=>`- ${s[0]}: ${s[1]}`).join('\n'):'')+'\n\nO teste verifica se as regras de restituição levam a dívida à extinção. Não declara abusividade nem nulidade e não apura o saldo devido.';
+  REL={CAB,SP,LB,tgB,Rz,frase,iu,confTx,M,F,a,t,txt,conf,nm,sims,P,MD,pj,J,O1,ic,Se,S0,d,nomeP,regra:pag,fx};memo='TESTE DE APTIDÃO RESTITUTÓRIA: MEMÓRIA\n\nEste resultado é uma simulação, feita só com os dados que você informou. Não substitui perícia, orientação de advogado nem decisão judicial.'+(SP?'\n\n'+SP.map(x=>x[0]+'\n'+x[1]).join('\n\n'):'')+(LB?`\n\n${LB.t}\n${LB.x}`:'')+(M?memoM(M):'')+(Rz?'\n\n'+partes(M?razaoM(M):Rz).map(x=>x[0]+'\n'+x[1].join('\n')).join('\n\n'):'')+'\n\n'+P.map((p,k)=>`${k+1}. ${p[0]}\n${p[1]}`).join('\n\n')+memoFalta(F,a)+(nm.L.length?'\n\nNormas indicadas pelo aplicativo, conferidas em 23/12/2026 (confirmar no ato oficial a redação da data)\n'+nm.L.map(x=>`- ${x.t}: ${x.v}${x.s?` (${x.s})`:''}${x.u?` ${x.u}`:''}`).join('\n'):'')+(MD.txt?'\n\nTaxa média do Banco Central (só comparação)\n'+MD.txt:'')+(sims.length?'\n\nSimulações de contraste\n'+sims.map(s=>`- ${s[0]}: ${s[1]}`).join('\n'):'')+'\n\nO teste verifica se as regras de restituição levam a dívida à extinção. Não declara abusividade nem nulidade e não apura o saldo devido.';
 }
 function desenha(){desenhaM();if($('grm'))roM.observe($('grm'));
   const e=$('gr');if(!e||!graf)return;const{pj,Se}=graf,W=e.clientWidth||500,H=230,L=70,B=30,Tp=16,Rr=12;
@@ -1324,9 +1361,8 @@ const TREINO={
  reg:'O termo fixa um valor em reais, e não uma porcentagem nem um número de parcelas.',
  fat:'A partir de 2018, as faturas trazem um mínimo maior que o do contrato. O valor que mais se repete é R$ 412,69.',
  minr:'Nenhum documento do caso explica como o banco chegou aos R$ 412,69. Por isso o teste apresenta o resultado pelo contrato e avisa que falta essa regra.',
- final:'O contrato vale por prazo indeterminado, e o que não é pago é financiado de novo. A data de vencimento da fatura não é o fim da dívida.',
- sobe:'O modelo mantém os 4,50% ao mês até o fim, como na tese.',
- varia:'O contrato prevê que o valor acompanhe os aumentos da margem. O modelo considera, como na tese, que ele não fica menor que R$ 86,28.'
+ final:'O contrato vale por prazo indeterminado, e o que não é pago é financiado de novo. A data de vencimento da fatura não é o fim da dívida. O modelo considera que os juros ficam em 4,50% ao mês e que o desconto não cai abaixo de R$ 86,28.',
+ ct:'Este caso tem o termo de adesão e o regulamento, mas eles não são obrigatórios. Sem eles, o resultado sai com os dados da fatura e do desconto.'
 };
 // As outras dívidas do caso-base aparecem uma a uma, na ordem em que nasceram
 let trk=0;
@@ -1340,7 +1376,7 @@ function revela(){
 const falta1=()=>tr&&S.p===pagDe('mult')&&trk<Varias.qtd();
 function mais1(){trk++;revela();const e=document.querySelectorAll('.dvl')[trk-1];e.tabIndex=-1;e.focus({preventScroll:true});e.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function notaTreino(m,p){
-  if(m==='res')return'<strong>Treino concluído</strong>Este é o resultado do caso-base. Ele aparece na ordem em que você conheceu o caso: a Dívida 1, as outras e, por fim, o conjunto.';
+  if(m==='res')return'<strong>Treino concluído</strong>Este é o resultado do caso real. Ele aparece na ordem em que você conheceu o caso: a Dívida 1, as outras e, por fim, o conjunto.';
   if(m==='rev')return'<strong>Treino</strong>Antes do resultado, o teste mostra todas as respostas, para conferir e corrigir.';
   if(m!=='q')return'';
   const w=[...pgs[p].children].find(e=>e.id&&!e.hidden),x=w&&TREINO[w.id.slice(2)];
@@ -1361,9 +1397,9 @@ addEventListener('popstate',e=>{S=e.state||{m:'home',p:0};if(S.m==='q'&&!vis(S.p
 function resp(k){
   return[...pgs[k].children].filter(w=>w.id&&!w.hidden&&w.id!=='w-busca').map((w,j)=>{
     const c=[...w.querySelectorAll('input:checked')].filter(e=>!e.id.endsWith('-x'));let t;
-    if(w.id==='w-mais')return'Outras dívidas: '+Varias.texto();if(w.tagName==='FIELDSET')t=c.length?c.map(rot).join('; '):'Não respondida';
+    if(w.id==='w-mais')return'Outras dívidas: '+Varias.texto();if(w.id==='w-esp')return[...w.querySelectorAll('fieldset')].filter(f=>!f.hidden).map(f=>{const c=f.querySelector('input:checked');return c&&c.value!=='ns'?f.querySelector('legend').textContent+': '+rot(c)+(c.value==='sim'&&f.id==='w-sobe'&&V('imax')?`, até ${$('imax').value}% ao mês`:f.id==='w-varia'&&c.value==='diminui'&&V('Omin')?`, até R$ ${$('Omin').value}`:''):''}).filter(Boolean).join('. ')||'Nada indicado';if(w.tagName==='FIELDSET')t=c.length?c.map(rot).join('; '):'Não respondida';
     else{const e=w.querySelector('input,select');if(X(e.id))t=$(e.id+'-x').parentNode.textContent.trim();else if(!e.value)t='Em branco';else if(e.type==='date')t=e.value.split('-').reverse().join('/');else if(e.tagName==='SELECT')t=e.selectedOptions[0].textContent;else{const s=[...w.querySelectorAll('.in>span')].map(x=>x.textContent);t=(s[0]==='R$'?'R$ ':'')+e.value+(s[0]&&s[0]!=='R$'?(s[0][0]==='%'?'':' ')+s[0]:'')+(e.id==='i'?' '+$('iu').selectedOptions[0].textContent:'')}}
-    return j?w.querySelector('label').textContent+': '+t:t}).join('. ');
+    return j?t==='Em branco'?'':w.querySelector('label').textContent+': '+t:t}).filter(Boolean).join('. ');
 }
 function revisa(){
   const{pe}=le();
@@ -1394,7 +1430,7 @@ function confere(k){
 // Lista do que buscar, sem classificar a dívida
 let paraT='',paraR=null;
 function listaPara(){
-  const{d,pe}=le(),ord=[...new Set(pe.map(x=>x[0]))].filter(n=>n==='data'||FALTA[n]).filter(n=>['data','C','i','reg','O','m','n'].includes(n)),its=ord.map(n=>n==='data'?['A data do saque ou da compra','No extrato da conta em que o dinheiro caiu ou na fatura do cartão.']:FALTA[n]);
+  const{d,pe}=le(),ord=[...new Set(pe.map(x=>x[0]))].filter(n=>n==='data'||n==='fat'||FALTA[n]).filter(n=>['data','C','i','reg','O','m','n','fat'].includes(n)),its=ord.map(n=>n==='fat'?['O desconto mensal ou o pagamento mínimo','O desconto aparece no contracheque ou no extrato do benefício. O pagamento mínimo aparece no resumo da fatura.']:n==='data'?['A data do saque ou da compra','No extrato da conta em que o dinheiro caiu ou na fatura do cartão.']:FALTA[n]);
   const banco=`Peça por escrito cópia do contrato, das faturas e ${REGUL.replace(/^o /,'do ')}, e guarde o protocolo. O pedido também pode ser feito pelo Consumidor.gov.br, se o banco participar.`;
   $('para-l').innerHTML=its.map(x=>`<li><div><strong>${esc(x[0])}</strong><p><b>Onde conseguir:</b> ${esc(x[1])}</p></div></li>`).join('');$('para-b').innerHTML=esc(banco)+' '+lk('Consumidor.gov.br','https://www.consumidor.gov.br/');
   paraT='O QUE FALTA PARA FAZER O TESTE\n\nA dívida não foi classificada.\n\n'+its.map(x=>`- ${x[0]}. Onde conseguir: ${x[1]}`).join('\n')+'\n\nComo pedir ao banco: '+banco;
@@ -1406,8 +1442,8 @@ $('para-p').addEventListener('click',()=>Relatorio.salva(paraR,m=>{$('para-s').t
 // Dados do resultado que servem às outras ferramentas
 function levar(k){
   const{M,d,Omax}=REL,d0=le().d,br=n=>X(n)?'':$(n).value,u=M?M.L.filter(x=>!x.d.propria).at(-1):null,rs2=v=>v?fmt(v):'';
-  if(k==='c'){const fx=d0.reg!=='perc';return Transfere.leva('calculadora.html',{C:br('C'),ac:br('enc'),soma:d0.enc&&d0.encOk!=='nao'?'sim':'nao',i:br('i'),per:$('iu').value==='a'?'ef':'mes',E:br('E'),rg:fx?'fixo':d0.base==='ant'?'ant':'fat',O:fx?br('O'):'',O2:fx&&d0.reg==='fixo'?$('Omax').value:'',m:fx?'':br('m'),p:fx?'':br('piso'),dt:d0.data||''},r('mult')==='sim'?Varias.crus():[])}
-  const f=d0.fonte,q=['inss','clt','fed','uf'].includes(f)?f:['mun','mil'].includes(f)?'mun':'outra',O=d0.reg==='fixo'||d0.reg==='parc'?br('O'):fmt(REL.O1),S=u?u.S:d.encOk==='nao'?d.C:d.C+(d.enc||0);
+  const vO=d0.vf?fmt(d0.O):br('O');if(k==='c'){const fx=d0.reg!=='perc';return Transfere.leva('calculadora.html',{C:br('C'),ac:br('enc'),soma:d0.enc&&d0.encOk!=='nao'?'sim':'nao',i:br('i'),per:$('iu').value==='a'?'ef':'mes',E:br('E'),rg:fx?'fixo':d0.base==='ant'?'ant':'fat',O:fx?vO:'',O2:fx&&d0.reg==='fixo'?$('Omax').value:'',m:fx?'':br('m'),p:fx?'':br('piso'),dt:d0.data||''},r('mult')==='sim'?Varias.crus():[])}
+  const f=d0.fonte,q=['inss','clt','fed','uf'].includes(f)?f:['mun','mil'].includes(f)?'mun':'outra',O=d0.reg==='fixo'||d0.reg==='parc'?vO:fmt(REL.O1),S=u?u.S:d.encOk==='nao'?d.C:d.C+(d.enc||0);
   Transfere.leva('taxa-critica.html',{[q]:1,u:q==='uf'?d0.uf:'',Mg:O,R:q==='inss'?$('renda').value:'',O,i:fmt((u?u.d.i:d.i)*100,Math.max(2,Math.min(4,(String(+((u?u.d.i:d.i)*100).toFixed(4)).split('.')[1]||'').length))),E:br('E'),C:rs2(S),A:u?rs2(u.ant):''});
 }
 document.querySelectorAll('[data-leva]').forEach(b=>b.addEventListener('click',()=>levar(b.dataset.leva)));
@@ -1420,7 +1456,7 @@ function continua(){
 }
 function anterior(){if(volta)return vai('rev');for(let j=S.p-1;j>=0;j--)if(vis(j))return vai('q',j);vai(tr?'mod':'pre')}
 const EX={
- d3:[{data:'2015-09-22',C:'1.149,60',enc:'20,29',O:'86,28',Omax:'164,45',fat:'412,69'},{E:'x',encOk:'sim',minr:'ns',varia:'nao',mult:'sim'},'Caso-base da tese: seis dívidas do mesmo cartão, com o pagamento fixado no contrato e prioridade para os juros. As Dívidas 2 e 3 aparecem sem a tarifa de saque.',[['2018-04-13','4.990,00','30,01'],['2018-06-18','632,73','3,54'],['2019-08-02','264,12','1,84'],['2019-09-18','514,73','2,89'],['2020-07-20','884,03','']].map(([data,C,enc])=>({data,C,enc,origem:'saque'}))]};
+ d3:[{data:'2015-09-22',C:'1.149,60',enc:'20,29',O:'86,28',Omax:'164,45',fat:'412,69'},{ct:'sim',E:'x',encOk:'sim',minr:'ns',varia:'nao',mult:'sim'},'Caso real: seis dívidas do mesmo cartão, com o desconto fixado no contrato, sem aumento dos juros nem redução do desconto. O pagamento cobre primeiro os juros. As Dívidas 2 e 3 aparecem sem a tarifa de saque.',[['2018-04-13','4.990,00','30,01'],['2018-06-18','632,73','3,54'],['2019-08-02','264,12','1,84'],['2019-09-18','514,73','2,89'],['2020-07-20','884,03','']].map(([data,C,enc])=>({data,C,enc,origem:'saque'}))]};
 function limpa(){self.Foto?.esquece();Varias.poe([]);sel=0;tr=null;document.querySelectorAll('.ond').forEach(e=>{e.open=!!e.querySelector('.aj')});document.querySelectorAll('.opc').forEach(e=>{e.open=false});$('form').reset();$('alt').value='';$('renda').value='';altU=false;hs=volta=false;$('ex-aviso').textContent=''}
 function exemplo(k,treino){limpa();if(treino)tr=k;const[a,b,t,o]=EX[k];Varias.poe(o||[]);Object.entries({i:'4,50',dp:'Quadro IV do termo de adesão',df:'cláusulas 1.21, 16.1 e 23.1 do regulamento do cartão',...a}).forEach(([n,v])=>$(n).value=v);Object.entries({fonte:'uf',tipo:'rmc',origem:'saque',sobe:'nao',reg:'fixo',final:'nao',...b}).forEach(([n,v])=>$(n+'-'+v).checked=true);$('uf').value='PE';$('ex-aviso').textContent=t;hs=true;treino?vai('q',0):vai('res')}
 document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>exemplo(b.dataset.ex)));
@@ -1432,14 +1468,14 @@ const agora=()=>new Date().toLocaleDateString('pt-BR')+', às '+new Date().toLoc
 // Blocos do relatório quando há várias dívidas
 function blocosM(M){
   const c=M.B?M.B.cam:null;
-  return[{h:'Cada dívida',nota:'Cada uma foi examinada na data em que nasceu, com o que ainda restaria das anteriores. As posteriores ficaram fora.',cab:['Dívida','Valor','Sozinha, com todo o pagamento','Restante das anteriores','Saldo somado','Resultado'],lin:M.L.map(x=>[`${x.k+1}, de ${diaBr(x.d.data)}`,x.S!=null?R$(x.S):'Não informado',M.un?sozT(x):'Não se aplica',x.ant!=null?R$(x.ant):x.d.propria?'À parte':'Não calculado',x.ini!=null?R$(x.ini):x.d.propria?'À parte':'Não calculado',T[x.a.r][0]]),ws:[1.25,1.2,1.5,1.3,1.3,1.2]},
-   ...M.L.map(x=>({h:`Dívida ${x.k+1}: ${T[x.a.r][0].toLowerCase()}`,partes:partes({...x.rz,g:[],fim:[]})})),
+  return[{h:'Cada dívida',nota:'Cada uma foi examinada na data em que nasceu, com o que ainda restaria das anteriores. As posteriores ficaram fora.',cab:['Dívida','Valor','Sozinha, com todo o pagamento','Restante das anteriores','Saldo somado','Resultado'],lin:M.L.map(x=>[`${x.k+1}, de ${diaBr(x.d.data)}`,x.S!=null?R$(x.S):'Não informado',M.un?sozT(x):'Não se aplica',x.ant!=null?R$(x.ant):x.d.propria?'À parte':'Não calculado',x.ini!=null?R$(x.ini):x.d.propria?'À parte':'Não calculado',tagR(x)]),ws:[1.25,1.2,1.5,1.3,1.3,1.2]},
+   ...M.L.map(x=>({h:`Dívida ${x.k+1}: ${tagR(x).toLowerCase()}`,partes:partes({...x.rz,g:[],fim:[]})})),
    ...(M.conj?[{h:'O conjunto das dívidas',lista:txConj(M.conj)},{h:'Saldo somado das dívidas',nota:'Em reais, desde a primeira dívida. Os saltos marcam a entrada de cada nova dívida. Simulação com tudo pago em dia'+(M.mista?' e um só pagamento, que cobre primeiro os juros de todas as dívidas e depois diminui a de juros mais altos (arts. 354 e 355 do Código Civil).':', a mesma taxa e a mesma regra de pagamento.'),graf:{c:c.map(x=>x.S),fim:M.conj.pj.fim,eq:0}}]:[]),
    ...(M.conj?.mx?[{h:'Com o maior pagamento informado',nota:`Saldo no nascimento de cada dívida, com o pagamento de ${R$(M.conj.mx.O)} desde o início.`,cab:['Dívida','Restante das anteriores','Saldo somado','Juros do mês'],lin:M.L.filter(x=>x.ini!=null).map(x=>{const s=M.conj.mx.M.ini[x.k];return[String(x.k+1),R$(M.conj.mx.M.ant[x.k]),R$(s),R$((M.conj.mx.M.antP?.[x.k]||[]).reduce((a,y)=>a+y.S*y.i,0)+(M.conj.mx.M.antP?.[x.k]?x.S:s)*x.d.i+x.d.E)]}),ws:[.6,1.4,1.4,1.2]}]:[])];
 }
 const linhaM=M=>({h:'Projeção mês a mês do conjunto',nota:'Valores em reais, sem arredondamento intermediário. A dívida nova entra no fim do mês em que nasce.',cab:['Mês','Saldo anterior','Juros e encargos','Pagamento','Dívida nova','Saldo final'],lin:M.B.cam.filter(x=>x.a||x.novo).map(x=>[x.mes,fmt(x.a),fmt(x.J+x.e),fmt(x.O),x.novo?fmt(x.novo):'',fmt(x.S)]),ws:[.9,1.3,1.2,1.1,1.1,1.3],num:1});
 function relatorio(){
-  const{SP,LB,tgB,Rz,frase,iu,confTx,M,F,a,t,txt,conf,nm,sims,P,MD,pj,J,O1,ic,Se,S0,d}=REL,cor=a.r==='apto'?'apto':a.r==='inc'||a.r==='pend'?a.r:'inapto';
+  const{CAB,SP,LB,tgB,Rz,frase,iu,confTx,M,F,a,t,txt,conf,nm,sims,P,MD,pj,J,O1,ic,Se,S0,d}=REL,cor=a.r==='apto'?'apto':a.r==='inc'||a.r==='pend'?a.r:'inapto';
   const num=[];if(S0!=null)num.push([d.outras==='sim'&&d.ant!=null&&d.imp!=='esta'?'Dívidas que dividem o pagamento, somadas':'Dívida examinada',R$(S0)]);
   if(d.i!=null)num.push([iu.p?'Média dos juros das dívidas, ao mês':iu>d.i?'Maior taxa admitida, ao mês':'Taxa de juros do contrato, ao mês',pcT(iu)]);
   if(J!=null)num.push([d.E?'Juros e encargos do primeiro mês':'Juros do primeiro mês',R$(J)]);
@@ -1452,7 +1488,7 @@ function relatorio(){
   const nor=nm.L.map(x=>({t:x.t,v:x.v,s:x.s,u:x.u}));
   if(MD.txt)nor.push({t:'Taxa média do Banco Central (só comparação)',v:MD.txt.replace(/ https:\S+$/,''),u:(MD.txt.match(/https:\S+$/)||[])[0]});
   return{titulo:'Teste de aptidão restitutória',sub:'Relatório do resultado',quando:agora(),url:'gabrielfragahamester.github.io/teste-de-aptidao',arquivo:'teste-de-aptidao',exemplo:hs?$('ex-aviso').textContent:'',
-   caixas:[...(M?[(g=>({cor:g.cor,t:g.t,s:g.s,x:g.x}))(geral(M))]:[{cor,t:t[0],s:[a.r==='fluxo'||a.r==='indet'?t[1]:'',tgB].filter(Boolean).join('. '),x:frase}]),...(LB?[{cor:LB.cor,t:LB.t,s:'',x:LB.x}]:[]),...(conf&&!M?[{cor:'apto',t:'Apto pela norma',s:'',x:confTx}]:[])],
+   caixas:[...(CAB?[{cor:'inc',...CAB}]:M?[(g=>({cor:g.cor,t:g.t,s:g.s,x:g.x}))(geral(M))]:[{cor,t:t[0],s:[a.r==='fluxo'||a.r==='indet'?t[1]:'',tgB].filter(Boolean).join('. '),x:frase}]),...(LB?[{cor:LB.cor,t:LB.t,s:'',x:LB.x}]:[]),...(conf&&!M?[{cor:'apto',t:'Apto pela norma',s:'',x:confTx}]:[])],
    simples:SP,
    blocos:[
     ...(SP?[{h:'Entenda o resultado',normas:SP.map(x=>({t:x[0],v:x[1]}))}]:[]),
@@ -1486,7 +1522,7 @@ try{history.replaceState(S,'')}catch{}
 mostraTela(false);
 }</script>
 <script src="dinheiro.js?v=97303277"></script>
-<script src="foto.js?v=99b3a3f4"></script>
+<script src="foto.js?v=4cc6a771"></script>
 <script src="transfere.js?v=189ab00d"></script>
 <script src="app.js?v=30de668d"></script>
 </body></html>
