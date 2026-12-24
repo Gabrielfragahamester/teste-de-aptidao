@@ -1,7 +1,7 @@
 // Gera o relatório em PDF no próprio aparelho. Nada é enviado. Usa jspdf.min.js, guardado junto do aplicativo.
 (()=>{
-const AZ=[18,51,63],AZ2=[31,78,95],CZ=[82,96,106],LN=[185,199,204],PAN=[232,239,240],TX=[28,43,54],AM=[255,241,191];
-const COR={apto:[29,95,124],inapto:[161,45,36],inc:[107,82,0],pend:[70,84,91]};
+const AZ=[0,55,67],AZ2=[0,80,95],CZ=[82,96,106],LN=[185,199,204],PAN=[232,239,240],TX=[28,43,54],AM=[255,241,191];
+const COR={apto:[0,80,95],inapto:[194,40,29],inc:[107,82,0],pend:[70,84,91]};
 const L=x=>String(x??'').replace(/−/g,'-').replace(/\u00a0/g,' ').replace(/→/g,'->').replace(/\u202f/g,' ');
 let lib=null;
 const carrega=()=>lib??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='jspdf.min.js';s.onload=()=>ok(self.jspdf.jsPDF);s.onerror=()=>{lib=null;s.remove();no(new Error('lib'))};document.head.append(s)});
