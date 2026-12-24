@@ -50,6 +50,8 @@ button{font-family:inherit;cursor:pointer}.top .w{display:flex;align-items:cente
 footer p+p{margin-top:10px}
 @media(max-width:820px){.tc{grid-template-columns:minmax(0,1fr);gap:8px}.rs{position:static;scroll-margin-top:16px}.gv .ac button{flex:1 1 100%}}
 @media print{.gv,.mais{display:none}.rv{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.in select{flex:1;min-width:0;height:60px;border:0;border-radius:18px;background:var(--pan);color:var(--ink);font:600 19px Figtree,sans-serif;padding:0 16px}
+.ct{font-size:26px;letter-spacing:-.035em;margin:30px 0 14px}.ce{list-style:none;counter-reset:m;padding:0;margin:0;display:grid;gap:12px}.ce li{counter-increment:m;background:var(--pan);border-radius:26px;padding:20px 22px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start}.ce li::before{content:counter(m);font:600 14px/26px Figtree,sans-serif;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);text-align:center}.ce .cn{font-weight:600;font-size:18px;line-height:1.3}.ce small{display:block;font-weight:400;font-size:15px;color:var(--mut)}.ce b{font-weight:600;font-size:20px;white-space:nowrap}.ce strong{grid-column:1/-1;font-size:24px;letter-spacing:-.03em;margin-top:6px}.ce li>p:not(.cn){grid-column:1/-1;color:var(--mut);font-size:16px}.ce .s strong,.ce .s b{color:var(--slate)}.ce .n strong,.ce .n b{color:var(--red)}.rg2{padding-top:84px}@media(min-width:821px){.rs{position:static}}
 /* Celular e tablet: nada pode passar da largura da tela. Carregado por último nas duas páginas */
 html{overflow-x:hidden}@supports(overflow:clip){html{overflow-x:clip}}@supports(-webkit-touch-callout:none){html{-webkit-text-size-adjust:100%}}
 body{overflow-wrap:break-word}img,svg,video{max-width:100%}
@@ -72,21 +74,24 @@ input,select,textarea{max-width:100%;min-width:0}input[type=date]{-webkit-appear
 @media(max-height:480px) and (orientation:landscape){.top .w{min-height:54px}#quiz .nav .p,#b-volta{min-height:48px}#quiz .nav{padding-block:6px max(6px,env(safe-area-inset-bottom))}#home h1{font-size:clamp(36px,6vw,54px)}}
 input::placeholder{text-overflow:ellipsis}input:placeholder-shown{text-overflow:ellipsis}@media(max-width:480px){#quiz .nav .p{min-width:0}}
 footer{background:var(--pan);padding-block:44px;font-size:16px;color:var(--mut)}footer strong{color:var(--ink)}
+.trf{margin:0 0 22px;padding:16px 18px;border-radius:20px;background:#d9f4ee;color:#00363d}.trf button{display:block;margin-top:12px}
 </style></head><body>
 <header class="top"><div class="w"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#00505f"/><g fill="#8ff0dd"><rect x="9" y="10" width="5" height="20" rx="2.5"/><rect x="17.5" y="16" width="5" height="14" rx="2.5"/><rect x="26" y="23" width="5" height="7" rx="2.5"/></g></svg><strong>Teste de aptidão restitutória</strong><a href="./">Início</a></div></header>
-<header class="hc"><div class="w"><h1>Até que juros esta dívida diminui?</h1><p>Informe quem você é e quanto recebe. A ferramenta calcula a sua taxa crítica, para você conferir antes de contratar.</p></div></header>
+<header class="hc"><div class="w"><h1>Até que juros esta dívida diminui?</h1><p>Diga quem você é, quanto recebe e quanto quer pegar. A ferramenta usa dados públicos para mostrar em quais juros a dívida termina.</p></div></header>
 <main class="w tc"><form id="fm" autocomplete="off">
 <fieldset class="q"><legend>Quem é você?</legend><div class="ch" id="ch"></div></fieldset>
+<div class="q" id="w-u" hidden><label for="u">Qual é o estado?</label><div class="in"><select id="u"></select></div></div>
+<div class="q" id="w-Mg" hidden><label for="Mg" id="l-Mg">Margem do cartão</label><p class="h" id="h-Mg"></p><div class="in"><span>R$</span><input id="Mg" inputmode="decimal" aria-describedby="h-Mg"></div></div>
 <div class="q" id="w-R"><label for="R" id="l-R">Quanto recebe por mês?</label><p class="h" id="h-R"></p><div class="in"><span>R$</span><input id="R" inputmode="decimal" aria-describedby="h-R"></div></div>
 <div class="q" id="w-C"><label for="C">Quanto quer pegar?</label><p class="h" id="h-C"></p><div class="in"><span>R$</span><input id="C" inputmode="decimal" aria-describedby="h-C"></div></div>
 <details class="mais"><summary>Tenho a proposta do banco</summary><p class="h">Só preencha o que souber. O resultado fica mais próximo do seu caso.</p>
-<div class="g2"><div><label for="i">Juros ao mês (%)</label><input id="i" inputmode="decimal"><p class="h">Não use o CET.</p></div><div id="w-O"><label for="O">Pagamento por mês (R$)</label><input id="O" inputmode="decimal"><p class="h">O valor que o contrato obriga a pagar.</p></div><div><label for="E">Seguro ou tarifa por mês (R$)</label><input id="E" inputmode="decimal"><p class="h">Valor fixo cobrado todo mês.</p></div><div><label for="A">Já deve no mesmo cartão (R$)</label><input id="A" inputmode="decimal"><p class="h">Entra na conta, porque divide o mesmo pagamento.</p></div></div></details>
+<div class="g2"><div><label for="i">Juros ao mês (%)</label><input id="i" inputmode="decimal"><p class="h">Não use o CET.</p></div><div id="w-O"><label for="O">Desconto por mês (R$)</label><input id="O" inputmode="decimal"><p class="h">Só se estiver escrito na proposta.</p></div><div><label for="E">Seguro ou tarifa por mês (R$)</label><input id="E" inputmode="decimal"><p class="h">Valor fixo cobrado todo mês.</p></div><div><label for="A">Já deve no mesmo cartão (R$)</label><input id="A" inputmode="decimal"><p class="h">Entra na conta, porque divide o mesmo pagamento.</p></div></div></details>
 </form>
 <section class="rs" id="rs" aria-live="polite"></section></main>
 <div class="w" id="dep" hidden><section id="tab"></section>
 <section class="cq"><h2>Antes de assinar, confira</h2><ul><li>Os juros do contrato estão abaixo da sua taxa crítica?</li><li>O contrato diz em quantas parcelas iguais a dívida termina?</li><li>O valor do pagamento está escrito, e não só a margem reservada?</li><li>O limite pode subir sem um novo contrato? Se subir, a taxa crítica cai.</li></ul><p>Ficar abaixo da taxa crítica faz a dívida diminuir, mas não basta: as regras do contrato também precisam levar o saldo a zero. <a href="./">Faça o teste completo</a> quando tiver o contrato em mãos.</p></section>
 <section class="ft"><h2>De onde vêm os dados</h2><ul id="fts"></ul></section>
-<section class="gv"><h2>Guarde ou envie o resultado</h2><p>O PDF é montado neste aparelho e contém os dados que você informou.</p><div class="ac"><button class="p" type="button" data-pdf="salva">Salvar em PDF</button><button type="button" data-pdf="envia">Enviar por WhatsApp ou e-mail</button><span id="ok" role="status"></span></div></section></div>
+<section class="gv"><h2>Guarde ou envie o resultado</h2><p>O PDF é montado neste aparelho e contém os dados que você informou.</p><div class="ac"><button class="p" type="button" data-pdf="salva">Salvar em PDF</button><button type="button" data-pdf="envia">Enviar por WhatsApp ou <span style="white-space:nowrap">e-mail</span></button><span id="ok" role="status"></span></div></section></div>
 <footer><div class="w"><p><strong>É uma simulação, e não uma perícia.</strong> O resultado usa só os dados informados e não substitui orientação de advogado nem decisão judicial. A ferramenta não recomenda contratar nem recusar crédito.</p><p>O que você digita não é enviado nem guardado. Quando há internet, a página consulta o Banco Central, o Senado, a Câmara e o Diário Oficial, só com códigos e datas.</p></div></footer>
 <script src="relatorio.js?v=53f4518e"></script>
 <script src="publicas.js?v=4347a666"></script>
@@ -121,49 +126,69 @@ const P={
    fonte:['Margem do cartão: 5% da remuneração disponível.','Lei nº 10.820/2003, art. 1º, § 1º',L10820]},
  fed:{t:'Servidor público federal',serie:25467,mod:'220101',nome:'consignado do setor público',lei:[36665894,'Lei nº 14.509/2022'],margem:.05,l:'Quanto recebe por mês?',h:'A remuneração que serve de base para os descontos.',
    fonte:['Margem do cartão: 5% da remuneração.','Lei nº 14.509/2022, art. 2º',L14509]},
- uf:{t:'Servidor estadual, municipal ou militar',serie:25467,mod:'220101',nome:'consignado do setor público',l:'Quanto será pago por mês?',h:'A margem muda em cada estado, município e Força. Use a margem do cartão que aparece no contracheque.'},
- outra:{t:'Cartão sem desconto em folha',l:'Quanto será pago por mês?',h:'O pagamento mínimo em reais.'}
+ uf:{t:'Servidor de estado ou do Distrito Federal',serie:25467,mod:'220101',nome:'consignado do setor público',l:'Quanto recebe por mês?',h:'A remuneração que serve de base para os descontos.'},
+ mun:{t:'Servidor municipal ou militar das Forças Armadas',serie:25467,mod:'220101',nome:'consignado do setor público',l:'Quanto recebe por mês?',h:'A remuneração que serve de base para os descontos.',sem:'A margem do cartão é definida por cada município e por cada Força, e a ferramenta não tem essas normas.'},
+ outra:{t:'Cartão sem desconto em folha',l:'Quanto recebe por mês?',h:'A renda não muda a conta deste cartão, porque não há margem legal.',sem:'Sem desconto em folha, não há margem legal. O pagamento mínimo é definido pelo contrato.'}
+};
+// Margem do cartão nos estados cuja norma foi lida (mesmas fontes do teste). m: parte da remuneração; av: aviso sem conta
+const EST={
+ PE:{m:.14,f:'Margem dos cartões: 14%. Saques e compras devem ser quitados em até 48 parcelas iguais.',n:48,s:'Decreto nº 56.725/2024, art. 5º, e Portaria SAD nº 1.856/2024',u:'https://legis.alepe.pe.gov.br/texto.aspx?id=78211'},
+ MG:{m:.10,f:'Margem do cartão de crédito: 10% da remuneração líquida.',s:'Lei nº 19.490/2011, art. 12, § 1º',u:'https://www.almg.gov.br/legislacao-mineira/texto/LEI/19490/2011/atualizado'},
+ RO:{m:.05,f:'Margem do cartão de crédito: 5%. Os descontos vão até 96 meses.',s:'Lei Complementar nº 622/2011, arts. 6º e 7º, na redação da LC nº 1.224/2024',u:'https://rondonia.ro.gov.br/wp-content/uploads/2024/08/Lei_Complementar_N__1.224__de_10_de_Abril_de_2024-2.pdf'},
+ PB:{m:.05,f:'Margem do crédito rotativo de cartões: 5%.',s:'Decreto nº 48.678/2026, art. 4º, I',u:'https://auniao.pb.gov.br/servicos/doe/2026/agosto/diario-oficial-26-08-2026-suplemento-portal.pdf'},
+ SC:{m:.10,f:'Margem do cartão de benefício: 10%. Novas adesões ao cartão de crédito não são autorizadas.',s:'Decreto nº 781/2020, arts. 13, § 4º, e 30, texto atualizado até abril de 2023',u:'https://www.sea.sc.gov.br/wp-content/uploads/2023/06/DECRETO-781-914-1.406-2.214-e-2.381-Versao-Atualizada-04.2023.pdf'},
+ ES:{m:.10,f:'Margem do cartão de benefício: 10%.',s:'Portaria SEGER nº 058-R/2024, art. 5º, § 3º',u:'https://servidor.es.gov.br/Media/PortalServidor/Consigna%C3%A7%C3%B5es/Portaria%20SEGER%20n%C2%BA%20058-R.pdf'},
+ PR:{m:.10,f:'Margem do cartão de benefício: 10%.',s:'Lei nº 20.740/2021, art. 5º, § 1º',u:'https://prh.uem.br/cpp/lei_20740_2021.pdf'},
+ PA:{m:.10,f:'Margem do cartão de benefício: 10%. O saque por meio de cartão de crédito é vedado.',s:'Decreto nº 2.071/2006, art. 5º-A, na redação do Decreto nº 3.485/2023',u:'https://bancodeleis.alepa.pa.gov.br/arquivos/lei3485_2023_18891.pdf'},
+ MT:{av:'Em Mato Grosso, novas operações de cartão consignado estão proibidas.',s:'Decreto nº 1.630/2025, art. 25, parágrafo único',u:'https://www.saude.mt.gov.br/storage/files/qWNqoR6wwLS4lVSQl2xbuVPATWPJ4iYlE6TMf9Hr.pdf'},
+ SP:{av:'Em São Paulo, o cartão de benefício usa 15% da margem consignável, e não da remuneração. Por isso a ferramenta não calcula o valor.',s:'Decreto nº 60.435/2014, art. 5º, XI',u:'https://www.al.sp.gov.br/repositorio/legislacao/decreto/2022/decreto-66622-31.03.2022.html'}
 };
 let q=null,REL=null;const VIVO={};
 $('ch').innerHTML=Object.entries(P).map(([k,p])=>`<label><input type="radio" name="q" value="${k}"><span>${p.t}</span></label>`).join('');
 const campo=(k,max=1e9)=>{const v=num($(k).value),ruim=v!==null&&(Number.isNaN(v)||v>max);$(k).setAttribute('aria-invalid',ruim);return ruim?NaN:v};
 const med=p=>p.serie?VIVO['m'+p.serie]||ultima(p.serie):null;
+// Regras do vínculo escolhido; no estado, entram as da norma dele
+function regras(){const p=P[q];if(!p||q!=='uf')return p;const e=EST[$('u').value];
+  return!$('u').value?{...p,espera:1}:e?.m?{...p,margem:e.m,n:e.n,fonte:[e.f,e.s,e.u]}:{...p,sem:e?.av||'A ferramenta não encontrou, em fonte oficial, a margem do cartão nesse estado.',fonte:e?[e.av,e.s,e.u]:null}}
 function calc(){
-  const p=P[q],R=campo('R'),i=campo('i',100),Op=campo('O'),E=campo('E')||0,A=campo('A')||0,C0=campo('C');
-  $('w-R').hidden=$('w-C').hidden=!p;$('rs').hidden=!p;$('dep').hidden=true;if(!p)return;
-  $('l-R').textContent=p.l;$('h-R').textContent=p.h;$('w-O').hidden=!p.margem;$('h-C').textContent=p.mult?'Se deixar em branco, a conta usa o limite máximo do cartão.':'Se deixar em branco, a conta mostra o valor máximo.';
-  if([R,i,Op,E,A,C0].some(Number.isNaN)){$('rs').innerHTML='<div class="vz"><p>Confira o campo marcado. Use só números, como 1.500,00.</p></div>';return}
-  if(!R){$('rs').innerHTML=`<div class="vz"><p>Informe ${p.margem?'quanto recebe':'o pagamento mensal'} e o resultado aparece aqui.</p></div>`;return}
-  const O=p.margem?(Op||R*p.margem):R,lim=p.mult?p.mult*R:null,C=C0||(lim??0),S=C+A,m=med(p);
-  // Taxa usada nas contas em reais: a da proposta; sem ela, o teto do INSS ou a média do Banco Central
-  const t=i!=null?{v:i/100,n:'os juros da proposta',c:'Proposta do banco'}:q==='inss'?{v:TETO[1]/100,n:'os juros máximos permitidos pelo INSS',c:'Máximo do INSS'}:m?{v:m.v/100,n:`os juros médios do ${p.nome}`,c:'Média do Banco Central'}:null;
-  const ic=conta.critica(O,E,S),Se=t?conta.equilibrio(O,E,t.v):null,n=t&&S?conta.meses(O,E,t.v,S):null;
-  const pag=p.margem&&!Op?`5% ${q==='inss'?'do benefício':'da remuneração'}, ou ${rs(O)} por mês`:`${rs(O)} por mês`;
+  const p=regras(),R=campo('R'),i=campo('i',100),Op=campo('O'),E=campo('E')||0,A=campo('A')||0,C0=campo('C'),Mg=campo('Mg');
+  $('w-u').hidden=q!=='uf';$('w-R').hidden=!p||q==='outra'||!!p.sem||!!p.espera;$('w-C').hidden=!p||!!p.espera;$('w-Mg').hidden=!p?.sem;$('rs').hidden=!p;$('dep').hidden=true;if(!p)return;
+  $('l-R').textContent=p.l;$('h-R').textContent=p.h;$('w-O').hidden=!!p.sem;$('h-C').textContent=p.mult?'Se deixar em branco, a conta usa o limite máximo do cartão.':'O valor do empréstimo ou do saque.';
+  if(p.sem){$('l-Mg').textContent=q==='outra'?'Qual é o pagamento mínimo da proposta?':'Quanto aparece como margem do cartão no contracheque?';$('h-Mg').textContent=p.sem+(q==='outra'?' Ele está escrito na proposta ou no contrato.':' O contracheque ou o portal do servidor mostra o valor em reais.')}
+  if(p.espera){$('rs').innerHTML='<div class="vz"><p>Escolha o estado. A ferramenta procura a margem do cartão na norma dele.</p></div>';return}
+  if([R,i,Op,E,A,C0,Mg].some(Number.isNaN)){$('rs').innerHTML='<div class="vz"><p>Confira o campo marcado. Use só números, como 1.500,00.</p></div>';return}
+  if(p.sem?!Mg:!R&&!Op){$('rs').innerHTML=`<div class="vz"><p>Informe ${p.sem?q==='outra'?'o pagamento mínimo':'a margem':'quanto recebe'} e o valor que quer pegar. Os cenários aparecem aqui.</p></div>`;return}
+  if(!C0&&!(p.mult&&R)){$('rs').innerHTML='<div class="vz"><p>Informe quanto quer pegar. Os cenários aparecem aqui.</p></div>';return}
+  const O=p.sem?Mg:Op||Math.round(R*p.margem*100)/100,lim=p.mult&&R?p.mult*R:null,C=C0||lim,S=C+A,m=med(p),b=VIVO['b'+p.mod],ic=conta.critica(O,E,S);
+  // Cenários de juros: só dados públicos e, se houver, a proposta
+  const cen=[m&&{v:m.v/100,n:'Média dos bancos',f:`Banco Central, ${m.mes}, ${p.nome}`,k:'média do Banco Central'},b&&{v:b.min/100,n:'Banco com os juros mais baixos',f:`Banco Central, de ${b.de} a ${b.ate}`,k:'os juros mais baixos entre os bancos'},b&&{v:b.max/100,n:'Banco com os juros mais altos',f:`Banco Central, de ${b.de} a ${b.ate}`,k:'os juros mais altos entre os bancos'},q==='inss'&&{v:TETO[1]/100,n:'Máximo permitido no cartão do INSS',f:TETO[2],k:'os juros máximos do INSS',teto:1},i&&{v:i/100,n:'Proposta que você recebeu',f:'Informada por você',k:'os juros da proposta',pr:1}].filter(Boolean).sort((a,b)=>a.v-b.v)
+   .map(x=>{const J=S*x.v,sb=O-E-J;return{...x,J,sb,Se:conta.equilibrio(O,E,x.v),n2:conta.meses(O,E,x.v,S),ok:x.v<ic*(1-1e-12)}});
+  // Taxa da tabela de prazos: a da proposta; sem ela, o teto do INSS ou a média do Banco Central
+  const tc=cen.find(x=>x.pr)||cen.find(x=>x.teto)||cen.find(x=>x.n==='Média dos bancos'),t=tc?{v:tc.v,n:tc.pr?'os juros da proposta':tc.teto?'os juros máximos permitidos pelo INSS':`os juros médios do ${p.nome}`,c:tc.n}:null,Se=tc?.Se??null,n=tc?.n2??null;
+  const pag=p.sem?`${rs(O)} por mês, ${q==='outra'?'o mínimo da proposta':'a margem informada por você'}`:Op?`${rs(O)} por mês, o desconto escrito na proposta`:`${fmt(p.margem*100,0)}% ${q==='inss'?'do benefício':'da remuneração'}, ou ${rs(O)} por mês`;
   let h='';
   if(O<=E)h=`<div class="rv n"><p class="ro">Resultado</p><strong class="big">A dívida não diminui</strong><p>O seguro ou a tarifa de ${rs(E)} consome todo o pagamento de ${rs(O)}. Não sobra valor para os juros nem para a dívida.</p></div>`;
-  else if(S){
-    const ok=t&&t.v<ic*(1-1e-12);
-    h=`<div class="rv ${t?ok?'s':'n':'s'}"><p class="ro">Sua taxa crítica</p><strong class="big">${pc(ic)} <small>ao mês</small></strong><p>Com juros iguais ou maiores que esse, a dívida de ${rs(S)} não diminui, mesmo com todos os pagamentos em dia.</p></div>`+regua(ic,t,q==='inss'?TETO[1]/100:null,m?m.v/100:null)+
-    (t?`<div class="fr ${ok?'s':'n'}"><h2>${ok?'Com '+t.n+', a dívida diminui':'Com '+t.n+', a dívida não diminui'}</h2><p>No primeiro mês, os juros de ${pc(t.v)} somam ${rs(S*t.v)}${E?' e a tarifa, '+rs(E):''}. O pagamento é de ${rs(O)}. ${ok?`Sobram ${rs(O-E-S*t.v)} para reduzir a dívida, que terminaria em ${n} ${n===1?'mês':'meses'} se esse pagamento se repetir e nada mais for gasto no cartão.`:`${O-E-S*t.v>-.005?'Nada sobra para reduzir a dívida.':`Faltam ${rs(S*t.v+E-O)} só para cobrir os juros.`} Para a dívida diminuir com esses juros, ela precisa ser menor que ${rs(Se)}.`}</p></div>`:'<div class="fr"><p>Informe os juros da proposta, acima, para saber se a dívida diminui.</p></div>');
+  else{
+    h=`<div class="rv s"><p class="ro">Sua taxa crítica</p><strong class="big">${pc(ic,3)} <small>ao mês</small></strong><p>Com juros iguais ou maiores que esse, a dívida de ${rs(S)} não diminui, mesmo com todos os pagamentos em dia.</p></div>`+(cen.length?regua(ic,cen)+`<h2 class="ct">Os seus cenários</h2><ol class="ce">${cen.map(x=>`<li class="${x.ok?'s':'n'}"><p class="cn">${x.n}<small>${esc(x.f)}</small></p><b>${pc(x.v)}</b><strong>${x.ok?`Termina em ${x.n2} ${x.n2===1?'mês':'meses'}`:'Não termina'}</strong><p>No primeiro mês, os juros somam ${rs(x.J)}${E?` e a tarifa, ${rs(E)}`:''}. ${x.ok?`Sobram ${rs(x.sb)} do pagamento para diminuir a dívida.`:x.sb>-.005?'Nada sobra para diminuir a dívida.':`Faltam ${rs(-x.sb)} só para cobri-los.`}</p><p>Com esses juros, a dívida só diminui se for menor que ${rs(x.Se)}.</p></li>`).join('')}</ol>`:'<div class="fr"><p>A ferramenta não tem fonte oficial de juros para esse cartão. Informe os juros da proposta, em "Tenho a proposta do banco", para ver se a dívida termina.</p></div>');
     if(lim&&C>lim+.005)h+=`<p class="av">O valor passa do limite do cartão do INSS para essa renda, que é de ${rs(lim)}.</p>`;
-  }else h=t?`<div class="rv s"><p class="ro">Valor máximo</p><strong class="big">${rs(Se)}</strong><p>Com ${t.n}, de ${pc(t.v)} ao mês, a dívida só diminui se for menor que esse valor. Informe quanto quer pegar para ver a sua taxa crítica.</p></div>`:'<div class="vz"><p>Informe quanto quer pegar para ver a sua taxa crítica.</p></div>';
-  const base=`Pagamento considerado: ${pag}.${p.margem&&!Op?' Esse é o máximo que pode ser descontado para o cartão. Se o contrato fixar um valor menor, a sua taxa crítica também será menor.':''}${p.mult&&!C0?` Dívida considerada: o limite do cartão, de 1,6 vez o benefício${A?', somado ao que já deve':''}.`:''}`;
+  }
+  const base=`Pagamento considerado: ${pag}.${!p.sem&&!Op?' É o máximo que a norma deixa descontar para o cartão. Se o contrato fixar um valor menor, a sua taxa crítica também será menor.':''} A conta supõe esse mesmo pagamento todo mês, os mesmos juros até o fim e nenhum gasto novo no cartão.${m?' Os juros dos bancos são os do empréstimo consignado, porque o Banco Central não separa os do cartão.':''}${!C0?` Dívida considerada: o limite do cartão, de 1,6 vez o benefício${A?', somado ao que já deve':''}.`:''}`;
   h+=`<p class="bs">${base}</p>`;$('rs').innerHTML=h;$('dep').hidden=false;
   // Valores que terminam em cada prazo
   const N=[12,24,36,48,60,84,...(p.n?[p.n]:[])],L=t&&O>E?N.map(k=>{const v=Math.max(0,conta.cabe(O,E,t.v,k)-A);return[k,lim?Math.min(v,lim):v,lim&&v>lim]}).filter((x,j,a)=>!x[2]||x[0]===p.n||!a[j-1]?.[2]):[];
   $('tab').hidden=!L.length;
   if(L.length)$('tab').innerHTML=`<h2>Quanto cabe nesse pagamento</h2><p>Valores com ${t.n}, de ${pc(t.v)} ao mês${A?', já descontado o que você deve no cartão':''}.</p><ul class="cb">${L.map(([k,v,x])=>`<li${p.n===k?' class="mx"':''}><span>Para terminar em ${k} meses${p.n===k?', o máximo no INSS':''}</span><b>até ${rs(v)}</b>${x?'<small>É o limite do cartão.</small>':''}<i style="width:${Math.max(3,v/Math.max(...L.map(l=>l[1]),1)*100)}%"></i></li>`).join('')}</ul><p class="lm"><strong>${A?'A dívida total de ':'A partir de '}${rs(Se)}${A?' é o ponto de equilíbrio.':', a dívida não diminui.'}</strong> Esse é o ponto em que o pagamento cobre só os juros${E?' e a tarifa':''}.</p>`;
-  REL={p,R,O,E,A,C,S,ic,t,n,Se,L,m,lim,base,C0};fontes();Relatorio.prepara(relatorio);
+  REL={p,R,O,E,A,C,S,ic,t,n,Se,L,m,lim,base,C0,cen};fontes();Relatorio.prepara(relatorio);
 }
-// Régua: até a taxa crítica a dívida diminui; dali em diante, não
-function regua(ic,t,teto,media){
-  const M=[media&&{v:media,n:'Média dos bancos'},teto&&{v:teto,n:'Máximo do INSS'},t?.c==='Proposta do banco'&&{v:t.v,n:'Proposta'}].filter(Boolean),mx=Math.max(ic,...M.map(x=>x.v))*1.25,X=v=>(v/mx*100).toFixed(2);
-  return`<div class="rg2" role="img" aria-label="Taxa crítica de ${pc(ic)}. ${M.map(x=>x.n+' de '+pc(x.v)).join('. ')}."><div class="ba"><i class="a" style="width:${X(ic)}%"></i><i class="b"></i><u style="left:${X(ic)}%"></u>${M.map((x,k)=>`<em style="left:${X(x.v)}%">${k+1}</em>`).join('')}</div><div class="lg2"><span>A dívida diminui</span><span>A dívida não diminui</span></div><ol>${M.map(x=>`<li><span>${x.n}</span><b class="${x.v<ic?'s':'n'}">${pc(x.v)}</b></li>`).join('')}</ol></div>`;
+// Régua: até a taxa crítica a dívida diminui; dali em diante, não. Os números são os dos cenários
+function regua(ic,M){
+  const mx=Math.max(ic,...M.map(x=>x.v))*1.15,X=v=>(v/mx*100).toFixed(2);let u=-99,al=0;
+  return`<div class="rg2" role="img" aria-label="Taxa crítica de ${pc(ic)}. ${M.map(x=>x.n+': '+pc(x.v)).join('. ')}."><div class="ba"><i class="a" style="width:${X(ic)}%"></i><i class="b"></i><u style="left:${X(ic)}%"></u>${M.map((x,k)=>{const v=x.v/mx*100;al=v-u<9?al+1:0;u=v;return`<em style="left:${X(x.v)}%;bottom:${26+al*28}px">${k+1}</em>`}).join('')}</div><div class="lg2"><span>A dívida diminui</span><span>A dívida não diminui</span></div></div>`;
 }
 // Fontes: o que vem gravado e o que é buscado na hora
 const ST={};
 function fontes(){
-  const p=P[q];if(!p)return;const li=(t,x,u,ao)=>`<li><strong>${t}</strong>${ao?`<em>${ao}</em>`:''}<p>${x}</p>${u?`<a href="${esc(u[1])}" target="_blank" rel="noopener noreferrer">${esc(u[0])}</a>`:''}</li>`;
+  const p=regras();if(!p||p.espera)return;const li=(t,x,u,ao)=>`<li><strong>${t}</strong>${ao?`<em>${ao}</em>`:''}<p>${x}</p>${u?`<a href="${esc(u[1])}" target="_blank" rel="noopener noreferrer">${esc(u[0])}</a>`:''}</li>`;
   let h=li('A conta','Taxa crítica = (pagamento obrigatório menos encargos fixos) dividido pela dívida. É a fórmula da tese que deu origem ao teste. A conta supõe pagamento fixo, juros constantes e nenhum gasto novo no cartão.');
   if(p.fonte)h+=li('Margem e regras',p.fonte[0],[p.fonte[1],p.fonte[2]],'Conferido em 23/12/2026');
   if(q==='inss')h+=li('Juros máximos',`${fmt(TETO[1])}% ao mês para o cartão consignado do INSS.`+(TETO[4]==='r'?' Valor conferido em reprodução do ato.':''),TETO[3]?[TETO[2],TETO[3]]:0,'Conferido em 23/12/2026');
@@ -182,14 +207,15 @@ async function busca(){
   await Promise.allSettled(t);ST[k]='fim';at();if([...Object.keys(VIVO)].every(x=>x!=='m'+p.serie))setTimeout(()=>{delete ST[k]},3e4);
 }
 function relatorio(){
-  const{p,R,O,E,A,C,S,ic,t,n,Se,L,m,base,C0}=REL,at=new Date(),ok=t&&S&&t.v<ic*(1-1e-12),z=x=>x.replace(/\u00a0/g,' ');
+  const{p,R,O,E,A,C,S,ic,t,n,Se,L,m,base,C0,cen}=REL,at=new Date(),z=x=>x.replace(/\u00a0/g,' ');
   return{titulo:'Taxa crítica antes de contratar',sub:'Relatório da simulação',quando:at.toLocaleDateString('pt-BR')+', às '+at.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),url:'gabrielfragahamester.github.io/teste-de-aptidao',arquivo:'taxa-critica',exemplo:'',
-   caixas:[S&&O>E?{cor:!t||ok?'apto':'inapto',t:`Taxa crítica: ${pc(ic)} ao mês`,s:t?(ok?'Com ':'Com ')+t.n+(ok?', a dívida diminui':', a dívida não diminui'):'',x:z(`Com juros iguais ou maiores que esse, a dívida de ${rs(S)} não diminui, mesmo com todos os pagamentos em dia.`)}:{cor:O>E?'apto':'inapto',t:O>E&&Se?z('Valor máximo: '+rs(Se)):'A dívida não diminui',s:'',x:O>E?'A dívida só diminui se for menor que esse valor.':'O encargo mensal consome todo o pagamento.'}],
-   blocos:[{h:'Dados usados',cab:['Dado','Valor'],lin:[['Quem é',p.t],[p.margem?'Renda informada':'Pagamento informado',rs(R)],['Pagamento por mês (O)',rs(O)],['Encargo fixo por mês (E)',rs(E)],...(S?[[C0?'Valor pretendido':'Limite do cartão',rs(C)]]:[]),['Já deve no mesmo cartão',rs(A)],...(S?[['Dívida total (S)',rs(S)]]:[]),...(t?[[t.c,pc(t.v)+' ao mês']]:[]),...(m?[['Média do Banco Central, '+m.mes,fmt(m.v)+'% ao mês']]:[])].map(x=>[x[0],z(x[1])]),ws:[3,2]},
-    {h:'A conta',lista:[...(S?[z(`Taxa crítica = (O - E) / S = (${rs(O)} - ${rs(E)}) / ${rs(S)} = ${pc(ic,3)} ao mês.`)]:[]),...(t&&O>E?[z(`Saldo de equilíbrio = (O - E) / i = ${rs(Se)}. A partir desse valor, a dívida não diminui.`)]:[]),...(n?[`Com pagamento fixo e sem novos gastos, a dívida terminaria em ${n} meses.`]:[]),z(base)]},
+   caixas:[O>E?{cor:'apto',t:`Taxa crítica: ${pc(ic,3)} ao mês`,s:'',x:z(`Com juros iguais ou maiores que esse, a dívida de ${rs(S)} não diminui, mesmo com todos os pagamentos em dia.`)}:{cor:'inapto',t:'A dívida não diminui',s:'',x:'O encargo mensal consome todo o pagamento.'}],
+   blocos:[...(O>E&&cen.length?[{h:'Os cenários',nota:'Juros de fontes públicas e, quando informada, a proposta.',cab:['Cenário','Juros ao mês','Resultado','Juros do 1º mês','A dívida só diminui se for menor que'],lin:cen.map(x=>[x.n+' ('+x.f+')',pc(x.v),x.ok?`Termina em ${x.n2} meses`:'Não termina',z(rs(x.J)),z(rs(x.Se))]),ws:[2.2,1,1.4,1.2,1.5]}]:[]),{h:'Dados usados',cab:['Dado','Valor'],lin:[['Quem é',p.t],...(R?[[p.margem?'Renda informada':'Pagamento informado',rs(R)]]:[]),['Pagamento por mês (O)',rs(O)],['Encargo fixo por mês (E)',rs(E)],...(S?[[C0?'Valor que quer pegar':'Limite do cartão',rs(C)]]:[]),['Já deve no mesmo cartão',rs(A)],...(S?[['Dívida total (S)',rs(S)]]:[]),...(t?[[t.c,pc(t.v)+' ao mês']]:[]),...(m?[['Média do Banco Central, '+m.mes,fmt(m.v)+'% ao mês']]:[])].map(x=>[x[0],z(x[1])]),ws:[3,2]},
+    {h:'A conta',lista:[...(S?[z(`Taxa crítica = (O - E) / S = (${rs(O)} - ${rs(E)}) / ${rs(S)} = ${pc(ic,3)} ao mês.`)]:[]),...(t&&O>E?[z(`Saldo de equilíbrio = (O - E) / i = ${rs(Se)}. A partir desse valor, a dívida não diminui.`)]:[]),z(base)]},
     {h:'Quanto cabe nesse pagamento',nota:t?`Com ${t.n}, de ${pc(t.v)} ao mês.`:'',cab:['Prazo','Valor máximo'],lin:L.map(([k,v])=>[k+' meses',z(rs(v))]),ws:[1,1]},
     {h:'Limites',lista:['A conta supõe pagamento fixo, juros constantes e nenhum gasto novo no cartão.','Ficar abaixo da taxa crítica faz a dívida diminuir, mas as regras do contrato também precisam levar o saldo a zero. Isso é verificado no teste completo.',...(p.fonte?[p.fonte[0]+' '+p.fonte[1]+'. Conferido em 23/12/2026.']:[])]}]};
 }
+$('u').innerHTML='<option value="">Escolha</option>'+[['AC','Acre'],['AL','Alagoas'],['AP','Amapá'],['AM','Amazonas'],['BA','Bahia'],['CE','Ceará'],['DF','Distrito Federal'],['ES','Espírito Santo'],['GO','Goiás'],['MA','Maranhão'],['MT','Mato Grosso'],['MS','Mato Grosso do Sul'],['MG','Minas Gerais'],['PA','Pará'],['PB','Paraíba'],['PR','Paraná'],['PE','Pernambuco'],['PI','Piauí'],['RJ','Rio de Janeiro'],['RN','Rio Grande do Norte'],['RS','Rio Grande do Sul'],['RO','Rondônia'],['RR','Roraima'],['SC','Santa Catarina'],['SP','São Paulo'],['SE','Sergipe'],['TO','Tocantins']].map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
 $('fm').addEventListener('input',e=>{if(e.target.name==='q'){q=e.target.value;calc();busca()}else calc()});
 $('fm').addEventListener('submit',e=>e.preventDefault());
 $('fm').addEventListener('focusout',e=>{const v=e.target.matches?.('input[inputmode]')?num(e.target.value):null;if(v&&e.target.id==='i')e.target.value=fmt(v,Math.max(2,(String(v).split('.')[1]||'').length))});
@@ -198,7 +224,7 @@ document.querySelectorAll('[name=q]').forEach(r=>{r.checked=false});calc();
 }
 
 </script>
-<script src="dinheiro.js?v=4ec578e3"></script>
-<script src="transfere.js?v=f1fa9aaf"></script>
+<script src="dinheiro.js?v=97303277"></script>
+<script src="transfere.js?v=189ab00d"></script>
 <script src="app.js?v=30de668d"></script>
 </body></html>
