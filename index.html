@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Teste de aptidão restitutória</title>
+<meta name="versao" content="24/12/2026, código 1717bd3cb9">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.bcb.gov.br https://legis.senado.leg.br https://www.in.gov.br; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Pagando tudo em dia, esta dívida termina? Teste gratuito para o cartão de crédito consignado, com calculadora. Funciona sem internet.">
@@ -330,6 +331,7 @@ input::placeholder{text-overflow:ellipsis}input:placeholder-shown{text-overflow:
 .dvl[hidden]{display:none}#w-mais.esp{display:none}.trn{margin:0 0 12px;font-weight:600;color:var(--slate)}#quiz #err .nav{position:static;background:none;margin:12px 0 0;padding:0;flex-wrap:wrap}#quiz #err .nav button{background:var(--bg);flex:0 1 auto}.dvl:has(.trn) .dvh{display:none}.dv summary{flex-wrap:nowrap}#para .nav{margin-top:26px}
 .ftw{margin-top:22px}#foto details{background:var(--pan);border-radius:22px;padding:0 20px}#foto summary{cursor:pointer;min-height:60px;display:flex;align-items:center;gap:12px;font-weight:600;color:var(--slate);list-style:none}#foto summary::-webkit-details-marker{display:none}#foto summary::before{content:"";flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:var(--cam) center/contain no-repeat;mask:var(--cam) center/contain no-repeat}#foto{--cam:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 8h4l2-3h6l2 3h4v11H3z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E")}.ft-b{display:flex;flex-wrap:wrap;gap:10px;padding:14px 0 20px}.ft-b label{position:relative;flex:1 1 150px;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:99px;background:var(--bg);font-weight:600;cursor:pointer;padding:6px 18px}.ft-b input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}.ft-b label:has(:focus-visible){outline:3px solid var(--slate);outline-offset:2px}.ft-b .oc{opacity:.45;pointer-events:none}#ft-s{margin:14px 0 0;font-weight:600}#ft-s:empty,#ft-x:empty{display:none}#ft-l{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}#ft-l li{border:1px solid var(--lin);border-radius:22px;padding:16px}#ft-l img{display:block;max-width:100%;max-height:150px;border-radius:10px;background:#fff}#ft-l p{margin:12px 0 0}#ft-l strong{font-size:22px;white-space:nowrap}#ft-l button{margin-top:12px;width:100%}
 #w-esp fieldset,#w-esp>.fi{margin-top:26px}#w-esp .lb2{font-weight:600}#w-esp h1+.h{margin-bottom:0}
+.aud{margin-top:clamp(40px,6vw,64px);padding-top:18px;border-top:1px solid #b9c7cc;font-size:16px}.aud summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600;list-style:none}.aud summary::after{content:"";width:8px;height:8px;margin-left:12px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}.aud[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}.aud summary::-webkit-details-marker{display:none}.aud p{max-width:62ch;margin:6px 0 14px}.aud .nav{position:static;display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;padding:0;background:none}.aud .aud-n{font-size:15px;opacity:.82}.aud [role=status]:empty{display:none}@media print{.aud{display:none}}
 </style></head><body>
 <a class="sal" href="#conteudo">Ir para o conteúdo</a>
 <header class="top"><div class="w"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#00505f"/><g fill="#8ff0dd"><rect x="9" y="10" width="5" height="20" rx="2.5"/><rect x="17.5" y="16" width="5" height="14" rx="2.5"/><rect x="26" y="23" width="5" height="7" rx="2.5"/></g></svg><strong>Teste de aptidão restitutória</strong><a class="ncal" href="calculadora.html">Calculadora</a><button type="button" id="b-ini" hidden>Voltar ao início</button></div></header>
@@ -369,7 +371,7 @@ input::placeholder{text-overflow:ellipsis}input:placeholder-shown{text-overflow:
 <li><strong>Consultas oficiais:</strong> quando há internet, o teste consulta o Banco Central, o Senado e o Diário Oficial da União, e a taxa crítica consulta também a Câmara. O aplicativo envia só o número da série de juros, que varia conforme o tipo de consumidor, o número da lei, palavras fixas de busca e o período pesquisado, calculado pela data da dívida. Como em qualquer acesso à internet, esses serviços recebem o endereço IP do aparelho. A calculadora não faz consultas.</li>
 <li><strong>Hospedagem:</strong> as páginas ficam no GitHub Pages, que registra por segurança o endereço IP de quem as visita, conforme a <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">informação do próprio GitHub</a>. Esse registro não contém as suas respostas.</li>
 <li><strong>Uso sem internet:</strong> o aparelho guarda uma cópia do aplicativo, sem as suas respostas.</li>
-<li><strong>PDF e memória do teste:</strong> o PDF é montado no próprio aparelho e contém as respostas dadas. Ele só é salvo, enviado, copiado ou impresso se você pedir. Quando você o envia por WhatsApp, e-mail ou outro aplicativo, o arquivo sai do aparelho e segue as regras desse serviço e de quem o recebe.</li><li><strong>Envio por outro navegador:</strong> se o seu navegador não anexar o PDF e você escolher "Enviar o PDF pelo Chrome" ou "pelo Safari", as respostas passam de um para o outro dentro do aparelho, sem ir para a internet. Elas podem constar do histórico do navegador até você apagá-lo.</li></ul></section></div>
+<li><strong>PDF, memória de cálculo e planilha:</strong> os arquivos são montados no próprio aparelho e contêm as respostas dadas. Eles só são salvos, enviados, copiados ou impressos se você pedir. Quando você os envia por WhatsApp, e-mail ou outro aplicativo, o arquivo sai do aparelho e segue as regras desse serviço e de quem o recebe.</li><li><strong>Envio por outro navegador:</strong> se o seu navegador não anexar o PDF e você escolher "Enviar o PDF pelo Chrome" ou "pelo Safari", as respostas passam de um para o outro dentro do aparelho, sem ir para a internet. Elas podem constar do histórico do navegador até você apagá-lo.</li></ul></section></div>
 <div class="w g app" id="app" hidden>
 <div>
 <div id="quiz"><p class="tr" id="tr-aviso" hidden></p><p class="et" id="et"></p><div class="pb" aria-hidden="true"><i id="pb"></i></div><div id="err"></div>
@@ -389,7 +391,7 @@ input::placeholder{text-overflow:ellipsis}input:placeholder-shown{text-overflow:
 <div class="f"><label class="lb" for="alt">Simular com outra taxa de juros ao mês</label><p class="h" id="h-alt">Já vem com a taxa média do Banco Central para o ano da dívida, quando existe. Você pode trocar.</p><div class="in"><input id="alt" inputmode="decimal" autocomplete="off" aria-describedby="h-alt"> % ao mês</div></div></details>
 <details class="cf" id="d-ac"><summary><span><strong>Normas e acessos deste caso</strong><small>Regras da data da dívida, taxa média e sites oficiais</small></span></summary></details>
 <details class="cf" id="d-ou" hidden><summary><span><strong>Dados que você não soube informar</strong><small>O que são e onde conseguir</small></span></summary><div id="ou"></div></details>
-<details class="cf" id="d-foot"><summary><span><strong>O que cada resultado significa</strong><small>E o que o teste não decide</small></span></summary></details></section></div>
+<details class="cf" id="d-foot"><summary><span><strong>O que cada resultado significa</strong><small>E o que o teste não decide</small></span></summary></details></section><details class="aud" id="aud"></details></div>
 </div>
 <button type="button" id="b-ac" aria-controls="ac" aria-expanded="false" hidden>Ver acessos e normas deste caso</button><aside id="ac" aria-label="Acessos e normas do caso"><h2>Acessos e normas deste caso</h2><p class="src">Os endereços abrem em outra aba.</p><ul id="ac-l"></ul><p class="src" id="ac-n"></p>
 <h3>O que a norma diz</h3><dl id="lei-l"></dl>
@@ -406,7 +408,8 @@ input::placeholder{text-overflow:ellipsis}input:placeholder-shown{text-overflow:
 <tr><th>Inconclusivo</th><td>Falta uma informação capaz de mudar a resposta. A falta de prova da regra não prova que ela não exista.</td></tr></tbody></table>
 <p style="margin-top:18px"><strong>O que o teste não decide.</strong> A aptidão é uma verificação sobre as regras de restituição. O aplicativo não declara abusividade nem nulidade, não apura quanto é devido, não examina informação ou consentimento e não substitui a análise jurídica dos documentos.</p>
 <p class="mut">O método do teste foi desenvolvido em tese de doutorado. Normas conferidas em 23 de dezembro de 2026; confirme a redação vigente na data da dívida antes de citar.</p></footer>
-<script src="relatorio.js?v=53f4518e"></script>
+<script src="relatorio.js?v=5e128360"></script>
+<script src="auditoria.js?v=a0e44f56"></script>
 <script src="publicas.js?v=4347a666"></script>
 <script>
 // Várias dívidas do mesmo cartão: lista para preencher e conta do saldo somado, com um só pagamento por mês.
@@ -1299,7 +1302,7 @@ function calc(){
   $('d-ou').hidden=!FM.ou.length;poe('ou',faltaOu(FM,FM.pr.length>0));
   graf=pj?{pj,Se}:null;desenha();if($('gr')&&graf)ro.observe($('gr'));
   // Simulações
-  const sims=[],end=(C,i,f)=>{const p=projeta(C,i,d.E,f);return p.fim?`Termina em ${meses(p.n)}`:'Não termina'};
+  let zs=null;const sims=[];sims.push=(...L)=>{for(const x of L){x.z=zs;zs=null;sims[sims.length]=x}};const end=(C,i,f)=>{const p=projeta(C,i,d.E,f);zs={S:C,i:+i,O:f((1+i)*C+d.E,C),mix:!!i?.p,perc:!!pag.resto||d.reg==='perc'||d.minr==='perc'};return p.fim?`Termina em ${meses(p.n)}`:'Não termina'};
   if(pag&&S0t!=null&&d.i!=null&&d.reg!=='parc'){
     const ex=junto?d.ant:0,exs=(i,f,sem)=>M&&ex?M.cad(i,f,sem).ant[sel]:ex;
     // Fim da dívida, somada ao que resta das anteriores. tx: null = juros do contrato; número = a mesma taxa para todas; {max} = até a maior admitida
@@ -1307,11 +1310,11 @@ function calc(){
     sims.push(['Com as regras informadas',end(S0t+ex,iP,pag)]);
     if(d.enc>0&&d.encOk!=='nao')sims.push([`Só com o valor recebido, sem tarifa e impostos (${R$(d.C+exs(null,pag,1))})`,fz(d.C,null,pag,1)]);
     if(d.Omax&&d.alc!=='min'){sims.push([`Com o maior pagamento indicado (${R$(d.Omax)})`,fz(S0t,null,fixo(d.Omax))]);if(d.enc>0&&d.encOk!=='nao')sims.push([`Maior pagamento e só o valor recebido. Taxa crítica: ${pc(critica(d.C+exs(null,fixo(d.Omax),1),d.E,fixo(d.Omax))??0,3)}`,fz(d.C,null,fixo(d.Omax),1)])}
-    if(fx)sims.push(['Sem juros sobre juros, com o pagamento abatendo primeiro os juros (art. 354 do CC)',O1-d.E>iP*(S0t+ex)+1e-9?'Termina: o resultado não muda':'Não termina: o valor emprestado não diminui']);
+    if(fx){zs={S:S0t+ex,i:+iP,O:O1,perc:1};sims.push(['Sem juros sobre juros, com o pagamento abatendo primeiro os juros (art. 354 do CC)',O1-d.E>iP*(S0t+ex)+1e-9?'Termina: o resultado não muda':'Não termina: o valor emprestado não diminui'])}
     if(nm.teto&&Math.abs(nm.teto-d.i)>1e-6)sims.push([`Com os juros máximos da norma (${pc(nm.teto)})`,fz(S0t,nm.teto,pag)]);
     const al=V('alt');if(al!=null){sims.push([`Com juros de ${fmt(al)}% e o mesmo pagamento`,fz(S0t,al/100,pag)]);if(d.Omax&&d.alc!=='min')sims.push([`Com juros de ${fmt(al)}% e o maior pagamento`,fz(S0t,al/100,fixo(d.Omax))])}
     if(d.sobe==='sim'&&d.imax>d.i)sims.push([`Com a maior taxa que o contrato admite (${pcT(d.imax)})`,fz(S0t,{max:d.imax},pag)]);if(d.varia==='diminui'&&d.Omin!=null)sims.push([`Com o menor pagamento que o contrato admite (${R$(d.Omin)})`,fz(S0t,null,fixo(d.Omin))]);
-    if(!pj.fim&&!iP.p)[48,120].forEach(n=>sims.push([`Parcela que quitaria em ${n} meses`,R$(parcela(S0t+ex,d.i,n)+d.E)]));
+    if(!pj.fim&&!iP.p)[48,120].forEach(n=>{zs={S:S0t+ex,i:d.i,n};sims.push([`Parcela que quitaria em ${n} meses`,R$(parcela(S0t+ex,d.i,n)+d.E)])});
   }
   $('sim').innerHTML=sims.length?`<table><tbody>${sims.map(s=>`<tr><td>${esc(s[0])}</td><td><strong>${esc(s[1])}</strong></td></tr>`).join('')}</tbody></table>`:'<p>As simulações aparecem quando houver valor da dívida, juros e pagamento.</p>';
   // Passos
@@ -1505,6 +1508,41 @@ function relatorio(){
     ...(M?.B?[linhaM(M)]:[]),
     {h:'Projeção mês a mês',nota:pj?(pj.fim&&k===pj.n?'Até a quitação.':`Primeiros ${k} meses.`)+' Valores em reais, sem arredondamento intermediário.':'',cab:['Mês','Saldo anterior','Juros','Encargo','Pagamento','Saldo final'],lin,ws:[.6,1.3,1.1,1,1.2,1.3],num:1}].filter(b=>!(M&&b.h==='Projeção mês a mês'))};
 }
+// Dados do teste para a memória de cálculo e a planilha de auditoria
+const semTag=h=>{const e=document.createElement('div');e.innerHTML=h||'';return e.textContent.trim()};
+function regraAud(d,pior){
+  if(d.reg==='parc')return d.P!=null?{t:'fixo',O:d.P,ref:d.propria?undefined:'O'}:d.n&&d.C!=null&&d.i!=null?{t:'fixo',O:parcela(d.encOk==='nao'?d.C:d.C+(d.enc||0),d.i,d.n)+d.E,n:d.n}:null;
+  if(d.reg==='fixo'&&d.alc==='min')return d.minr==='perc'&&d.minm!=null?{t:'perc',m:d.minm,base:'fat',piso:d.minp}:d.minO!=null?{t:'fixo',O:d.minO,ref:'fat'}:null;
+  if(d.reg==='fixo')return d.O==null?null:pior&&d.Omin!=null&&d.Omin<d.O?{t:'fixo',O:d.Omin,ref:'Omin'}:{t:'fixo',O:d.O,ref:d.vf?'fat':'O'};
+  return d.reg==='perc'&&d.m!=null?{t:'perc',m:d.m,base:d.base,piso:d.piso,marg:d.marg&&(d.dif==='fin'||pior&&d.dif==='ns')?d.marg:null}:null;
+}
+// As hipóteses que o teste examinou para classificar a dívida
+function hipAud(d,a){
+  const nf={nao:'sem data nem regra que obrigue a quitar o saldo',data:'com data em que todo o saldo deve ser pago',parc:'com o saldo final pago em parcelas de número certo'};
+  return(a.hs||[]).map((h,k)=>`Hipótese ${k+1}: ${[h.C!=null&&`dívida de ${R$(h.C)}`,h.O!=null&&h.reg==='fixo'&&`pagamento de ${R$(h.O)}`,h.reg==='perc'&&`pagamento de ${pcM(h.p.m)}`,nf[h.final]].filter(Boolean).join(', ')}. ${h.r==='apto'?'Apta':h.r==='inc'?'Sem conclusão':'Inapta'}${h.por?`: ${h.por}`:h.falta?`: falta ${h.falta}`:''}.`);
+}
+function auditoria(){
+  const sel0=sel;let sims=[];const n=REL.M?.L.length||1;
+  // As simulações de contraste de todas as dívidas, e não só da que está aberta na página
+  for(let k=0;k<n;k++){if(REL.M){sel=k;calc()}sims.push(...REL.sims.map(z=>({t:(REL.M?`Dívida ${k+1}. `:'')+z[0],r:semTag(z[1]),...z.z})))}
+  if(REL.M){sel=sel0;calc()}
+  const{M,a,d,sup,nm}=REL,d0=le().d,base=relatorio(),nor=base.blocos.find(b=>b.h==='Normas e fontes')?.normas||[];
+  const div=(M?M.L:[{k:0,d,a,cen:REL.CAB?cenario(d,a):null}]).map(x=>{
+    const D=x.d,c=contaDe(D,x.a),S=D.C==null?null:D.encOk==='nao'?D.C:D.C+(D.enc||0),pior=c?.nO==='menor pagamento admitido'||D.dif==='ns'&&x.a.r==='fluxo',rg=c?regraAud(D,pior):null,z=c&&S!=null?projeta(S,D.i,D.E,c.f):null;
+    return{nome:n>1?`Dívida ${x.k+1}`:'Dívida',data:D.data,C:D.C,enc:D.enc||0,soma:D.encOk!=='nao',S,i:D.i,pi:D.pi,propria:D.propria?{P:D.P,n:D.n}:null,regra:rg,pmt:rg?.n,so:c?.so,iMax:c?.nJ?D.imax:0,soz:z,pj:c?.pj,app:c&&{S0:c.S,J:c.J,O:c.O,ic:c.ic,Se:c.Se},res:tagR(x),
+     semConta:D.reg==='nenhuma'?'Nenhum dos documentos lidos traz a regra do pagamento. Não há valor a projetar, e a classificação decorre dessa ausência.':'',
+     classe:[...(x.a.hs?.length?[{t:'Hipóteses examinadas',c:hipAud(D,x.a).join('\n')}]:[]),{t:'Classificação',c:`${tagR(x)}${x.a.r==='fluxo'||x.a.r==='indet'?`, ${T[x.a.r][1].toLowerCase()}`:''}. ${x.a.por?`Motivo: ${x.a.por}.`:x.a.falta?.length?`Falta: ${x.a.falta.join('; ')}.`:''}${(q=>q?` Vale ${q}.`:'')(cond0(D,x.a,c))}`}]};
+  });
+  const ex=[],B=d0.B,un=!M||M.un,pj=r=>M||div[0].S==null||d0.i==null?null:projeta(div[0].S,d0.i,d0.E,r);
+  if(un&&d0.reg==='fixo'&&d0.Omax&&d0.Omax>d0.O)ex.push({nome:'Com o maior desconto indicado',regra:{t:'fixo',O:d0.Omax,ref:'O2'},cam:M?.conj?.mx?.M.cam.map(q=>q.S),pj:pj(fixo(d0.Omax))});
+  if(un&&B&&d0.fat!=null&&!d0.vf){const e={...d0,...B,minr:B.minr==='perc'?'perc':'fixo',minO:d0.fat,varia:'nao'};ex.push({nome:['fixo','perc'].includes(B.minr)?'Pelo mínimo da fatura':'Simulação com o mínimo da fatura, sem a regra de cálculo',regra:regraAud(e),cam:M?exame(e).B?.cam.map(q=>q.S):null,pj:pj(pagRegra(e))})}
+  const ond=k=>{const w=[...pgs[k].children].find(e=>e.id&&!e.hidden)?.id.slice(2);return semTag(AJ[w]?.o||PG[k][2])||(w==='esp'?'No termo de adesão e no regulamento do cartão.':w==='uf'?'No contracheque.':'')};
+  const dados=pgs.map((_,k)=>k).filter(vis).map(k=>[quest(k),resp(k),ond(k)]);
+  return{sub:'Teste de aptidão restitutória.',quando:base.quando,url:base.url,arquivo:'teste',exemplo:base.exemplo,caixas:base.caixas,
+   dados,div,E:d0.E,un,regra:regraAud(d0),cam:M?.B?.cam.map(q=>q.S),extras:ex,anual:$('iu').value==='a'?V('i')/100:0,sims,normas:nor.map(q=>({...q,s:[q.s?.replace(/\.?$/,'.'),/Banco Central/.test(q.t)?'':'Conferido em 23/12/2026.'].filter(Boolean).join(' ')})),
+   regraCl:['Apta: em todas as formas admitidas de cumprir as regras em dia, o saldo chega a zero em prazo finito.','Inapta por insuficiência de fluxo: o pagamento é conhecido, mas quem paga tudo em dia pode continuar devendo por tempo indefinido.','Inapta por indeterminabilidade: lidos os documentos e as normas, nenhum diz como calcular o pagamento nem assegura a quitação.','Inconclusiva: falta um dado capaz de mudar a resposta.','Cada dívida é examinada na data em que nasceu, com o que restaria das anteriores. As posteriores ficam fora da conta dela.','Quando não se sabe se os juros podem subir ou se o desconto pode cair, a classificação usa os valores informados, e o resultado traz a condição em que ela vale.','O teste não declara abusividade nem nulidade e não apura quanto é devido.']};
+}
+;if(self.Auditoria){const e=document.getElementById('aud');e.innerHTML=Auditoria.html;Auditoria.liga(e,auditoria)}
 let q0;const avisa=m=>{$('pdfst').textContent=m;clearTimeout(q0);if(m&&m!=='Preparando o PDF.')q0=setTimeout(()=>{$('pdfst').textContent=''},5000)};
 document.querySelectorAll('[data-pdf]').forEach(b=>b.addEventListener('click',()=>Relatorio[b.dataset.pdf](relatorio(),avisa)));
 $('b-ini').addEventListener('click',()=>vai('home'));
