@@ -9,10 +9,12 @@
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{})});
   }
   const s=$('instalar'),w=$('web'),ap=$('b-app');if(!s)return;
-  if(inst){s.hidden=true;w?.remove();ap?.remove();return}
+  // Com o app instalado, a opção continua à vista e informa a situação, em vez de desaparecer
+  const pronto=()=>{for(const b of[ap,$('b-web')])if(b)b.lastChild.data=b===ap?'App instalado':'Instalar em outro';ap?.querySelector('path').setAttribute('d','M5 12.500l4.500 4.500L19 7.500');const p=w?.querySelector('p');if(p)p.textContent='O app já está instalado neste aparelho.';const j=$('ja');if(j)j.hidden=false;$('b-inst').hidden=true};
+  if(inst){pronto();return}
   let ev=null;const b=$('b-inst');
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
-  addEventListener('appinstalled',()=>{s.hidden=true;w?.remove();ap?.remove()});
+  addEventListener('appinstalled',()=>{ev=null;pronto()});
   const pede=async()=>{if(!ev)return;const x=ev;ev=null;x.prompt();await x.userChoice;b.hidden=true};
   b.addEventListener('click',pede);
   // Na abertura, instala direto quando o navegador permite; nos demais casos, mostra o passo a passo

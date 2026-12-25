@@ -1,7 +1,7 @@
 // Gera o relatório em PDF no próprio aparelho. Nada é enviado. Usa jspdf.min.js, guardado junto do aplicativo.
 (()=>{
 const AZ=[0,55,67],AZ2=[0,80,95],CZ=[82,96,106],LN=[185,199,204],PAN=[232,239,240],TX=[28,43,54],AM=[255,241,191];
-const COR={apto:[0,80,95],inapto:[194,40,29],inc:[107,82,0],pend:[70,84,91]};
+const COR={apto:[31,122,67],inapto:[194,40,29],inc:[107,82,0],pend:[70,84,91]};
 const L=x=>String(x??'').replace(/−/g,'-').replace(/\u00a0/g,' ').replace(/→/g,'->').replace(/\u202f/g,' ').replace(/≥/g,'>=').replace(/≤/g,'<=');
 let lib=null;
 const carrega=()=>lib??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='jspdf.min.js';s.onload=()=>ok(self.jspdf.jsPDF);s.onerror=()=>{lib=null;s.remove();no(new Error('lib'))};document.head.append(s)});
@@ -76,7 +76,7 @@ async function imagem(r){
   try{await Promise.all([400,600].map(p=>document.fonts.load(p+' 30px Figtree')))}catch{}
   const W=1080,M=72,c=document.createElement('canvas'),x=c.getContext('2d'),fam=' Figtree, Arial, sans-serif';let y=0,des=false;
   const txt=(s,t,o={})=>{x.font=`${o.b?600:400} ${t}px${fam}`;x.fillStyle=o.c||'#0d1719';const L=[];let l='';for(const p of String(s).replace(/\u00a0/g,' ').split(' ')){const n=l?l+' '+p:p;if(x.measureText(n).width>W-2*M&&l){L.push(l);l=p}else l=n}L.push(l);for(const q of L){y+=t*1.38;if(des)x.fillText(q,M,y-t*.32)}y+=o.d??14};
-  const faz=()=>{y=0;let h0=0;const cx=r.caixas[0],cor={apto:'#00505f',inapto:'#c2281d',inc:'#ffcf4d'}[cx.cor]||'#00505f',ci=cx.cor==='inc'?'#2b2100':'#fff';
+  const faz=()=>{y=0;let h0=0;const cx=r.caixas[0],cor={apto:'#1f7a43',inapto:'#c2281d',inc:'#ffcf4d'}[cx.cor]||'#00505f',ci=cx.cor==='inc'?'#2b2100':'#fff';
     const topo=()=>{y=56;txt(r.titulo,32,{c:ci,d:26});txt(cx.t,84,{b:1,c:ci,d:14});if(cx.s)txt(cx.s,32,{c:ci});if(cx.x)txt(cx.x,38,{c:ci,d:44});return y};
     const v=des;des=false;h0=topo();des=v;if(des){x.fillStyle=cor;x.fillRect(0,0,W,h0);topo()}y=h0+40;
     for(const[t,v]of r.simples||[]){txt(t,30,{b:1,c:'#00505f',d:4});txt(v,36,{d:32})}

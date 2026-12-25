@@ -125,22 +125,26 @@ function tabela(p,M){
   if(mix)B.push({h:`${p.nome}. Divisão por dívida`,nota:'Como o pagamento de cada mês foi dividido. Os juros de todas vêm antes; depois, o saldo da que tem os juros mais altos.',cab:['Mês','Dívida','Saldo anterior','Juros'+(E?' e encargo':''),'Paga juros','Paga saldo','Saldo final'],lin:p.L.flatMap(l=>p.partes.map((q,k)=>l.ini[k]||l.nova[k]?[m(l.t),`${q.nome.replace('Dívida ','')} (${pc(q.i,2)})`,f2(l.ini[k]),f2(l.J[k]+(l.ini[k]?l.e[k]:0)),f2(l.pj[k]),f2(l.ps[k]),f2(l.N[k])]:null).filter(Boolean)),ws:[.8,.9,1.2,1.1,1.1,1.1,1.2],num:1});
   return B;
 }
-function pdf(K){
-  const M=monta(K),B=[];
+// Arquivo parcial: Q={dv:[dívidas],formulas,passos,meses,contraste,normas}. Sem Q, o arquivo é completo. Os dados, a conferência e a numeração da memória completa são mantidos.
+const PARTES=[['formulas','Fórmulas e símbolos'],['passos','Passo a passo de cada dívida'],['meses','Projeções com todos os meses'],['contraste','Simulações de contraste'],['normas','Critérios, normas e fontes']];
+const usaP=(p,K,Q)=>!Q||Q.meses&&(!p.d1||Q.dv.includes(K.div.indexOf(p.d1))),usaD=(k,Q)=>!Q||Q.dv.includes(k),simsQ=(K,Q)=>!Q?K.sims:Q.contraste?(K.sims||[]).filter(z=>{const m=/^Dívida (\d+)\. /.exec(z.t);return!m||Q.dv.includes(m[1]-1)}):[];
+const txParcial=(K,Q)=>{const j=v=>v.length?v.join('; '):'nada',dv=(f)=>K.div.length>1?K.div.filter((_,k)=>Q.dv.includes(k)===f).map(x=>x.nome):[],pt=f=>PARTES.filter(([k])=>!!Q[k]===f).map(x=>x[1]);return[`ESTE ARQUIVO É PARCIAL. Ele não é a memória inteira do cálculo e não deve ser lido como se fosse.`,`Contém: ${j(['Dados usados','Conferência da conta',...pt(true),...dv(true)])}.`,`Ficou de fora: ${j([...pt(false),...dv(false)])}.`,'As dívidas que ficaram de fora continuam contadas no saldo das que foram incluídas, quando dividem o mesmo pagamento. As remissões a uma parte que ficou de fora, como a P1, seguem a numeração do arquivo completo. A memória inteira é gerada na opção "Completo" do aplicativo.']};
+function pdf(K,Q){
+  const M=monta(K),B=[];if(Q)B.push({h:'Arquivo parcial',lista:txParcial(K,Q)});
   B.push({h:'1. Como ler esta memória',lista:[AVISO,...CONV]});
   B.push({h:'2. Dados usados',nota:'Valores informados por quem usou o aplicativo. A última coluna diz em que documento cada um deve ser conferido.',cab:['Dado','Valor usado','Origem e conferência'],lin:K.dados,ws:[1.5,1.5,2]});
-  B.push({h:'3. Símbolos',cab:['Símbolo','Significado'],lin:SIMB.map(z=>z[0]==='A'&&K.rotA?['A',mai(K.rotA)]:z),ws:[1,5]});
-  B.push({h:'4. Fórmulas',calc:formulas(M).map(([t,f,c])=>({t,f,c}))});
-  if(M.C1){B.push({h:'5. As dívidas e o saldo no nascimento de cada uma',nota:`Resumo da projeção do conjunto (${M.C1.nome}), que está completa na seção 7.`,cab:['Dívida','Data','Valor (SD)','Saldo das anteriores','Saldo somado','Juros do mês'],lin:M.G.map(x=>{const L=x.antR+x.S;return[x.nome.replace('Dívida ',''),dia(x.data),f2(x.S),f2(x.antR),f2(L),f2(x.partesAnt.reduce((s,q)=>s+q.S*q.i,0)+x.S*x.i)]}),ws:[.7,1.1,1.1,1.4,1.2,1.1],num:1})}
-  K.div.forEach((x,k)=>B.push({h:`${M.C1?6:5}${K.div.length>1?`.${k+1}`:''}. ${x.nome}${x.data?`, de ${dia(x.data)}`:''}: passo a passo`,calc:passos(x,M).map((p,j)=>({...p,n:j+1})).concat(x.classe||[])}));
+  if(!Q||Q.formulas)B.push({h:'3. Símbolos',cab:['Símbolo','Significado'],lin:SIMB.map(z=>z[0]==='A'&&K.rotA?['A',mai(K.rotA)]:z),ws:[1,5]});
+  if(!Q||Q.formulas)B.push({h:'4. Fórmulas',calc:formulas(M).map(([t,f,c])=>({t,f,c}))});
+  if(M.C1&&(!Q||Q.passos)){B.push({h:'5. As dívidas e o saldo no nascimento de cada uma',nota:`Resumo da projeção do conjunto (${M.C1.nome}), ${!Q||Q.meses?'que está completa na seção 7':'que não foi incluída neste arquivo'}.`,cab:['Dívida','Data','Valor (SD)','Saldo das anteriores','Saldo somado','Juros do mês'],lin:M.G.filter(x=>usaD(K.div.indexOf(x),Q)).map(x=>{const L=x.antR+x.S;return[x.nome.replace('Dívida ',''),dia(x.data),f2(x.S),f2(x.antR),f2(L),f2(x.partesAnt.reduce((s,q)=>s+q.S*q.i,0)+x.S*x.i)]}),ws:[.7,1.1,1.1,1.4,1.2,1.1],num:1})}
+  K.div.forEach((x,k)=>(!Q||Q.passos&&usaD(k,Q))&&B.push({h:`${M.C1?6:5}${K.div.length>1?`.${k+1}`:''}. ${x.nome}${x.data?`, de ${dia(x.data)}`:''}: passo a passo`,calc:passos(x,M).map((p,j)=>({...p,n:j+1})).concat(x.classe||[])}));
   let s=M.C1?7:6;
-  if(M.P.length){M.P.forEach((p,k)=>B.push(...tabela(p,M).map((b,j)=>({...b,h:k||j?b.h:`${s}. Projeções mês a mês\n${b.h}`}))));s++}
-  if(K.sims?.length)B.push({h:`${s++}. Simulações de contraste`,nota:'Mostram o que mudaria a conta. Não alteram a classificação. J = i × S. Am = O - E - J.',cab:['Hipótese','S','i ao mês','J','O','Am','Resultado'],lin:K.sims.map(z=>z.n?[z.t,f2(z.S),pc(z.i,3),f2(z.i*z.S),z.r.replace('R$','').trim(),'',`Parcela para ${z.n} meses`]:z.S==null?[z.t,'','','','','',z.r]:[z.t,f2(z.S),pc(z.i,3),f2(z.i*z.S),f2(z.O),f2(z.O-K.E-z.i*z.S),z.r]),ws:[2.3,1.1,.95,.95,.95,1,1.6],peq:1});
+  if(M.P.length){M.P.filter(p=>usaP(p,K,Q)).forEach((p,k)=>B.push(...tabela(p,M).map((b,j)=>({...b,h:k||j?b.h:`${s}. Projeções mês a mês\n${b.h}`}))));s++}
+  const sm0=simsQ(K,Q);if(K.sims?.length&&!sm0.length)s++;else if(K.sims?.length)B.push({h:`${s++}. Simulações de contraste`,nota:'Mostram o que mudaria a conta. Não alteram a classificação. J = i × S. Am = O - E - J.',cab:['Hipótese','S','i ao mês','J','O','Am','Resultado'],lin:sm0.map(z=>z.n?[z.t,f2(z.S),pc(z.i,3),f2(z.i*z.S),z.r.replace('R$','').trim(),'',`Parcela para ${z.n} meses`]:z.S==null?[z.t,'','','','','',z.r]:[z.t,f2(z.S),pc(z.i,3),f2(z.i*z.S),f2(z.O),f2(z.O-K.E-z.i*z.S),z.r]),ws:[2.3,1.1,.95,.95,.95,1,1.6],peq:1});
   for(const q of K.quadros||[])B.push({h:`${s++}. ${q.h}`,nota:q.nota,cab:q.cab,lin:q.lin,ws:q.ws,num:q.num});
-  if(K.regraCl)B.push({h:`${s++}. Regra usada para classificar`,lista:K.regraCl});
-  if(K.normas?.length)B.push({h:`${s++}. Normas e dados públicos`,nota:'Confirme no ato oficial a redação vigente na data da dívida.',normas:K.normas});
+  if(K.regraCl&&Q&&!Q.normas)s++;else if(K.regraCl)B.push({h:`${s++}. Regra usada para classificar`,lista:K.regraCl});
+  if(K.normas?.length&&Q&&!Q.normas)s++;else if(K.normas?.length)B.push({h:`${s++}. Normas e dados públicos`,nota:'Confirme no ato oficial a redação vigente na data da dívida.',normas:K.normas});
   B.push({h:`${s}. Conferência da conta`,nota:`Os números da página do aplicativo foram comparados com os desta memória, calculada em separado. ${M.ok?'Não há diferença de centavo em nenhum item.':'Há diferença em pelo menos um item. Confira os marcados.'}`,cab:['Item','Aplicativo','Memória','Diferença'],lin:M.cf.map(c=>{const z=v=>v==null?'':c.un==='p'?pc(v):c.un==='n'?String(v):f2(v);return[c.t,z(c.b),z(c.a),(c.un==='p'?pc(c.d):c.un==='n'?String(c.d):f2(c.d))+(c.d<(c.un==='p'?1e-7:.005)?'':' (!)')]}),ws:[3.2,1,1,.9],peq:1});
-  return{titulo:'Memória de cálculo',sub:'Auditoria e perícia. '+K.sub,quando:K.quando+'. Versão do aplicativo: '+versao(),url:K.url,arquivo:'memoria-de-calculo-'+K.arquivo,exemplo:K.exemplo,caixas:K.caixas,blocos:B,pericia:1,M};
+  return{titulo:Q?'Memória de cálculo parcial':'Memória de cálculo',sub:'Auditoria e perícia. '+K.sub,quando:K.quando+'. Versão do aplicativo: '+versao(),url:K.url,arquivo:'memoria-de-calculo-'+(Q?'parcial-':'')+K.arquivo,exemplo:K.exemplo,caixas:K.caixas,blocos:B,pericia:1,M};
 }
 const versao=()=>document.querySelector('meta[name=versao]')?.content||'';
 
@@ -177,8 +181,8 @@ async function zip(A){
   const t=D.reduce((s,x)=>s+x.length,0),q=n2(A.length,2);return new Blob([...P,...D,new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...q,...q,...n2(t,4),...n2(o,4),0,0])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
 const serial=(a,m,d)=>Math.round(Date.UTC(a,m-1,d)/864e5)+25569,sd=x=>serial(+x.slice(0,4),+x.slice(5,7),+x.slice(8,10)),sm=q=>serial(Math.floor(q/12),q%12+1,1);
-async function xlsx(K){
-  const M=monta(K),W=[],F=(n,l)=>{const f=new Folha(n,l);W.push(f);return f},div=K.div,E0=K.E;
+async function xlsx(K,Q){
+  const M=monta(K),sm0=simsQ(K,Q);let W=[];const F=(n,l)=>{const f=new Folha(n,l);W.push(f);return f},div=K.div,E0=K.E;
   const LM=F('Leia-me',[118]);LM.pri=1;
   // Dados
   const D=F('Dados',[42,18,16,16,16,18,16,18]);D.poe(0,0,'Dados usados','tit');D.txt(1,'Os campos com fundo claro e letra azul são os dados informados. Altere-os para testar outra premissa: todas as folhas recalculam.','nota');
@@ -258,28 +262,37 @@ async function xlsx(K){
   lin('Projeção usada','Folha com todos os meses',x=>pp(x)&&[x.p.nome,null,'t']);
   lin(K.rotCl||'Classificação do aplicativo','Texto do resultado, com base também nas respostas sobre os documentos',x=>[x.res||'',null,'neg']);
   // Contraste
-  if(K.sims?.length){const T=F('Contraste',[60,16,14,14,14,14,14,16,30]);T.poe(0,0,'Simulações de contraste','tit');T.txt(1,'Mostram o que mudaria a conta. Não alteram a classificação. O prazo pela fórmula vale para pagamento fixo e juros iguais em todo o saldo.','nota');T.linha(3,['Hipótese','S','i ao mês','J = i × S','O','E','Am = O - E - J','Prazo pela fórmula','No aplicativo'],'cab');T.fix=4;let r=4;
-    for(const z of K.sims){const q=r+1;T.poe(r,0,z.t,'t');if(z.S!=null){T.poe(r,1,z.S,'er');T.poe(r,2,z.i,'ep');T.poe(r,3,z.S*z.i,'r',`B${q}*C${q}`);T.poe(r,5,E0,'r',ref.E);if(z.n){T.poe(r,4,z.i*z.S/(1-(1+z.i)**-z.n)+E0,'r',`C${q}*B${q}/(1-(1+C${q})^-${z.n})+F${q}`)}else T.poe(r,4,z.O,'er');T.poe(r,6,z.n?null:z.O-E0-z.S*z.i,'r',`E${q}-F${q}-D${q}`);if(z.n)T.L[r][6].v=T.L[r][4].v-E0-z.S*z.i;
+  if(sm0?.length){const T=F('Contraste',[60,16,14,14,14,14,14,16,30]);T.poe(0,0,'Simulações de contraste','tit');T.txt(1,'Mostram o que mudaria a conta. Não alteram a classificação. O prazo pela fórmula vale para pagamento fixo e juros iguais em todo o saldo.','nota');T.linha(3,['Hipótese','S','i ao mês','J = i × S','O','E','Am = O - E - J','Prazo pela fórmula','No aplicativo'],'cab');T.fix=4;let r=4;
+    for(const z of sm0){const q=r+1;T.poe(r,0,z.t,'t');if(z.S!=null){T.poe(r,1,z.S,'er');T.poe(r,2,z.i,'ep');T.poe(r,3,z.S*z.i,'r',`B${q}*C${q}`);T.poe(r,5,E0,'r',ref.E);if(z.n){T.poe(r,4,z.i*z.S/(1-(1+z.i)**-z.n)+E0,'r',`C${q}*B${q}/(1-(1+C${q})^-${z.n})+F${q}`)}else T.poe(r,4,z.O,'er');T.poe(r,6,z.n?null:z.O-E0-z.S*z.i,'r',`E${q}-F${q}-D${q}`);if(z.n)T.L[r][6].v=T.L[r][4].v-E0-z.S*z.i;
       if(!z.mix&&!z.perc){const a=T.L[r][6].v,b=T.L[r][4].v-E0;T.poe(r,7,z.n||(a>1e-9?Math.ceil(+(z.i?Math.log(b/a)/Math.log(1+z.i):z.S/b).toFixed(8)):'Não existe'),'int',`IF(G${q}>0.000000001,ROUNDUP(ROUND(IF(C${q}=0,B${q}/(E${q}-F${q}),LN((E${q}-F${q})/G${q})/LN(1+C${q})),${z.n?6:8}),0),"Não existe")`)}else T.poe(r,7,'Só na projeção','t')}T.poe(r,8,z.r,'t');r++}}
   for(const q of K.quadros||[]){if(!q.xl)continue;const T=F(q.aba,q.xl.larg);T.poe(0,0,q.h,'tit');T.txt(1,q.nota||'','nota');T.linha(3,q.cabX||q.cab,'cab');q.xl.lin(ref,div).forEach((L,k)=>L.forEach((c,j)=>T.poe(4+k,j,c.v,c.s,c.f)))}
   // Conferência
   const Cf=F('Conferência',[78,18,18,16,10]);Cf.poe(0,0,'Conferência com o aplicativo','tit');Cf.txt(1,'A coluna Aplicativo traz os números que a página mostrou. A coluna Planilha é calculada aqui. Se um dado for alterado, a diferença deixa de ser zero, porque o aplicativo usou o dado original.','nota');Cf.linha(3,['Item','Aplicativo','Planilha','Diferença','Confere?'],'cab');Cf.fix=4;let r=4;
   const cl=(t,a,v,fo,e,tol)=>{const q=r+1;Cf.poe(r,0,t,'t');if(a!=null)Cf.poe(r,1,a,e);Cf.poe(r,2,v,e,fo);Cf.poe(r,3,a==null?v:Math.abs(a-v),'d9',a==null?`C${q}`:`ABS(B${q}-C${q})`);Cf.poe(r,4,(a==null?v:Math.abs(a-v))<tol?'Sim':'Não','ok',`IF(D${q}<${tol},"Sim","Não")`);r++};
-  M.P.forEach(p=>{if(!p.semM)cl(`${p.nome}. ${p.titulo}: maior diferença entre os saldos mensais`,null,p.dif,p.rDif,'d9',.005);if(p.appN&&p.appN<=600){cl(`${p.nome}. Quitação, em meses`,p.appN,p.fim,p.rFim,'int',.5);if(p.appTot!=null)cl(`${p.nome}. Total pago`,p.appTot,p.L.reduce((a,x)=>a+x.O,0),p.rTot,'r',.005)}});
-  div.forEach((x,k)=>{if(!x.p||!x.app)return;const c=q=>`'Passo a passo'!$${col(2+k)}$${q}`,g=(t,a,v,f,e,o)=>a!=null&&v!=null&&cl(`${x.nome}. ${t}`,a,v,f,e,o);g('Saldo considerado',x.app.S0,x.S0,c(rS0),'r',.005);g('Juros e encargo do primeiro mês',x.app.J,x.J+x.E,c(rJ)+'+'+c(rE),'r',.005);g('Pagamento do primeiro mês',x.app.O,x.O,c(rO),'r',.005);g('Taxa crítica',x.app.ic,x.ic,c(rIc),'p',1e-7);g('Saldo de equilíbrio',x.app.Se,x.Se,c(rSe),'r',.005)});
+  M.P.filter(p=>usaP(p,K,Q)).forEach(p=>{if(!p.semM)cl(`${p.nome}. ${p.titulo}: maior diferença entre os saldos mensais`,null,p.dif,p.rDif,'d9',.005);if(p.appN&&p.appN<=600){cl(`${p.nome}. Quitação, em meses`,p.appN,p.fim,p.rFim,'int',.5);if(p.appTot!=null)cl(`${p.nome}. Total pago`,p.appTot,p.L.reduce((a,x)=>a+x.O,0),p.rTot,'r',.005)}});
+  div.forEach((x,k)=>{if(!x.p||!x.app||!usaD(k,Q))return;const c=q=>`'Passo a passo'!$${col(2+k)}$${q}`,g=(t,a,v,f,e,o)=>a!=null&&v!=null&&cl(`${x.nome}. ${t}`,a,v,f,e,o);g('Saldo considerado',x.app.S0,x.S0,c(rS0),'r',.005);g('Juros e encargo do primeiro mês',x.app.J,x.J+x.E,c(rJ)+'+'+c(rE),'r',.005);g('Pagamento do primeiro mês',x.app.O,x.O,c(rO),'r',.005);g('Taxa crítica',x.app.ic,x.ic,c(rIc),'p',1e-7);g('Saldo de equilíbrio',x.app.Se,x.Se,c(rSe),'r',.005)});
   Cf.poe(r+1,0,'Todos os itens conferem?','neg');Cf.poe(r+1,4,M.ok?'Sim':'Não','ok',`IF(COUNTIF(E5:E${r},"Não")=0,"Sim","Não")`);
-  if(K.normas?.length){const T=F('Normas e fontes',[48,92,60]);T.poe(0,0,'Normas e dados públicos','tit');T.txt(1,'Confirme no ato oficial a redação vigente na data da dívida.','nota');T.linha(3,['Fonte','Conteúdo','Endereço'],'cab');K.normas.forEach((n,k)=>{const v=n.v+(n.s?' '+n.s:'');T.poe(4+k,0,n.t,'t');T.poe(4+k,1,v,'t');T.poe(4+k,2,n.u||'','t');(T.alt??={})[4+k]=Math.max(16,Math.ceil(Math.max(n.t.length/46,v.length/92,(n.u||'').length/58))*15.5)})}
+  if(K.normas?.length&&(!Q||Q.normas)){const T=F('Normas e fontes',[48,92,60]);T.poe(0,0,'Normas e dados públicos','tit');T.txt(1,'Confirme no ato oficial a redação vigente na data da dívida.','nota');T.linha(3,['Fonte','Conteúdo','Endereço'],'cab');K.normas.forEach((n,k)=>{const v=n.v+(n.s?' '+n.s:'');T.poe(4+k,0,n.t,'t');T.poe(4+k,1,v,'t');T.poe(4+k,2,n.u||'','t');(T.alt??={})[4+k]=Math.max(16,Math.ceil(Math.max(n.t.length/46,v.length/92,(n.u||'').length/58))*15.5)})}
+  if(Q){
+    // Folhas e colunas não escolhidas saem. A célula que dependia delas fica com o valor, sem a fórmula
+    div.forEach((_,k)=>{if(!usaD(k,Q)){S.L.forEach(r=>{if(r)delete r[2+k]});S.larg[2+k]=2}});
+    const fora=new Set([...M.P.filter(p=>!usaP(p,K,Q)).map(p=>p.nome),...(Q.passos?[]:['Passo a passo'])]);W=W.filter(f=>!fora.has(f.nome));
+    // Referência a uma dívida retirada: coluna da folha Passo a passo, dita com o nome da folha ou, na própria folha, sem ele
+    const cols=div.map((_,k)=>k).filter(k=>!usaD(k,Q)).map(k=>{let n=2+k,q='';for(n++;n;n=Math.floor((n-1)/26))q=String.fromCharCode(65+(n-1)%26)+q;return q}),rx=cols.length&&new RegExp(`(?<![A-Z$'!])\\$?(${cols.join('|')})\\$?\\d`),rq=cols.length&&new RegExp(`'Passo a passo'!\\$?(${cols.join('|')})\\$?\\d`);
+    for(const f of W)f.L.forEach(r=>r?.forEach(x=>{if(x?.f&&([...x.f.matchAll(/'([^']+)'!/g)].some(m=>fora.has(m[1]))||rq&&rq.test(x.f)||rx&&f===S&&rx.test(x.f.replace(/'[^']+'!\$?[A-Z]+\$?\d+(:\$?[A-Z]+\$?\d+)?/g,''))))x.f=undefined}));
+  }
   // Capa
-  l=0;LM.poe(l++,0,'Planilha para auditoria e perícia','tit');LM.poe(l++,0,`${K.sub} Gerada em ${K.quando}. Versão do aplicativo: ${versao()}. ${K.url}`,'nota');l++;
+  l=0;LM.poe(l++,0,Q?'Planilha parcial para auditoria e perícia':'Planilha para auditoria e perícia','tit');LM.poe(l++,0,`${K.sub} Gerada em ${K.quando}. Versão do aplicativo: ${versao()}. ${K.url}`,'nota');l++;
   if(K.exemplo){LM.txt(l++,K.exemplo);l++}
   const bl=(t,L)=>{LM.poe(l++,0,t,'sec');L.forEach(x=>LM.txt(l++,x));l++};
+  if(Q)bl('Arquivo parcial',[...txParcial(K,Q),'Nas células que dependiam de uma folha não incluída, há o valor calculado no lugar da fórmula. Elas não recalculam.']);
   bl('Resultado no aplicativo',K.caixas.map(c=>[c.t,c.s,c.x].filter(Boolean).join('. ').replace(/\.\./g,'.')));
   bl('Finalidade',[AVISO]);
-  bl('Folhas',['Dados: tudo o que foi informado, com a origem. É a única folha a preencher.','Passo a passo: as grandezas de cada '+(K.rotD?K.rotD.toLowerCase():'dívida')+', uma por linha.',...M.P.map(p=>`${p.nome}: ${p.titulo}, mês a mês. Pagamento: ${nomeR(p.regra)}.`),...(K.sims?.length?['Contraste: o que mudaria com outros valores.']:[]),...(K.quadros||[]).filter(q=>q.xl).map(q=>`${q.aba}: ${q.h.toLowerCase()}.`),'Conferência: compara cada número da planilha com o do aplicativo.']);
+  bl('Folhas',['Dados: tudo o que foi informado, com a origem. É a única folha a preencher.',...(!Q||Q.passos?['Passo a passo: as grandezas de cada '+(K.rotD?K.rotD.toLowerCase():'dívida')+', uma por linha.']:[]),...M.P.filter(p=>usaP(p,K,Q)).map(p=>`${p.nome}: ${p.titulo}, mês a mês. Pagamento: ${nomeR(p.regra)}.`),...(sm0?.length?['Contraste: o que mudaria com outros valores.']:[]),...(K.quadros||[]).filter(q=>q.xl).map(q=>`${q.aba}: ${q.h.toLowerCase()}.`),'Conferência: compara cada número da planilha com o do aplicativo.']);
   bl('Convenções da conta',CONV);
-  bl('Fórmulas',formulas(M).map(([t,f,c])=>`${t}: ${f}. ${c}`));
-  bl('Símbolos',SIMB.map(x=>`${x[0]}: ${x[1]}`));
-  if(K.regraCl)bl('Regra usada para classificar',K.regraCl);
+  if(!Q||Q.formulas)bl('Fórmulas',formulas(M).map(([t,f,c])=>`${t}: ${f}. ${c}`));
+  if(!Q||Q.formulas)bl('Símbolos',SIMB.map(x=>`${x[0]}: ${x[1]}`));
+  if(K.regraCl&&(!Q||Q.normas))bl('Regra usada para classificar',K.regraCl);
   const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',O='http://schemas.openxmlformats.org/officeDocument/2006/relationships',PK='http://schemas.openxmlformats.org/package/2006/';
   const A=[['[Content_Types].xml',`${H}<Types xmlns="${PK}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${W.map((_,k)=>`<Override PartName="/xl/worksheets/sheet${k+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
    ['_rels/.rels',`${H}<Relationships xmlns="${PK}relationships"><Relationship Id="rId1" Type="${O}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
@@ -289,12 +302,12 @@ async function xlsx(K){
   return{b:await zip(A),M};
 }
 self.Auditoria={
-  monta,pdf,xlsx,
-  liga(e,dados){
+  monta,pdf,xlsx,PARTES,
+  liga(e,dados,parte=()=>null){
     const st=e.querySelector('[role=status]'),av=m=>{st.textContent=m};
     e.addEventListener('pointerenter',()=>Relatorio.prepara(),{once:true});
-    e.querySelector('[data-aud=pdf]').addEventListener('click',()=>{let r;try{r=pdf(dados())}catch(x){console.error(x);av('Não foi possível montar a memória. Atualize a página e tente de novo.');return}Relatorio.salva(r,m=>av(m.replace('PDF salvo.','Memória de cálculo salva.')))});
-    e.querySelector('[data-aud=xlsx]').addEventListener('click',async()=>{av('Preparando a planilha.');try{const K=dados(),{b}=await xlsx(K);Relatorio.baixa(new File([b],Relatorio.nome('auditoria-'+K.arquivo,'xlsx'),{type:b.type}));av('Planilha salva.')}catch(x){console.error(x);av('Não foi possível montar a planilha. Atualize a página e tente de novo.')}});
+    e.querySelector('[data-aud=pdf]').addEventListener('click',()=>{let r;try{r=pdf(dados(),parte())}catch(x){console.error(x);av('Não foi possível montar a memória. Atualize a página e tente de novo.');return}Relatorio.salva(r,m=>av(m.replace('PDF salvo.','Memória de cálculo salva.')))});
+    e.querySelector('[data-aud=xlsx]').addEventListener('click',async()=>{av('Preparando a planilha.');try{const K=dados(),Q=parte(),{b}=await xlsx(K,Q);Relatorio.baixa(new File([b],Relatorio.nome('auditoria-'+(Q?'parcial-':'')+K.arquivo,'xlsx'),{type:b.type}));av('Planilha salva.')}catch(x){console.error(x);av('Não foi possível montar a planilha. Atualize a página e tente de novo.')}});
   },
   // Arquivos do bloco técnico, no fim do resultado
   html:'<div class="nav"><button type="button" data-aud="pdf">Memória de cálculo (PDF)</button><button type="button" data-aud="xlsx">Planilha com fórmulas (Excel)</button></div><p class="aud-n">A memória traz cada fórmula, os números substituídos e todos os meses. A planilha tem as mesmas contas em fórmulas ativas. Nenhum dos dois substitui a perícia.</p><p role="status"></p>'
