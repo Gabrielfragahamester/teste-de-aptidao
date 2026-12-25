@@ -5,7 +5,7 @@
     navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{const e=$('off-ok');if(e)e.hidden=false}).catch(()=>{});
   // Versão nova com o aplicativo já aberto: troca sozinho só na página de abertura, para não apagar respostas
   if('serviceWorker'in navigator&&navigator.serviceWorker.controller){
-    navigator.serviceWorker.addEventListener('controllerchange',()=>{const h=$('home');if(h&&!h.hidden)location.reload()});
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{const h=$('home');if(h&&!h.hidden){if(!$('intro'))history.replaceState({viu:1},'');location.reload()}});
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{})});
   }
   const s=$('instalar'),w=$('web'),ap=$('b-app');if(!s)return;

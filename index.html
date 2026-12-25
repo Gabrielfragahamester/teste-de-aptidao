@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Teste de aptidão restitutória</title>
-<meta name="versao" content="25/12/2026, código d034d18807">
+<meta name="versao" content="25/12/2026, código fc3a8aa3ec">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.bcb.gov.br https://legis.senado.leg.br https://www.in.gov.br; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Pagando tudo em dia, esta dívida termina? Teste gratuito para o cartão de crédito consignado, com calculadora. Funciona sem internet.">
@@ -540,13 +540,14 @@ html:not([data-c]) #home{background:#00505f}html:not([data-c]) #home::before,htm
 .pu{transform-origin:248px 112px;animation:ppul 1.7s ease-out infinite}@keyframes ppul{from{transform:scale(1);opacity:.4}to{transform:scale(2.5);opacity:0}}
 #intro .pp .cor{animation-duration:.8s}#intro .px.cor{animation-duration:.4s}#intro .pb2>g{transition:none}#intro.c2 .a1{animation:pano .6s ease both}#intro.c2 .a2{animation:pano .6s ease both .5s}#intro.c2 .a3{animation:pfic .25s ease both 1.05s}@keyframes pano{0%,100%{opacity:0}20%,80%{opacity:1}}@keyframes pfic{from{opacity:0}to{opacity:1}}#intro.c3 .b3{animation:psal .45s cubic-bezier(.2,1.5,.4,1) both;transform-origin:248px 80px}@keyframes psal{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
 #intro.c1 .ph{animation:pcab .9s cubic-bezier(.3,.1,.2,1) both .1s}@keyframes pcab{from{transform:translateX(-200px)}to{transform:none}}@keyframes pdes{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}#intro.c1 :is(.pp,.pq3,.pt2){animation:pfic .4s ease both .8s}}
-html[data-t] .pj2 *{animation:none!important}
 @media(max-width:899px){#intro .nc{max-height:46vh}}
 .itr #intro .pj2 path{stroke-dasharray:none;animation:none}.itr #intro .pj2 .pd{stroke-dasharray:1 13}
-@media(prefers-reduced-motion:no-preference){.itr:not([data-t]) #intro .pj2 .pd{animation:ppon .4s linear infinite}.itr:not([data-t]) #intro.c1 .pj2 .pd{animation:ppon .4s linear infinite,pfic .4s ease both .8s}.itr:not([data-t]) #intro.c1 .pj2 .pl{stroke-dasharray:1;animation:pdes .9s cubic-bezier(.3,.1,.2,1) both .1s}.itr:not([data-t]) #intro.c1 .pj2 .pa{animation:pfic .4s ease both .8s}}
+@media(prefers-reduced-motion:no-preference){.itr #intro .pj2 .pd{animation:ppon .4s linear infinite}.itr #intro.c1 .pj2 .pd{animation:ppon .4s linear infinite,pfic .4s ease both .8s}.itr #intro.c1 .pj2 .pl{stroke-dasharray:1;animation:pdes .9s cubic-bezier(.3,.1,.2,1) both .1s}.itr #intro.c1 .pj2 .pa{animation:pfic .4s ease both .8s}}
 .itr #intro .i9{animation:pfic .35s ease both .15s}#intro.sai>*{opacity:0!important;transition:opacity .15s}@keyframes pfic{from{opacity:0}to{opacity:1}}
 .mods svg{--c:#00505f!important}
 @media print{#res .cxr{print-color-adjust:exact;-webkit-print-color-adjust:exact}#res .cxr:not(.s2),#res .cxr:not(.s2) *{color:#fff!important}#res .fzd,.tcp,#intro{break-inside:avoid}}
+/* Com "Reduzir Movimento": as mesmas cenas, só com esmaecimento */
+@media(prefers-reduced-motion:reduce){.nx p,#intro .pb2>g{transition:opacity .6s ease!important}.c1 .npg i:nth-child(1),.c2 .npg i:nth-child(2),.c3 .npg i:nth-child(3){background-size:100% 100%}#intro.sai{opacity:0;transition:opacity .6s ease;pointer-events:none}}
 /* Tons quentes nas telas internas. A entrada continua escura */
 :root{--apto:#1f7a4a;--bg:#f6f1e7;--pan:#fffdf8;--cl:#fffdf8;--fld:#fffdf8;--lin:#e5dccb;--ln:#e5dccb;--mut:#5b5c55;--bt:#ebe4d4;--ink:#152022;--fi:#152022;--tt:#152022;--are:#ece4d5;--sim:#ece4d5;--simt:#152022}
 @media(prefers-color-scheme:dark){:root,:root:not([data-theme=light]){--bg:#0d1315;--pan:#192124;--cl:#192124;--fld:#0d1315;--lin:#2d383b;--ln:#2d383b;--mut:#aeb6b5;--bt:#24302f;--ink:#f4efe5;--fi:#f4efe5;--tt:#f4efe5;--are:#141b1d;--sim:#24302f;--simt:#f4efe5}}
@@ -620,7 +621,10 @@ html[data-z] #res .her strong{font-size:clamp(30px,9.6vw,84px);white-space:nowra
 <g mask="url(#in)"><path class="pa pa2" d="M248 112H400V270H248z"/><path class="pd" d="M270 112H420"/></g><circle class="pq3" cx="336" cy="270" r="11"/><text class="pt2" x="336" y="308">Quitação</text>
 <g class="ph"><circle class="pu" cx="248" cy="112" r="13"/><circle class="pc" cx="248" cy="112" r="13"/><g class="pb2"><g class="b1"><path d="M180 46a22 22 0 0 1 22-22h92a22 22 0 0 1 0 44H258l-10 11-10-11H202a22 22 0 0 1-22-22z"/><text x="248" y="53">Sua dívida</text></g><g class="a1"><path d="M194 46a22 22 0 0 1 22-22h64a22 22 0 0 1 0 44H258l-10 11-10-11H216a22 22 0 0 1-22-22z"/><text x="248" y="53">1 ano</text></g><g class="a2"><path d="M194 46a22 22 0 0 1 22-22h64a22 22 0 0 1 0 44H258l-10 11-10-11H216a22 22 0 0 1-22-22z"/><text x="248" y="53">5 anos</text></g><g class="a3"><path d="M190 46a22 22 0 0 1 22-22h72a22 22 0 0 1 0 44H258l-10 11-10-11H212a22 22 0 0 1-22-22z"/><text x="248" y="53">10 anos</text></g><g class="b3"><path d="M214 46a22 22 0 0 1 22-22h24a22 22 0 0 1 0 44H258l-10 11-10-11H236a22 22 0 0 1-22-22z"/><text x="248" y="53">?</text></g></g></g></svg><div class="nx" aria-hidden="true"><p><strong>Todo mês, você paga em dia.</strong></p><p><strong>Os anos passam.</strong></p><p><strong>E a dívida, termina?</strong><span>O teste responde.</span></p></div><p class="i9" aria-hidden="true">Desenvolvido por Gabriel Hamester</p><button type="button" id="b-pula">Pular</button></div>
 <script>(()=>{const e=document.getElementById('intro'),h=document.documentElement;let o='';try{o=new URL(document.referrer).origin}catch{}
-if(o===location.origin||location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches){e.remove();return}
+// A abertura só é dispensada quando a pessoa volta de outra página do aplicativo ou chega com dados no endereço, ou quando o aplicativo se atualiza com a abertura já vista. Ao recarregar, aparece de novo; com "Reduzir Movimento", aparece em esmaecimentos
+const nv=performance.getEntriesByType?.('navigation')[0]?.type;
+const viu=history.state?.viu;if(viu)history.replaceState(null,'');
+if(viu||(o===location.origin&&nv!=='reload')||nv==='back_forward'||location.hash.length>1){e.remove();return}
 // Três cenas, menos de 6 segundos ao todo (Gabriel, 25/12, 15h58: mais dinâmica). O toque adianta a cena; Pular encerra
 h.classList.add('itr');let f=0,n=1,t;const fim=()=>{if(f)return;f=1;clearTimeout(t);h.classList.remove('itr');h.classList.add('its');e.classList.add('sai');setTimeout(()=>e.remove(),1200);removeEventListener('keydown',tecla)},vai=k=>{clearTimeout(t);if(k>3)return fim();n=k;e.className='c'+k;t=setTimeout(()=>vai(k+1),[0,1900,1800,1900][k])},tecla=x=>{x.key==='Escape'?fim():['Enter',' ','ArrowRight'].includes(x.key)&&x.target.id!=='b-pula'&&vai(n+1)};
 e.addEventListener('click',x=>x.target.id==='b-pula'?fim():vai(n+1));addEventListener('keydown',tecla);vai(1)})()</script>
@@ -2041,5 +2045,5 @@ mostraTela(false);
 <script src="dinheiro.js?v=97303277"></script>
 <script src="foto.js?v=4cc6a771"></script>
 <script src="transfere.js?v=189ab00d"></script>
-<script src="app.js?v=d81f0f64"></script>
+<script src="app.js?v=a98e1607"></script>
 </body></html>
