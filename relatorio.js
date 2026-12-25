@@ -86,29 +86,44 @@ async function imagem(r){
   faz();const H=Math.ceil(y);c.width=W;c.height=H;x.fillStyle='#fff';x.fillRect(0,0,W,H);des=true;faz();
   return new File([await new Promise(k=>c.toBlob(k,'image/png'))],r.arquivo+'.png',{type:'image/png'});
 }
-// O texto vai no endereço do WhatsApp: nunca incluir respostas nem resultado
-function opcoes(d,f,r,erro,img){
-  const c=d.querySelector('.env-c'),b=d.querySelector('.env-b'),fe=b.querySelector('[data-f]'),tx=encodeURIComponent('Segue o relatório em PDF: '+r.titulo+'.');
-  b.querySelectorAll(':scope > :not([data-f])').forEach(e=>e.remove());
-  const bot=(t,g,p)=>{const e=document.createElement('button');e.type='button';e.textContent=t;if(p)e.className='env-p';e.addEventListener('click',g);fe.before(e);return e};
-  const lk=(t,u,n,p)=>{const a=document.createElement('a');a.textContent=t;a.href=u;if(p)a.className='env-p';if(n){a.target='_blank';a.rel='noopener noreferrer'}fe.before(a);return a};
-  const salvar=p=>bot('Salvar o PDF',e=>{baixa(f);e.currentTarget.textContent='Salvar de novo'},p);
+// Nenhum endereço de WhatsApp ou de e-mail leva arquivo: por ali sairia só uma mensagem, sem o PDF (Gabriel, 25/12). Por isso o aplicativo ou entrega o arquivo à lista do aparelho, ou o salva e ensina a anexar.
+const MAC=/Macintosh/.test(UA)&&!IOS;
+// Compor na página do provedor não aceita anexo: o PDF é salvo no mesmo clique, e o aplicativo diz que falta arrastar
+const WEB={w:['WhatsApp Web','https://web.whatsapp.com/'],g:['Gmail','https://mail.google.com/mail/?view=cm&fs=1'],o:['Outlook','https://outlook.live.com/mail/0/deeplink/compose']};
+function opcoes(d,f,r,via,erro,img){
+  const c=d.querySelector('.env-c'),b=d.querySelector('.env-b'),fe=b.querySelector('[data-f]'),T=d.querySelector('h2');
+  const tela=(t,h)=>{b.querySelectorAll(':scope > :not([data-f])').forEach(e=>e.remove());T.textContent=t;c.innerHTML=h};
+  const poe=(e,t,p)=>{e.textContent=t;if(p)e.className='env-p';fe.before(e);return e};
+  const bot=(t,g,p)=>{const e=document.createElement('button');e.type='button';e.addEventListener('click',g);return poe(e,t,p)};
+  // O clique abre o provedor em outra aba e salva o PDF
+  const web=(k,p,t)=>{const e=document.createElement('a');e.href=WEB[k][1];e.target='_blank';e.rel='noopener noreferrer';if(!t)e.addEventListener('click',()=>setTimeout(()=>anexa(k)));return poe(e,t||WEB[k][0],p)};
+  const lista=()=>manda(f).then(()=>d.close(),e=>{if(e.name!=='AbortError')opcoes(d,f,r,via,e.name,img)});
+  const volta=()=>bot('Voltar',()=>opcoes(d,f,r,'',erro,img));
+  const passos=P=>`<p class="env-a"><span aria-hidden="true">PDF</span><strong></strong></p><ol>${P.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  // O arquivo já está salvo e falta anexar
+  function anexa(k){baixa(f);const z=via==='w',on=IOS?'em Arquivos, na pasta Downloads':'na pasta Downloads';
+    tela('PDF salvo. Falta anexar',passos(CEL?z?['Abra a conversa no WhatsApp.',IOS?'Toque em <b>+</b> e em <b>Documento</b>.':'Toque no <b>clipe</b> e em <b>Documento</b>.',`Escolha o arquivo ${on}.`]:['Abra o seu e-mail e comece uma mensagem.','Toque no <b>clipe</b> para anexar.',`Escolha o arquivo ${on}.`]:[z?'Entre na conversa.':k?`Volte à mensagem aberta no ${WEB[k][0]}.`:'Abra o seu e-mail e comece uma mensagem.',`Arraste o arquivo da pasta Downloads para dentro da ${z?'conversa':'mensagem'}.`,'Confira se o PDF aparece e envie.']));
+    c.querySelector('strong').textContent=f.name;if(k)web(k,1,'Abrir o '+WEB[k][0]);bot('Salvar de novo',()=>baixa(f));volta();T.focus()}
+  if(!via){
+    tela('Enviar o PDF','<p>Por onde você quer enviar?</p>');
+    const vai=v=>()=>{via=v;CEL&&aceita(f)&&!erro?lista():opcoes(d,f,r,v,erro,img)};
+    bot('WhatsApp',vai('w'),1).focus();bot('E-mail',vai('e'),1);return;
+  }
+  if(!CEL){
+    if(via==='w'){tela('Enviar por WhatsApp','<p>O PDF é salvo no computador, e o WhatsApp Web abre em outra aba. Depois, é só arrastar o arquivo para a conversa.</p>');web('w',1,0).textContent='Salvar o PDF e abrir o WhatsApp';volta();return}
+    const dir=aceita(f)&&!erro;
+    tela('Qual e-mail você usa?',`<p>${dir?`<b>${MAC?'Mail do Mac':'Aplicativo do computador'}:</b> escolha-o na lista, e a mensagem abre com o PDF anexado.</p><p>`:''}<b>Gmail ou Outlook no navegador:</b> o PDF é salvo, a mensagem abre em outra aba, e falta só arrastar o arquivo para dentro dela.</p>${erro?'<p class="env-n">A lista do computador recusou o arquivo. Use uma das opções abaixo.</p>':''}`);
+    if(dir)bot(MAC?'Mail do Mac':'Aplicativo do computador',lista,1);web('g',!dir);web('o',!dir);bot('Outro',()=>anexa(),0);volta();return;
+  }
   if(aceita(f)&&!erro){
-    c.innerHTML='<p>O PDF está pronto. Toque no botão e escolha o WhatsApp, o e-mail ou outro aplicativo. O arquivo já vai anexado.</p>';
-    bot('Escolher o aplicativo',()=>manda(f).then(()=>d.close(),e=>{if(e.name!=='AbortError')opcoes(d,f,r,e.name,img)}),1).focus();
-    return;
+    tela(via==='w'?'Enviar por WhatsApp':'Enviar por e-mail',`<p>O PDF está pronto. Na lista do aparelho, escolha ${via==='w'?'o WhatsApp':'o e-mail que você usa'}, e o arquivo vai anexado.</p>`);
+    bot(via==='w'?'Escolher o WhatsApp':'Escolher o e-mail',lista,1).focus();bot('Salvar e anexar',()=>anexa());return;
   }
-  if(CEL){
-    const nav=IOS?'Safari':'Chrome',end=r.url+(/\/(calculadora|taxa-critica)\.html$/.exec(location.pathname)?.[0]||'/');let dados='';try{dados='#r='+Transfere.pega()}catch{}
-    c.innerHTML=`<p><strong>${SAM?'O navegador da Samsung não anexa PDF.':'Este navegador não anexou o PDF.'}</strong> Escolha outro caminho:</p><ol><li><b>Pelo ${nav}:</b> a página abre lá com seus dados já preenchidos, e o PDF vai anexado.</li>${img&&aceita(img)?'<li><b>Em imagem:</b> o resumo do resultado vai anexado como foto.</li>':''}<li><b>Salvando o PDF:</b> depois de salvar, abra o WhatsApp ou o e-mail e anexe o arquivo pelo clipe.</li></ol><p class="env-n" role="status"></p>`;
-    const a=lk('Enviar o PDF pelo '+nav,IOS?'x-safari-https://'+end+dados:`intent://${end}${dados}#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent('https://'+end)};end`,0,1);a.focus();
-    if(img&&aceita(img))bot('Enviar o resumo em imagem',()=>manda(img).then(()=>d.close(),e=>{if(e.name!=='AbortError')c.querySelector('.env-n').textContent='A imagem também não foi aceita. Salve o PDF e anexe na conversa.'}));
-    salvar();
-    lk('Abrir o WhatsApp','whatsapp://send?text='+tx);
-    return;
-  }
-  c.innerHTML='<p>Neste computador, o navegador não anexa o arquivo sozinho. Envie desta forma:</p><ol><li>Salve o PDF.</li><li>Abra o WhatsApp ou o seu e-mail e escolha para quem enviar.</li><li>Anexe o arquivo <strong></strong>.</li></ol>';
-  c.querySelector('strong').textContent=f.name;salvar(1).focus();lk('Abrir o WhatsApp Web','https://wa.me/?text='+tx,1);
+  const nav=IOS?'Safari':'Chrome',end=r.url+(/\/(calculadora|taxa-critica)\.html$/.exec(location.pathname)?.[0]||'/');let dados='';try{dados='#r='+Transfere.pega()}catch{}
+  tela('Enviar o PDF',`<p><strong>${SAM?'O navegador da Samsung não anexa PDF.':'Este navegador não anexou o PDF.'}</strong> Escolha outro caminho:</p><ol><li><b>Pelo ${nav}:</b> a página abre lá com os seus dados já preenchidos, e o PDF vai anexado.</li><li><b>Salvar e anexar:</b> o PDF fica no aparelho, e você o anexa pelo clipe.</li>${img&&aceita(img)?'<li><b>Em imagem:</b> o resumo do resultado vai anexado como foto.</li>':''}</ol><p class="env-n" role="status"></p>`);
+  const a=document.createElement('a');a.href=IOS?'x-safari-https://'+end+dados:`intent://${end}${dados}#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent('https://'+end)};end`;poe(a,'Enviar pelo '+nav,1).focus();
+  bot('Salvar e anexar',()=>anexa());
+  if(img&&aceita(img))bot('Enviar em imagem',()=>manda(img).then(()=>d.close(),e=>{if(e.name!=='AbortError')c.querySelector('.env-n').textContent='A imagem também não foi aceita. Salve o PDF e anexe na conversa.'}));
 }
 // PDF feito de antemão, refeito quando os dados mudam
 let pronto=null,vez=0,espera;
@@ -118,12 +133,13 @@ self.Relatorio={
   baixa,nome,
   prepara:g=>{carrega().catch(()=>{});if(g){clearTimeout(espera);espera=setTimeout(()=>adianta(g),500)}},
   async salva(r,aviso){aviso('Preparando o PDF.');try{baixa(await arquivo(r));aviso('PDF salvo.')}catch{aviso(ERRO)}},
+  // this.via: 'w' (WhatsApp), 'e' (e-mail) ou vazio, quando a pessoa ainda vai escolher
   async envia(r,aviso){
-    aviso('');
-    // Com o PDF pronto, o primeiro toque já abre a lista de aplicativos do aparelho
-    if(pronto?.k===chave(r)&&aceita(pronto.f)){const f=pronto.f;try{await manda(f)}catch(e){if(e.name!=='AbortError')opcoes(janela(r),f,r,e.name,pronto?.img)}return}
+    const via=this.via||'';this.via='';aviso('');const ok=pronto?.k===chave(r);
+    // Com o PDF pronto, o toque já abre a lista de aplicativos do celular
+    if(via&&CEL&&ok&&aceita(pronto.f)){const f=pronto.f;try{await manda(f);aviso('Confira se o PDF foi junto. Se não foi, salve o PDF e anexe o arquivo pelo clipe.')}catch(e){if(e.name!=='AbortError')opcoes(janela(r),f,r,via,e.name,pronto?.img)}return}
     const d=janela(r);
-    try{const ok=pronto?.k===chave(r),f=ok?pronto.f:await arquivo(r),img=ok?pronto.img:CEL?await imagem(r).catch(()=>null):null;if(d.open)opcoes(d,f,r,'',img)}catch{if(d.open)d.querySelector('.env-c').innerHTML=`<p>${ERRO}</p>`}
+    try{const f=ok?pronto.f:await arquivo(r),img=ok?pronto.img:CEL?await imagem(r).catch(()=>null):null;if(d.open)opcoes(d,f,r,via,'',img)}catch{if(d.open)d.querySelector('.env-c').innerHTML=`<p>${ERRO}</p>`}
   }
 };
 })();

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Calculadora do teste de aptidão</title>
-<meta name="versao" content="25/12/2026, código c171627b79">
+<meta name="versao" content="25/12/2026, código d034d18807">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Pagando tudo em dia, esta dívida termina? Teste gratuito para o cartão de crédito consignado, com calculadora. Funciona sem internet.">
@@ -68,7 +68,10 @@ button.p,button.p[data-pdf],.env .env-b .env-p{background:var(--pb);color:var(--
 @media(max-width:599px){.env{margin:auto auto 0;max-width:100%;width:100%;border-radius:32px 32px 0 0;padding:28px 20px max(24px,env(safe-area-inset-bottom))}.top .w{min-height:64px}.top strong{font-size:16px;line-height:1.15}.lg{width:30px;height:30px}.top a,.top button{font-size:15px;padding-inline:14px}}
 @media(prefers-reduced-motion:no-preference){@keyframes sobe{from{opacity:0;transform:translateY(12px)}}.env[open]{animation:sobe .25s ease-out}}
 @media print{:root{--bg:#fff;--ink:#000}.top a{display:none}}
-header.hc{background:#003743;background:radial-gradient(90% 140% at 88% 30%,#006f7d 0,#00505f 38%,#003743 100%);padding-block:clamp(40px,6vw,80px)}.hc h1{font-size:clamp(42px,6.4vw,84px);line-height:.98;letter-spacing:-.05em;max-width:14ch;margin-bottom:18px}.hc p{font-size:clamp(18px,1.7vw,21px);line-height:1.45;color:#cfe9e8;max-width:44ch}
+
+/* Envio do PDF */
+.env .env-a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--pan);overflow-wrap:anywhere}.env-a span{flex:none;padding:6px 8px;border-radius:8px;background:#c2281d;color:#fff;font-size:13px;font-weight:700}.env ol{display:grid;gap:10px;margin:16px 0}
+header.hc{background:#00505f;padding-block:clamp(40px,6vw,80px)}.hc h1{font-size:clamp(42px,6.4vw,84px);line-height:.98;letter-spacing:-.05em;max-width:14ch;margin-bottom:18px}.hc p{font-size:clamp(18px,1.7vw,21px);line-height:1.45;color:#cfe9e8;max-width:44ch}
 h2{font-size:clamp(28px,3.4vw,38px);line-height:1.05;letter-spacing:-.04em;color:var(--ink);margin-bottom:14px}section{padding-block:clamp(28px,4vw,52px) 8px}
 .ex{padding-block:28px 0}.ex span{color:var(--mut)}[data-ex=nova]{background:var(--pb);color:var(--pt)}[data-ex=nova]:hover{background:var(--pb);filter:brightness(1.15)}
 .g{padding-block:36px 20px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
@@ -194,6 +197,10 @@ html[data-t] button,html[data-t] summary,html[data-t] .nav a,html[data-t] .pe bu
 #dep .tec{padding-block:clamp(28px,4.6vw,52px)}.ros.ap{background:radial-gradient(closest-side,var(--pan) 73%,#0000 75%),conic-gradient(#8fb4ba var(--p),var(--slate) 0)}
 .dse .ap{color:var(--slate)}#home .lead span{color:#fff;font-weight:600}
 html[data-z] #home .marca{flex-wrap:wrap;row-gap:10px}html[data-z] #b-app{flex:none;padding:0 18px}@media(max-width:599px){html[data-z="2"] #b-app{order:9;margin-left:0;flex:1 1 100%;justify-content:center;min-height:52px}html[data-z="2"] #home .marca .ax-b{margin-left:auto}}
+/* Tons quentes nas telas internas. A entrada continua escura */
+:root{--apto:#1f7a4a;--bg:#f6f1e7;--pan:#fffdf8;--cl:#fffdf8;--fld:#fffdf8;--lin:#e5dccb;--ln:#e5dccb;--mut:#5b5c55;--bt:#ebe4d4;--ink:#152022;--fi:#152022;--tt:#152022;--are:#ece4d5;--sim:#ece4d5;--simt:#152022}
+@media(prefers-color-scheme:dark){:root,:root:not([data-theme=light]){--bg:#0d1315;--pan:#192124;--cl:#192124;--fld:#0d1315;--lin:#2d383b;--ln:#2d383b;--mut:#aeb6b5;--bt:#24302f;--ink:#f4efe5;--fi:#f4efe5;--tt:#f4efe5;--are:#141b1d;--sim:#24302f;--simt:#f4efe5}}
+body{background:var(--bg)}
 </style>
 <script src="acesso.js?v=d02944c9"></script></head><body>
 <header class="top"><div class="w"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#00505f"/><g fill="#8ff0dd"><rect x="9" y="10" width="5" height="20" rx="2.5"/><rect x="17.5" y="16" width="5" height="14" rx="2.5"/><rect x="26" y="23" width="5" height="7" rx="2.5"/></g></svg><strong>Teste de aptidão restitutória</strong><a href="./">Início</a></div></header>
@@ -209,7 +216,7 @@ html[data-z] #home .marca{flex-wrap:wrap;row-gap:10px}html[data-z] #b-app{flex:n
 <section id="prj"><details class="dob"><summary><h2>Projeção mês a mês</h2></summary><div class="s"><table id="tp"></table></div><div class="ac"><button type="button" id="mais">Mostrar todos os meses</button></div></details></section>
 <section class="tec" id="aud"><h2 class="r">Auditoria e perícia</h2><p class="tl"><strong>Para peritos, advogados e Judiciário.</strong> Arquivos com todas as contas abertas, para conferir, contestar ou fundamentar o resultado.</p><div class="aud" id="aud-c"></div></section></main>
 <footer><div class="w"><p><strong>Isto é a conta, e não a classificação da dívida.</strong> Antes de concluir, procure no contrato e nas normas da época regra que obrigue a quitar todo o saldo e faça o teste completo. A calculadora não declara abusividade nem nulidade e não apura quanto é devido.</p><p>Convenção: juros mensais sobre o saldo anterior, pagamento no fim do mês, sem novos saques e sem arredondamento intermediário. O que você digita não é enviado nem guardado. Não escreva dados que identifiquem pessoas.</p></div></footer>
-<script src="relatorio.js?v=5e128360"></script>
+<script src="relatorio.js?v=eb0b1e2f"></script>
 <script src="auditoria.js?v=1014d78e"></script>
 <script>
 // Várias dívidas do mesmo cartão: lista para preencher e conta do saldo somado, com um só pagamento por mês.

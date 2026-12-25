@@ -3,7 +3,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.bcb.gov.br https://olinda.bcb.gov.br https://legis.senado.leg.br https://dadosabertos.camara.leg.br https://www.in.gov.br; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Taxa crítica: antes de contratar</title>
-<meta name="versao" content="25/12/2026, código c171627b79">
+<meta name="versao" content="25/12/2026, código d034d18807">
 <meta name="description" content="Pagando tudo em dia, esta dívida termina? Teste gratuito para o cartão de crédito consignado, com calculadora. Funciona sem internet.">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Teste de aptidão restitutória"><meta property="og:description" content="Pagando tudo em dia, esta dívida termina? Teste gratuito para o cartão de crédito consignado, com calculadora. Funciona sem internet.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icone-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -28,7 +28,10 @@ button.p,button.p[data-pdf],.env .env-b .env-p{background:var(--pb);color:var(--
 @media(max-width:599px){.env{margin:auto auto 0;max-width:100%;width:100%;border-radius:32px 32px 0 0;padding:28px 20px max(24px,env(safe-area-inset-bottom))}.top .w{min-height:64px}.top strong{font-size:16px;line-height:1.15}.lg{width:30px;height:30px}.top a,.top button{font-size:15px;padding-inline:14px}}
 @media(prefers-reduced-motion:no-preference){@keyframes sobe{from{opacity:0;transform:translateY(12px)}}.env[open]{animation:sobe .25s ease-out}}
 @media print{:root{--bg:#fff;--ink:#000}.top a{display:none}}
-header.hc{background:#003743;background:radial-gradient(90% 140% at 88% 30%,#006f7d 0,#00505f 38%,#003743 100%);padding-block:clamp(40px,6vw,80px)}.hc h1{font-size:clamp(42px,6.4vw,84px);line-height:.98;letter-spacing:-.05em;max-width:14ch;margin-bottom:18px}.hc p{font-size:clamp(18px,1.7vw,21px);line-height:1.45;color:#cfe9e8;max-width:44ch}
+
+/* Envio do PDF */
+.env .env-a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--pan);overflow-wrap:anywhere}.env-a span{flex:none;padding:6px 8px;border-radius:8px;background:#c2281d;color:#fff;font-size:13px;font-weight:700}.env ol{display:grid;gap:10px;margin:16px 0}
+header.hc{background:#00505f;padding-block:clamp(40px,6vw,80px)}.hc h1{font-size:clamp(42px,6.4vw,84px);line-height:.98;letter-spacing:-.05em;max-width:14ch;margin-bottom:18px}.hc p{font-size:clamp(18px,1.7vw,21px);line-height:1.45;color:#cfe9e8;max-width:44ch}
 .tc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);padding-block:clamp(28px,4vw,52px);align-items:start}
 .q{border:0;margin:0 0 30px;padding:0}.q legend,.q label[for],.mais label{padding:0;font-size:24px;font-weight:600;letter-spacing:-.025em;line-height:1.15;display:block}.h{color:var(--mut);font-size:16px;margin-top:6px}
 .ch{display:grid;gap:10px;margin-top:16px}.ch label{display:flex;align-items:center;gap:14px;background:var(--pan);border-radius:22px;padding:16px 20px;min-height:60px;font-size:18px;line-height:1.25;cursor:pointer}.ch label:hover{background:var(--lin)}.ch input{appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:none;border:2px solid var(--mut);border-radius:50%;margin:0;order:2}.ch span{flex:1}.ch :checked{border:8px solid var(--slate)}.ch label:has(:checked){background:var(--bt);box-shadow:inset 0 0 0 2px var(--slate)}.ch label:has(:focus-visible){outline:3px solid var(--slate);outline-offset:2px}.ch input:focus-visible{outline:0}
@@ -162,6 +165,10 @@ html[data-t] button,html[data-t] summary,html[data-t] .nav a,html[data-t] .pe bu
 #dep .tec{padding-block:clamp(28px,4.6vw,52px)}.ros.ap{background:radial-gradient(closest-side,var(--pan) 73%,#0000 75%),conic-gradient(#8fb4ba var(--p),var(--slate) 0)}
 .dse .ap{color:var(--slate)}#home .lead span{color:#fff;font-weight:600}
 html[data-z] #home .marca{flex-wrap:wrap;row-gap:10px}html[data-z] #b-app{flex:none;padding:0 18px}@media(max-width:599px){html[data-z="2"] #b-app{order:9;margin-left:0;flex:1 1 100%;justify-content:center;min-height:52px}html[data-z="2"] #home .marca .ax-b{margin-left:auto}}
+/* Tons quentes nas telas internas. A entrada continua escura */
+:root{--apto:#1f7a4a;--bg:#f6f1e7;--pan:#fffdf8;--cl:#fffdf8;--fld:#fffdf8;--lin:#e5dccb;--ln:#e5dccb;--mut:#5b5c55;--bt:#ebe4d4;--ink:#152022;--fi:#152022;--tt:#152022;--are:#ece4d5;--sim:#ece4d5;--simt:#152022}
+@media(prefers-color-scheme:dark){:root,:root:not([data-theme=light]){--bg:#0d1315;--pan:#192124;--cl:#192124;--fld:#0d1315;--lin:#2d383b;--ln:#2d383b;--mut:#aeb6b5;--bt:#24302f;--ink:#f4efe5;--fi:#f4efe5;--tt:#f4efe5;--are:#141b1d;--sim:#24302f;--simt:#f4efe5}}
+body{background:var(--bg)}
 </style>
 <script src="acesso.js?v=d02944c9"></script></head><body>
 <header class="top"><div class="w"><svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#00505f"/><g fill="#8ff0dd"><rect x="9" y="10" width="5" height="20" rx="2.5"/><rect x="17.5" y="16" width="5" height="14" rx="2.5"/><rect x="26" y="23" width="5" height="7" rx="2.5"/></g></svg><strong>Teste de aptidão restitutória</strong><a href="./">Início</a></div></header>
@@ -181,7 +188,7 @@ html[data-z] #home .marca{flex-wrap:wrap;row-gap:10px}html[data-z] #b-app{flex:n
 <section class="ft"><details class="dob"><summary><h2>De onde vêm os dados</h2></summary><ul id="fts"></ul></details></section>
 <section class="tec" id="aud"><h2 class="r">Auditoria e perícia</h2><p class="tl"><strong>Para peritos, advogados e Judiciário.</strong> Arquivos com todas as contas abertas, para conferir, contestar ou fundamentar o resultado.</p><div class="aud" id="aud-c"></div></section></div>
 <footer><div class="w"><p><strong>É uma simulação, e não uma perícia.</strong> O resultado usa só os dados informados e não substitui orientação de advogado nem decisão judicial. A ferramenta não recomenda contratar nem recusar crédito.</p><p>O que você digita não é enviado nem guardado. Quando há internet, a página consulta o Banco Central, o Senado, a Câmara e o Diário Oficial, só com códigos e datas.</p></div></footer>
-<script src="relatorio.js?v=5e128360"></script>
+<script src="relatorio.js?v=eb0b1e2f"></script>
 <script src="auditoria.js?v=1014d78e"></script>
 <script src="publicas.js?v=4347a666"></script>
 <script id="motor">
