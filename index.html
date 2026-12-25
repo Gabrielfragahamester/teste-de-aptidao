@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Teste de aptidão restitutória</title>
-<meta name="versao" content="24/12/2026, código 58b075ffd3">
+<meta name="versao" content="25/12/2026, código 3d3de7dc32">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.bcb.gov.br https://legis.senado.leg.br https://www.in.gov.br; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Pagando tudo em dia, esta dívida termina? Teste gratuito para o cartão de crédito consignado, com calculadora. Funciona sem internet.">
@@ -331,6 +331,7 @@ input::placeholder{text-overflow:ellipsis}input:placeholder-shown{text-overflow:
 .dvl[hidden]{display:none}#w-mais.esp{display:none}.trn{margin:0 0 12px;font-weight:600;color:var(--slate)}#quiz #err .nav{position:static;background:none;margin:12px 0 0;padding:0;flex-wrap:wrap}#quiz #err .nav button{background:var(--bg);flex:0 1 auto}.dvl:has(.trn) .dvh{display:none}.dv summary{flex-wrap:nowrap}#para .nav{margin-top:26px}
 .ftw{margin-top:22px}#foto details{background:var(--pan);border-radius:22px;padding:0 20px}#foto summary{cursor:pointer;min-height:60px;display:flex;align-items:center;gap:12px;font-weight:600;color:var(--slate);list-style:none}#foto summary::-webkit-details-marker{display:none}#foto summary::before{content:"";flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:var(--cam) center/contain no-repeat;mask:var(--cam) center/contain no-repeat}#foto{--cam:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 8h4l2-3h6l2 3h4v11H3z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E")}.ft-b{display:flex;flex-wrap:wrap;gap:10px;padding:14px 0 20px}.ft-b label{position:relative;flex:1 1 150px;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:99px;background:var(--bg);font-weight:600;cursor:pointer;padding:6px 18px}.ft-b input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}.ft-b label:has(:focus-visible){outline:3px solid var(--slate);outline-offset:2px}.ft-b .oc{opacity:.45;pointer-events:none}#ft-s{margin:14px 0 0;font-weight:600}#ft-s:empty,#ft-x:empty{display:none}#ft-l{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}#ft-l li{border:1px solid var(--lin);border-radius:22px;padding:16px}#ft-l img{display:block;max-width:100%;max-height:150px;border-radius:10px;background:#fff}#ft-l p{margin:12px 0 0}#ft-l strong{font-size:22px;white-space:nowrap}#ft-l button{margin-top:12px;width:100%}
 #w-esp fieldset,#w-esp>.fi{margin-top:26px}#w-esp .lb2{font-weight:600}#w-esp h1+.h{margin-bottom:0}
+#res .v.pg2 .fr{font-weight:600;margin-top:20px}.pq2{margin:26px 0 0;display:grid;gap:12px;position:relative}.pq2>div{background:#0000002e;border-radius:20px;padding:18px 20px}.pq2 dt{font-weight:600;font-size:18px;line-height:1.3;margin-bottom:6px}.pq2 dd{margin:0;font-size:18px;line-height:1.48;max-width:62ch}@media(min-width:1000px){.pq2>div{padding:22px 26px}}
 .aud{margin-top:clamp(40px,6vw,64px);padding-top:18px;border-top:1px solid #b9c7cc;font-size:16px}.aud summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600;list-style:none}.aud summary::after{content:"";width:8px;height:8px;margin-left:12px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}.aud[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}.aud summary::-webkit-details-marker{display:none}.aud p{max-width:62ch;margin:6px 0 14px}.aud .nav{position:static;display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;padding:0;background:none}.aud .aud-n{font-size:15px;opacity:.82}.aud [role=status]:empty{display:none}@media print{.aud{display:none}}
 </style></head><body>
 <a class="sal" href="#conteudo">Ir para o conteúdo</a>
@@ -978,7 +979,7 @@ const cond0=(d,a,c)=>a.r==='apto'&&(d.sU||d.vU)&&d.final==='nao'&&c?condicao(d,c
 function cabeca(M,a,d,c,cen){
   if(M?geral(M).r!=='inc'||!M.L.every(x=>x.a.r==='apto'||x.cen):!cen)return null;
   const s='Classificação do teste: inconclusiva. '+(d.vf?'Falta conferir o contrato.':'Falta um dado para concluir.');
-  if(M){const n=M.L.length,ni=M.L.filter(x=>x.cen?.r==='fluxo').length;return{t:ni?`Com estes valores, ${ni===n?`as ${n}`:`${ni} de ${n}`} dívidas não terminam`:`Com estes valores, as ${n} dívidas terminam`,s,x:ni?'Quem paga tudo em dia continua devendo.':`Isso vale enquanto os juros não aumentarem e ${d.vf?'o pagamento':'o desconto'} não diminuir.`}}
+  if(M){const n=M.L.length,ni=M.L.filter(x=>x.cen?.r==='fluxo').length;return{t:ni?`Com estes valores, ${ni===n?`as ${n}`:`${ni} de ${n}`} dívidas não terminam`:`Com estes valores, as ${n} dívidas terminam`,s,x:ni?'Quem paga tudo em dia continua devendo.'+(ni<n?(v=>` ${v.length===1?`A Dívida ${v[0]} termina`:`As Dívidas ${lista(v)} terminam`}, mas isso não torna apto o programa contratual, porque as mesmas regras não levam as outras ao fim.`)(M.L.filter(x=>x.cen?.r!=='fluxo').map(x=>x.k+1)):''):`Isso vale enquanto os juros não aumentarem e ${d.vf?'o pagamento':'o desconto'} não diminuir.`}}
   if(cen.r==='fluxo')return{t:'Com estes valores, a dívida não termina',s,x:c&&c.O<c.J-.005?`Os juros do mês são de ${R$(c.J)}, e ${d.vf?'o pagamento':'o desconto'} é de ${R$(c.O)}.`:'Quem paga tudo em dia continua devendo.'};
   const q=condicao(cen,c,d);return{t:`Com estes valores, a dívida termina${c?.pj.fim?` em ${meses(c.pj.n)}`:''}`,s,x:q?`Isso vale ${q}.`:'Pagando tudo em dia, o saldo chega a zero.'};
 }
@@ -1060,7 +1061,25 @@ function exame(d0){
 }
 const ehIna=r=>r==='fluxo'||r==='indet'||r==='inapto',diaBr=x=>x.split('-').reverse().join('/');
 const nDiv=(n,s,p)=>`${n} ${n===1?s:p}`;
+// O programa contratual é o conjunto de regras comum às dívidas. É inapto quando não assegura a quitação de todas, ainda que alguma termine. Dívida com parcelas próprias não segue as regras comuns.
+function programa(M){
+  const co=M.L.filter(x=>!x.d.propria),ina=M.L.filter(x=>ehIna(x.a.r)),n=M.L.length;if(!co.some(x=>ehIna(x.a.r)))return null;
+  const ap=M.L.filter(x=>x.a.r==='apto'),apC=ap.filter(x=>!x.d.propria),apP=ap.filter(x=>x.d.propria),d=co[0].d,c=M.conj,um=v=>v.length===1,no=v=>um(v)?`a Dívida ${v[0].k+1}`:`as Dívidas ${lista(v.map(x=>x.k+1))}`,jr=d.E?'juros e encargos':'juros',pg=d.vf?'O pagamento':d.sc?'O desconto':'O pagamento obrigatório',fx=d.reg==='fixo'&&d.minr!=='perc'&&d.final==='nao';
+  const t=ina.length===n?`As ${n} dívidas são inaptas, e o programa contratual também é.`:`${ina.length} das ${n} dívidas ${um(ina)?'é inapta':'são inaptas'}, e o programa contratual também é.`;
+  const pq=co.some(x=>x.a.r==='indet')?'Nenhum documento ou norma diz como calcular o pagamento de cada mês nem como as dívidas terminam. Por isso, as regras do contrato não asseguram a quitação.'
+   :c&&!c.pj.fim&&c.O<=c.J+.005?`${pg} é de ${R$(c.O)} por mês${fx?' e não acompanha o valor emprestado':''}. Quando nasce a última dívida, só os ${jr} do mês somam ${R$(c.J)}. O pagamento ${c.O<c.J-.005?'não cobre nem os '+jr:'cobre só os '+jr}, e nenhuma regra manda quitar o saldo. Mesmo com tudo pago em dia, as regras do contrato inviabilizam a quitação do conjunto.`
+   :c&&!c.pj.fim?'Cada pagamento quita só uma parte do que resta, e nenhuma regra manda pagar o que sobra. Mesmo com tudo pago em dia, as regras do contrato inviabilizam a quitação do conjunto.'
+   :'As regras do contrato admitem situações em que quem paga tudo em dia continua devendo. Por isso, não asseguram a quitação de todas as dívidas.';
+  const z=um(apC)&&apC[0].rz?.c,J=z&&z.fx&&z.J<z.O?z:null;
+  const mas=[apC.length&&(J?`Quando ela nasceu, ${J.junto?'o saldo somado':'o valor dela'}, de ${R$(J.S)}, gerava ${jr} de ${R$(J.J)} por mês, menos que o pagamento. Ela termina por causa desse valor, e não porque uma regra garanta a quitação.`
+    :`${um(apC)?'Ela termina':mai(no(apC))+' terminam'} por causa da relação entre o valor devido e o pagamento na data em que ${um(apC)?'nasceu':'cada uma nasceu'}, e não porque uma regra garanta a quitação.`),
+   apP.length&&`${apC.length||!um(apP)?mai(no(apP)):'Ela'} ${um(apP)?'termina porque tem parcelas próprias':'terminam porque têm parcelas próprias'}, fora do pagamento comum.`,
+   'O programa contratual é o conjunto de regras comum às dívidas, e só seria apto se assegurasse a quitação de todas.'].filter(Boolean).join(' ');
+  return{t,pq,tm:ap.length?`Por que ${no(ap)}, ${um(ap)?'embora apta, não muda':'embora aptas, não mudam'} esse resultado`:'',mas:ap.length?mas:''};
+}
+const HA='Há inaptidão restitutória',ALC=m=>`O resultado é ${m?'destas dívidas':'desta dívida'} e não se estende ao programa contratual`;
 function geral(M){
+  const PG=programa(M);if(PG)return{r:'fluxo',cor:'inapto',t:HA,s:PG.t,x:PG.pq+(PG.mas?` ${PG.tm}: ${PG.mas[0].toLowerCase()+PG.mas.slice(1)}`:''),PG};
   const n=M.L.length,ap=M.L.filter(x=>x.a.r==='apto').length,ina=M.L.filter(x=>ehIna(x.a.r)).length,inc=n-ap-ina;
   const cont=[ap&&nDiv(ap,'apta','aptas'),ina&&nDiv(ina,'inapta','inaptas'),inc&&nDiv(inc,'inconclusiva','inconclusivas')].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' e $1');
   const x=ina&&ap?`${M.pro.length||M.pi.length?'As regras do cartão permitem':'As regras são as mesmas para todas as dívidas. Elas permitem'} a quitação, mas não a asseguram, porque o resultado depende do valor de cada dívida e do que ainda resta das anteriores.`:ina?'Mesmo com tudo pago em dia, as regras do cartão não asseguram que as dívidas terminem.':inc?'Falta informação que pode mudar a resposta. Abra os detalhes de cada dívida para ver o que falta e onde conseguir.':'Com tudo pago em dia, todas terminam. O resultado vale só para estas dívidas: não prova que as regras do cartão bastem para outras.';
@@ -1192,7 +1211,7 @@ function razao(d,a,nm,sup,cen){
 function razaoM(M){
   const g=geral(M),c=M.conj,d=M.L[0].d,n=M.L.length,R={r:'',ct:[],g:regrasDe({...M.L.filter(x=>!x.d.propria).at(-1).d,i:M.i,outras:'sim'}),m:[],mt:'',fim:[]},q=f=>M.L.filter(x=>f(x.a.r)).map(x=>x.k+1),ina=q(ehIna),ap=q(r=>r==='apto'),inc=q(r=>r==='inc'),nome=v=>v.length===1?`a Dívida ${v[0]}`:`as Dívidas ${lista(v)}`,fx=d.reg==='fixo'&&d.minr!=='perc'&&d.final==='nao';
   if(ina.length){
-    R.t=ina.length===1?'Por que há dívida inapta':ina.length===n?'Por que as dívidas são inaptas':`Por que ${ina.length} das ${n} dívidas são inaptas`;
+    R.t=g.PG?'Por que o programa contratual é inapto':ina.length===1?'Por que há dívida inapta':ina.length===n?'Por que as dívidas são inaptas':`Por que ${ina.length} das ${n} dívidas são inaptas`;
     R.r=(M.L.some(x=>x.a.r==='indet')?'Nenhum documento ou norma diz como calcular o pagamento de cada mês nem como as dívidas terminam.':fx?'O pagamento obrigatório é um só, não acompanha o tamanho das dívidas, e nenhuma regra manda quitar todo o saldo.':'As mesmas regras valem para todas as dívidas e não asseguram que todas terminem.')+` Por isso, quem paga tudo em dia continua devendo ${nome(ina)}${ap.length?`, embora ${nome(ap)} ${ap.length===1?'termine':'terminem'}`:''}.`;
     if(inc.length)R.r+=` Falta informação para concluir sobre ${nome(inc)}.`;
     R.mt='O resultado muda se um documento ou uma norma da data das dívidas demonstrar um destes pontos:';
@@ -1218,6 +1237,7 @@ const mai=x=>x[0].toUpperCase()+x.slice(1);
 // Saldo mês a mês, só como desenho de fundo: o gráfico com valores está logo abaixo
 const fundo=c=>{if(!c||c.length<2)return'';const mx=Math.max(...c),p=c.map((v,k)=>`${(k/(c.length-1)*1000).toFixed(1)},${(400-v/mx*330).toFixed(1)}`).join(' ');return`<svg id="hv" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,400 ${p} 1000,400" fill="#fff" opacity=".1"/></svg>`};
 const cartao=(r,t,tag,x)=>`<div class="v${t.length>14?' m':''}" data-r="${r}"><h1 tabindex="-1">${t}</h1><p class="fr">${x}</p>${tag?`<p class="tg">${tag}</p>`:''}</div>`;
+const cartaoP=(P,tag)=>`<div class="v m pg2" data-r="fluxo"><h1 tabindex="-1">${HA}</h1><p class="fr">${esc(P.t)}</p><dl class="pq2"><div><dt>Por que há inaptidão</dt><dd>${esc(P.pq)}</dd></div>${P.mas?`<div><dt>${esc(P.tm)}</dt><dd>${esc(P.mas)}</dd></div>`:''}</dl>${tag?`<p class="tg">${tag}</p>`:''}</div>`;
 // Juros x pagamento, com a diferença em destaque
 function barras(J,O,nome,enc,nJ='',qd='no primeiro mês'){
   const mx=Math.max(O,J),jr=enc?'juros e encargos':'juros',dif=O>J+.005?`<strong>Sobram ${R$(O-J)}</strong> ${qd} para diminuir a dívida.`:O<J-.005?`<strong>Faltam ${R$(J-O)}</strong> ${qd} só para cobrir os ${jr}.`:`<strong>Não sobra nada</strong> ${qd}: o pagamento cobre só os ${jr}.`;
@@ -1282,7 +1302,7 @@ function calc(){
   const cen=pronto?cenario(d,a):null,Rz=pronto?razao(d,a,nm,sup,cen):null,CAB=pronto?cabeca(M,a,d,Rz?.c,cen):null;
   // Quando a hipótese decisiva é outra (maior taxa, menor pagamento, só esta dívida), os números da página são os dela
   if(a.r==='fluxo'&&Rz.c){const c=Rz.c;J=c.J;O1=c.O;ic=c.ic;Se=c.Se;S0=c.S;pj=c.pj;iu=c.i;nomeP=c.nO;junto=c.junto}
-  poe('ver',fundo(M?.B?M.B.cam.map(x=>x.S):pj?pj.c.slice(0,pj.fim?pj.n+1:61):null)+(CAB?cartao('inc',CAB.t,CAB.s,esc(CAB.x)):M?cartao(geral(M).r,geral(M).t,[geral(M).r==='inc'?geral(M).s:'',LB&&geral(M).r!=='inc'?'Pelo desconto mensal':''].filter(Boolean).join(' '),curtaM(M)):cartao(a.r,t[0],[a.r==='fluxo'||a.r==='indet'?t[1]:'',tgB].filter(Boolean).join('. '),esc(frase))));
+  poe('ver',fundo(M?.B?M.B.cam.map(x=>x.S):pj?pj.c.slice(0,pj.fim?pj.n+1:61):null)+(CAB?cartao('inc',CAB.t,CAB.s,esc(CAB.x)):M&&geral(M).PG?cartaoP(geral(M).PG,LB?'Pelo desconto mensal':''):M?cartao(geral(M).r,geral(M).t,[geral(M).r==='inc'?geral(M).s:'',geral(M).r==='apto'?ALC(1):'',LB&&geral(M).r!=='inc'?'Pelo desconto mensal':''].filter(Boolean).join(' '),curtaM(M)):cartao(a.r,ehIna(a.r)?HA:t[0],[a.r==='fluxo'||a.r==='indet'?'Dívida inapta '+t[1][0].toLowerCase()+t[1].slice(1):a.r==='apto'?ALC(0):'',tgB].filter(Boolean).join('. '),esc(frase))));
   const nota=conf?`<div class="nota"><strong>Pela norma, o resultado seria apto.</strong><p>${confTx}</p></div>`:'';
   const br=O1!=null&&J!=null?barras(J,O1,nomeP,d.E,Rz?.c?.nJ):'',gr=pj?`<svg id="gr" role="img" aria-label="${pj.fim?`O saldo chega a zero em ${pj.n} meses`:'O saldo não chega a zero'}"></svg>`:'';
   const lg=pj?`<p class="mut">Saldo ${junto?'somado ':''}mês a mês, com o ${esc(nomeP)}, tudo pago em dia, juros sobre o saldo e nenhuma compra ou saque novo.${d.final==='data'||d.final==='parc'?' Não inclui a regra final de quitação que você indicou.':''}</p>`:'';
@@ -1379,7 +1399,7 @@ function revela(){
 const falta1=()=>tr&&S.p===pagDe('mult')&&trk<Varias.qtd();
 function mais1(){trk++;revela();const e=document.querySelectorAll('.dvl')[trk-1];e.tabIndex=-1;e.focus({preventScroll:true});e.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function notaTreino(m,p){
-  if(m==='res')return'<strong>Treino concluído</strong>Este é o resultado do caso real. Ele aparece na ordem em que você conheceu o caso: a Dívida 1, as outras e, por fim, o conjunto.';
+  if(m==='res')return'<strong>Treino concluído</strong>Este é o resultado do caso real. Ele aparece na ordem em que você conheceu o caso: a Dívida 1, as outras e, por fim, o conjunto. Repare que a Dívida 1 é apta e, mesmo assim, há inaptidão restitutória no programa contratual.';
   if(m==='rev')return'<strong>Treino</strong>Antes do resultado, o teste mostra todas as respostas, para conferir e corrigir.';
   if(m!=='q')return'';
   const w=[...pgs[p].children].find(e=>e.id&&!e.hidden),x=w&&TREINO[w.id.slice(2)];
@@ -1491,7 +1511,7 @@ function relatorio(){
   const nor=nm.L.map(x=>({t:x.t,v:x.v,s:x.s,u:x.u}));
   if(MD.txt)nor.push({t:'Taxa média do Banco Central (só comparação)',v:MD.txt.replace(/ https:\S+$/,''),u:(MD.txt.match(/https:\S+$/)||[])[0]});
   return{titulo:'Teste de aptidão restitutória',sub:'Relatório do resultado',quando:agora(),url:'gabrielfragahamester.github.io/teste-de-aptidao',arquivo:'teste-de-aptidao',exemplo:hs?$('ex-aviso').textContent:'',
-   caixas:[...(CAB?[{cor:'inc',...CAB}]:M?[(g=>({cor:g.cor,t:g.t,s:g.s,x:g.x}))(geral(M))]:[{cor,t:t[0],s:[a.r==='fluxo'||a.r==='indet'?t[1]:'',tgB].filter(Boolean).join('. '),x:frase}]),...(LB?[{cor:LB.cor,t:LB.t,s:'',x:LB.x}]:[]),...(conf&&!M?[{cor:'apto',t:'Apto pela norma',s:'',x:confTx}]:[])],
+   caixas:[...(CAB?[{cor:'inc',...CAB}]:M?[(g=>({cor:g.cor,t:g.t,s:g.s,x:g.x}))(geral(M))]:[{cor,t:ehIna(a.r)?HA:t[0],s:[a.r==='fluxo'||a.r==='indet'?'Dívida inapta '+t[1][0].toLowerCase()+t[1].slice(1):a.r==='apto'?ALC(0):'',tgB].filter(Boolean).join('. '),x:frase}]),...(LB?[{cor:LB.cor,t:LB.t,s:'',x:LB.x}]:[]),...(conf&&!M?[{cor:'apto',t:'Apto pela norma',s:'',x:confTx}]:[])],
    simples:SP,
    blocos:[
     ...(SP?[{h:'Entenda o resultado',normas:SP.map(x=>({t:x[0],v:x[1]}))}]:[]),
@@ -1540,7 +1560,7 @@ function auditoria(){
   const dados=pgs.map((_,k)=>k).filter(vis).map(k=>[quest(k),resp(k),ond(k)]);
   return{sub:'Teste de aptidão restitutória.',quando:base.quando,url:base.url,arquivo:'teste',exemplo:base.exemplo,caixas:base.caixas,
    dados,div,E:d0.E,un,regra:regraAud(d0),cam:M?.B?.cam.map(q=>q.S),extras:ex,anual:$('iu').value==='a'?V('i')/100:0,sims,normas:nor.map(q=>({...q,s:[q.s?.replace(/\.?$/,'.'),/Banco Central/.test(q.t)?'':'Conferido em 23/12/2026.'].filter(Boolean).join(' ')})),
-   regraCl:['Apta: em todas as formas admitidas de cumprir as regras em dia, o saldo chega a zero em prazo finito.','Inapta por insuficiência de fluxo: o pagamento é conhecido, mas quem paga tudo em dia pode continuar devendo por tempo indefinido.','Inapta por indeterminabilidade: lidos os documentos e as normas, nenhum diz como calcular o pagamento nem assegura a quitação.','Inconclusiva: falta um dado capaz de mudar a resposta.','Cada dívida é examinada na data em que nasceu, com o que restaria das anteriores. As posteriores ficam fora da conta dela.','Quando não se sabe se os juros podem subir ou se o desconto pode cair, a classificação usa os valores informados, e o resultado traz a condição em que ela vale.','O teste não declara abusividade nem nulidade e não apura quanto é devido.']};
+   regraCl:['Apta: em todas as formas admitidas de cumprir as regras em dia, o saldo chega a zero em prazo finito.','Inapta por insuficiência de fluxo: o pagamento é conhecido, mas quem paga tudo em dia pode continuar devendo por tempo indefinido.','Inapta por indeterminabilidade: lidos os documentos e as normas, nenhum diz como calcular o pagamento nem assegura a quitação.','Inconclusiva: falta um dado capaz de mudar a resposta.','Cada dívida é examinada na data em que nasceu, com o que restaria das anteriores. As posteriores ficam fora da conta dela.','Quando não se sabe se os juros podem subir ou se o desconto pode cair, a classificação usa os valores informados, e o resultado traz a condição em que ela vale.','Programa contratual: é o conjunto de regras comum às dívidas do cartão. É inapto quando ao menos uma dívida submetida a essas regras é inapta, porque então elas não asseguram a quitação. A aptidão de uma dívida isolada não demonstra a do programa.','O teste não declara abusividade nem nulidade e não apura quanto é devido.']};
 }
 ;if(self.Auditoria){const e=document.getElementById('aud');e.innerHTML=Auditoria.html;Auditoria.liga(e,auditoria)}
 let q0;const avisa=m=>{$('pdfst').textContent=m;clearTimeout(q0);if(m&&m!=='Preparando o PDF.')q0=setTimeout(()=>{$('pdfst').textContent=''},5000)};
