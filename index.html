@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Teste de aptidão restitutória</title>
-<meta name="versao" content="25/12/2026, código b200c4c3da">
+<meta name="versao" content="25/12/2026, código 711381f448">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.bcb.gov.br https://legis.senado.leg.br https://www.in.gov.br; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Pagando tudo em dia, esta dívida termina? Teste gratuito para o cartão de crédito consignado, com calculadora. Funciona sem internet.">
@@ -358,6 +358,7 @@ input::placeholder{text-overflow:ellipsis}input:placeholder-shown{text-overflow:
 .its #home .cx>*{animation:ient .7s cubic-bezier(.2,.7,.1,1) both}.its #home .cx>.lead{animation-delay:.1s}.its #home .cx>.esc{animation:none}.its #home .esc>*{animation:ient .6s cubic-bezier(.2,.7,.1,1) .2s both}.its #home .esc>:nth-child(2){animation-delay:.28s}.its #home .esc>:nth-child(3){animation-delay:.36s}.its #home .esc>:nth-child(4){animation-delay:.44s}.its #home .fig{animation:ient .9s cubic-bezier(.2,.7,.1,1) .15s both}
 @keyframes ient{from{opacity:0;transform:translateY(22px)}}@keyframes ilb{from{opacity:0}}@keyframes ipt{from{transform:scale(0)}}@keyframes isai{to{opacity:0}}}
 @media print{#intro{display:none!important}}
+.cfb{margin:14px 0 20px}.cf>summary{scroll-margin-top:12px}@media print{.cfb{display:none}}
 .aud{margin-top:clamp(40px,6vw,64px);padding-top:18px;border-top:1px solid #b9c7cc;font-size:16px}.aud summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600;list-style:none}.aud summary::after{content:"";width:8px;height:8px;margin-left:12px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}.aud[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}.aud summary::-webkit-details-marker{display:none}.aud p{max-width:62ch;margin:6px 0 14px}.aud .nav{position:static;display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;padding:0;background:none}.aud .aud-n{font-size:15px;opacity:.82}.aud [role=status]:empty{display:none}@media print{.aud{display:none}}
 </style></head><body>
 <a class="sal" href="#conteudo">Ir para o conteúdo</a>
@@ -418,9 +419,9 @@ e.addEventListener('click',fim);addEventListener('keydown',fim)})()</script>
 <section class="bl gv"><h2 class="r">Guarde ou envie o resultado</h2><p class="mut">O PDF reúne o resultado, as respostas, os cálculos e as normas. Quem o recebe vê os dados que você informou.</p>
 <div class="nav"><button class="p" type="button" data-pdf="salva">Salvar em PDF</button><button type="button" data-pdf="envia">Enviar por WhatsApp ou <span style="white-space:nowrap">e-mail</span></button></div>
 <div class="sec"><button type="button" id="b-rev">Ver ou alterar as respostas</button><button type="button" data-novo id="b-meu">Testar outra dívida</button><button type="button" data-tela="mod" id="b-outro">Voltar ao treino</button><button type="button" id="b-copia">Copiar em texto</button><button type="button" id="b-imp" hidden>Imprimir</button><span id="copiado" role="status" class="mut"></span></div></section>
-<section class="bl" id="conf"><h2 class="r" tabindex="-1">Para conferir</h2><p class="mut">A conta completa e as fontes. Abra só o que precisar.</p><div id="dvn"></div>
+<section class="bl" id="conf"><h2 class="r" tabindex="-1">Para conferir</h2><div class="nav cfb"><button type="button" data-abre="d-pas d-num">Abrir a conta completa</button><button type="button" data-abre="d-ac">Abrir as fontes</button></div><div id="dvn"></div>
 <details class="cf" id="d-pas"><summary><span><strong>Os oito passos do teste</strong><small>Do valor da dívida à classificação</small></span></summary><ol id="passos"></ol></details>
-<details class="cf"><summary><span><strong>Números e simulações</strong><small>Taxa crítica, saldo de equilíbrio e outras hipóteses</small></span></summary><div id="nums"></div><h3>O resultado resiste?</h3><p class="mut">Simulações de contraste. Elas mostram o que mudaria o desfecho, mas não alteram a classificação.</p><div id="sim"></div>
+<details class="cf" id="d-num"><summary><span><strong>Números e simulações</strong><small>Taxa crítica, saldo de equilíbrio e outras hipóteses</small></span></summary><div id="nums"></div><h3>O resultado resiste?</h3><p class="mut">Simulações de contraste. Elas mostram o que mudaria o desfecho, mas não alteram a classificação.</p><div id="sim"></div>
 <div class="f"><label class="lb" for="alt">Simular com outra taxa de juros ao mês</label><p class="h" id="h-alt">Já vem com a taxa média do Banco Central para o ano da dívida, quando existe. Você pode trocar.</p><div class="in"><input id="alt" inputmode="decimal" autocomplete="off" aria-describedby="h-alt"> % ao mês</div></div></details>
 <details class="cf" id="d-ac"><summary><span><strong>Normas e acessos deste caso</strong><small>Regras da data da dívida, taxa média e sites oficiais</small></span></summary></details>
 <details class="cf" id="d-ou" hidden><summary><span><strong>Dados que você não soube informar</strong><small>O que são e onde conseguir</small></span></summary><div id="ou"></div></details>
@@ -1293,7 +1294,8 @@ function arruma(m){
   if(m==='res'){$('d-ac').append($('ac'));$('d-foot').append($('foot'))}
   else{casaAc.after($('ac'));casaFoot.after($('foot'));document.querySelectorAll('#res details[open]').forEach(e=>{e.open=false})}
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-dv]');if(!b)return;sel=+b.dataset.dv;calc();if(!b.closest('.dvn'))$('d-pas').open=true;const h=$('conf');if(!b.closest('.dvn')){h.scrollIntoView({block:'start'});h.querySelector('h2').focus({preventScroll:true})}else $('dvn').querySelector(`[data-dv="${sel}"]`).focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dv]');if(!b)return;sel=+b.dataset.dv;calc();if(!b.closest('.dvn'))$('d-pas').open=true;const h=$('conf');if(!b.closest('.dvn')){h.scrollIntoView({block:'start'});h.querySelector('h2').focus({preventScroll:true})}else{if(!$('d-pas').open&&!$('d-num').open)$('d-pas').open=true;$('dvn').querySelector(`[data-dv="${sel}"]`).focus()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-abre]');if(!b)return;const L=b.dataset.abre.split(' ').map($);L.forEach(x=>{x.open=true});const q=L[0].querySelector('summary');q.scrollIntoView({block:'start'});q.focus({preventScroll:true})});
 let abertas=[];
 addEventListener('beforeprint',()=>{abertas=[...document.querySelectorAll('#res details:not([open])')];abertas.forEach(e=>{e.open=true})});
 addEventListener('afterprint',()=>{abertas.forEach(e=>{e.open=false});abertas=[]});
