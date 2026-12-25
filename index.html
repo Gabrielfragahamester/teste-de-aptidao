@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Teste de aptidão restitutória</title>
-<meta name="versao" content="25/12/2026, código dfe35b2569">
+<meta name="versao" content="25/12/2026, código 6c08fc6521">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.bcb.gov.br https://legis.senado.leg.br https://www.in.gov.br; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Pagando tudo em dia, esta dívida termina? Teste gratuito para o cartão de crédito consignado, com calculadora. Funciona sem internet.">
@@ -372,6 +372,21 @@ html:not([data-z]):not([data-t]) .esn{display:flex;justify-content:space-between
 .pe{padding-top:0;justify-content:flex-end;gap:4px 24px}.pe p{font-size:14px;color:#a9cccc}.pe nav button{font-size:14px;color:#d5ebea}
 @media(max-width:899px){.ent{grid-template:"m" auto "c" auto "g" auto "f" auto "p" auto/minmax(0,1fr)}.pe{justify-content:space-between;border-top:1px solid #ffffff24;padding-top:12px}}
 @media(max-width:599px){.gar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;font-size:13.5px}.gar li{flex-direction:column;align-items:flex-start;gap:8px;padding:0 10px}.gar li:first-child{padding-left:0}.gar li+li{border-left:1px solid #ffffff2e;padding-left:14px}html[data-z] .gar{grid-template-columns:minmax(0,1fr);gap:12px;font-size:15px}html[data-z] .gar li{flex-direction:row;padding:0;border:0}}
+@media(max-width:899px){html:not([data-z]):not([data-t]) .esc::after{content:"";flex:0 0 calc(100% - min(80%,340px) - 12px)}
+html:not([data-z]):not([data-t]) .esc>*{transition:background-color .3s,color .3s}html:not([data-z]):not([data-t]) .esc .ico{transition:background-color .3s,color .3s,border-color .3s}
+html:not([data-z]):not([data-t]) .esc>:not(.on){background:#ffffff12;color:#fff;box-shadow:inset 0 0 0 1px #ffffff24}html:not([data-z]):not([data-t]) .esc>:not(.on) .ico{background:none;color:#fff;border-color:#ffffff3d}
+html:not([data-z]):not([data-t]) .esc>.on{background:#8ff0dd;color:#00313b;box-shadow:none}html:not([data-z]):not([data-t]) .esc>.on .ico{background:#00313b;color:#8ff0dd;border-color:transparent}html[data-c]:not([data-z]):not([data-t]) #home .esc>.on small{color:#00313b}html[data-c]:not([data-z]):not([data-t]) #home .esc>:not(.on) small{color:#fff}}
+/* Seções em tamanho discreto e proporcional ao título */
+.esc{max-width:470px}.esc button,.esc a{min-height:66px;padding:11px 18px 11px 14px;gap:14px}.esc button:first-child{min-height:70px;border-radius:20px;margin-bottom:10px}.esc button:nth-child(2){border-radius:20px 20px 0 0}.esc a:last-child{border-radius:0 0 20px 20px}.esc b{font-size:17.5px;margin-bottom:1px}.esc small{font-size:14px;line-height:1.35}.esc .ico{width:40px;height:40px;padding:10px}.esc .ar{width:22px;height:22px}
+html[data-z] .esc b{font-size:20px}html[data-z] .esc small{font-size:16px}
+@media(max-width:899px){#home h1{font-size:clamp(40px,12.4vw,76px)}
+html:not([data-z]):not([data-t]) .esc{gap:10px}html:not([data-z]):not([data-t]) .esc::after{flex-basis:calc(100% - min(76%,290px) - 10px)}
+html:not([data-z]):not([data-t]) .esc>*{flex:0 0 min(76%,290px);flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:12px;min-height:112px;padding:14px 16px 14px 14px;border-radius:20px!important}
+html:not([data-z]):not([data-t]) .esc>*>span{flex:1;margin-top:0}html:not([data-z]):not([data-t]) .esc b{font-size:18px;line-height:1.2;letter-spacing:-.02em;margin-bottom:4px}html:not([data-z]):not([data-t]) .esc small{font-size:14px;line-height:1.35}html:not([data-z]):not([data-t]) .esc .ico{width:36px;height:36px;padding:9px}html:not([data-z]):not([data-t]) .esc .ar{display:none}
+html:not([data-z]):not([data-t]) .esn{margin-top:8px;max-width:470px}.esn button{font-size:14px;min-height:44px}}
+@media(max-width:350px){.esn button{font-size:13px}}
+@media(hover:hover) and (min-width:900px){.esc>*,.esc .ico{transition:background-color .25s,color .25s,border-color .25s}.esc>*:hover,.esc button:first-child:hover{background:#8ff0dd;color:#00313b}.esc>*:hover .ico{background:#00313b;color:#8ff0dd;border-color:transparent}
+.esc:has(>:not(:first-child):hover)>:first-child{background:#ffffff12;color:#fff}.esc:has(>:not(:first-child):hover)>:first-child .ico{background:none;color:#fff;border-color:#ffffff3d}html[data-c] #home .esc>:hover small{color:#00313b}html[data-c] #home .esc:has(>:not(:first-child):hover)>:first-child small{color:#fff}}
 .cfb{margin:14px 0 20px}.cf>summary{scroll-margin-top:12px}@media print{.cfb{display:none}}
 .aud{margin-top:clamp(40px,6vw,64px);padding-top:18px;border-top:1px solid #b9c7cc;font-size:16px}.aud summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600;list-style:none}.aud summary::after{content:"";width:8px;height:8px;margin-left:12px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}.aud[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}.aud summary::-webkit-details-marker{display:none}.aud p{max-width:62ch;margin:6px 0 14px}.aud .nav{position:static;display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;padding:0;background:none}.aud .aud-n{font-size:15px;opacity:.82}.aud [role=status]:empty{display:none}@media print{.aud{display:none}}
 /* Acessibilidade */
@@ -1645,7 +1660,7 @@ document.querySelectorAll('[data-pdf]').forEach(b=>b.addEventListener('click',()
 $('b-ini').addEventListener('click',()=>vai('home'));
 $('form').addEventListener('submit',e=>{e.preventDefault();continua()});
 // Seções da abertura: arrastar com o dedo ou tocar no nome
-(()=>{const e=document.querySelector('.esc'),L=[...e.children],B=[...document.querySelectorAll('[data-es]')],lado=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';let q=0;e.addEventListener('scroll',()=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>{const fim=e.scrollLeft>=e.scrollWidth-e.clientWidth-4,x=e.getBoundingClientRect().left,k=fim?L.length-1:L.reduce((a,c,j)=>Math.abs(c.getBoundingClientRect().left-x-20)<Math.abs(L[a].getBoundingClientRect().left-x-20)?j:a,0);B.forEach((b,j)=>j===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))})},{passive:true});B.forEach((b,k)=>b.addEventListener('click',()=>e.scrollTo({left:L[k].offsetLeft-L[0].offsetLeft,behavior:lado()})))})();
+(()=>{const e=document.querySelector('.esc'),L=[...e.children],B=[...document.querySelectorAll('[data-es]')],lado=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';let q=0;L[0].classList.add('on');e.addEventListener('scroll',()=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>{const x=e.getBoundingClientRect().left+parseFloat(getComputedStyle(e).paddingLeft)-20,k=L.reduce((a,c,j)=>Math.abs(c.getBoundingClientRect().left-x-20)<Math.abs(L[a].getBoundingClientRect().left-x-20)?j:a,0);L.forEach((c,j)=>c.classList.toggle('on',j===k));B.forEach((b,j)=>j===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))})},{passive:true});B.forEach((b,k)=>b.addEventListener('click',()=>e.scrollTo({left:L[k].offsetLeft-L[0].offsetLeft,behavior:lado()})))})();
 $('b-volta').addEventListener('click',anterior);
 $('b-ver').addEventListener('click',()=>{const{pe}=le();volta=true;pe.length?vai('q',Math.min(...pe.map(x=>pagDe(x[0])))):vai('res')});
 $('b-rev').addEventListener('click',()=>vai('rev'));
