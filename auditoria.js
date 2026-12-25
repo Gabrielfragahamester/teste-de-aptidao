@@ -292,11 +292,11 @@ self.Auditoria={
   monta,pdf,xlsx,
   liga(e,dados){
     const st=e.querySelector('[role=status]'),av=m=>{st.textContent=m};
-    e.addEventListener('toggle',()=>{if(e.open)Relatorio.prepara()});
+    e.addEventListener('pointerenter',()=>Relatorio.prepara(),{once:true});
     e.querySelector('[data-aud=pdf]').addEventListener('click',()=>{let r;try{r=pdf(dados())}catch(x){console.error(x);av('Não foi possível montar a memória. Atualize a página e tente de novo.');return}Relatorio.salva(r,m=>av(m.replace('PDF salvo.','Memória de cálculo salva.')))});
     e.querySelector('[data-aud=xlsx]').addEventListener('click',async()=>{av('Preparando a planilha.');try{const K=dados(),{b}=await xlsx(K);Relatorio.baixa(new File([b],Relatorio.nome('auditoria-'+K.arquivo,'xlsx'),{type:b.type}));av('Planilha salva.')}catch(x){console.error(x);av('Não foi possível montar a planilha. Atualize a página e tente de novo.')}});
   },
-  // Bloco discreto, no fim do resultado
-  html:'<summary>Auditoria e perícia</summary><p>Para peritos, assistentes técnicos e auditores. Dois arquivos com todas as contas abertas, para conferir ou contestar o resultado.</p><div class="nav"><button type="button" data-aud="pdf">Memória de cálculo (PDF)</button><button type="button" data-aud="xlsx">Planilha com fórmulas (Excel)</button></div><p class="aud-n">A memória traz cada fórmula, os números substituídos e todos os meses. A planilha tem as mesmas contas em fórmulas ativas. Nenhum dos dois substitui a perícia.</p><p role="status"></p>'
+  // Arquivos do bloco técnico, no fim do resultado
+  html:'<div class="nav"><button type="button" data-aud="pdf">Memória de cálculo (PDF)</button><button type="button" data-aud="xlsx">Planilha com fórmulas (Excel)</button></div><p class="aud-n">A memória traz cada fórmula, os números substituídos e todos os meses. A planilha tem as mesmas contas em fórmulas ativas. Nenhum dos dois substitui a perícia.</p><p role="status"></p>'
 };
 })();

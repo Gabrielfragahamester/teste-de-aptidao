@@ -8,13 +8,13 @@
     navigator.serviceWorker.addEventListener('controllerchange',()=>{const h=$('home');if(h&&!h.hidden)location.reload()});
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{})});
   }
-  const s=$('instalar'),w=$('web');if(!s)return;
-  if(inst){s.hidden=true;w?.remove();return}
+  const s=$('instalar'),w=$('web'),ap=$('b-app');if(!s)return;
+  if(inst){s.hidden=true;w?.remove();ap?.remove();return}
   let ev=null;const b=$('b-inst');
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
-  addEventListener('appinstalled',()=>{s.hidden=true;w?.remove()});
+  addEventListener('appinstalled',()=>{s.hidden=true;w?.remove();ap?.remove()});
   const pede=async()=>{if(!ev)return;const x=ev;ev=null;x.prompt();await x.userChoice;b.hidden=true};
   b.addEventListener('click',pede);
   // Na abertura, instala direto quando o navegador permite; nos demais casos, mostra o passo a passo
-  w?.addEventListener('click',e=>{if(ev&&e.target.closest('button')){e.stopPropagation();pede()}},true);
+  for(const q of[w,ap?.parentElement])q?.addEventListener('click',e=>{if(ev&&e.target.closest('#b-web,#b-app')){e.stopPropagation();pede()}},true);
 })();
